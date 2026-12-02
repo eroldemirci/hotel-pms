@@ -1,0 +1,39 @@
+{
+  "title": "Номера",
+  "description": "Номерной фонд, текущие статусы и описания категорий.",
+  "roomTypes": "Категории номеров",
+  "searchPlaceholder": "Номер комнаты или гость",
+  "floorLabel": "Этаж",
+  "smoking": "Курение",
+  "smokingAllowed": "Разрешено",
+  "smokingNotAllowed": "Запрещено",
+  "accessible": "Доступность",
+  "connecting": "Смежный",
+  "connectingRoom": "Смежный номер",
+  "viewOf": "Вид {{view}}",
+  "inventoryDistribution": "Распределение фонда",
+  "columns": {
+    "roomType": "Категория",
+    "view": "Вид",
+    "features": "Особенности",
+    "housekeeping": "Уборка",
+    "size": "Площадь",
+    "capacity": "Вместимость",
+    "basePrice": "Базовый тариф",
+    "amenities": "Оснащение"
+  },
+  "filters": {
+    "allStatuses": "Все статусы",
+    "allFloors": "Все этажи"
+  },
+  "stats": {
+    "totalRooms": "Всего номеров",
+    "occupied": "Занятые номера",
+    "awaitingCleaning": "Ожидают уборки",
+    "outOfOrder": "Неисправные"
+  },
+  "rackHint": {
+    "title": "План номеров",
+    "description": "Для визуального поэтажного плана используйте план номеров в модуле службы приёма."
+  }
+}

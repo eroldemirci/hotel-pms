@@ -1,0 +1,150 @@
+{
+  "account": "Hesap",
+  "allStatuses": "Tüm durumlar",
+  "departments": {
+    "frontOffice": "Ön Büro",
+    "foodBeverage": "Yiyecek İçecek",
+    "spaWellness": "Spa ve Wellness",
+    "allDepartments": "Tüm departmanlar",
+    "administration": "Genel Yönetim",
+    "salesMarketing": "Satış ve Pazarlama"
+  },
+  "incomeLines": {
+    "roomRevenue": "Oda gelirleri",
+    "restaurantBarRevenue": "Restoran ve bar gelirleri",
+    "spaRevenue": "Spa gelirleri",
+    "minibarRevenue": "Minibar gelirleri",
+    "foodCost": "Yiyecek maliyeti",
+    "beverageCost": "İçecek maliyeti",
+    "spaSupplyCost": "Spa malzeme maliyeti",
+    "payrollCost": "Personel giderleri",
+    "channelCommissions": "Kanal komisyonları"
+  },
+  "journal": {
+    "title": "Yevmiye Fişleri",
+    "description": "Gece denetimi, tahsilat, fatura ve bordro işlemlerinden otomatik oluşan muhasebe kayıtları.",
+    "entryNo": "Fiş no",
+    "source": "Kaynak",
+    "lines": "Satır",
+    "debit": "Borç",
+    "credit": "Alacak",
+    "balanced": "Dengeli",
+    "unbalanced": "Dengesiz",
+    "unbalancedWarning": "{{count}} fişin borç ve alacak toplamları eşit değil. Bu fişler muhasebeleştirilemez.",
+    "searchPlaceholder": "Fiş no veya açıklama",
+    "empty": "Yevmiye fişi bulunamadı",
+    "postAction": "Muhasebeleştir",
+    "posted": "{{number}} muhasebeleştirildi.",
+    "postFailed": "Borç ve alacak toplamları eşit değil, fiş muhasebeleştirilemez.",
+    "period": "Dönem",
+    "postedBy": "Muhasebeleştiren",
+    "postedAt": "Muhasebeleşme zamanı",
+    "entryLines": "Fiş satırları",
+    "sources": {
+      "night_audit": "Gece denetimi",
+      "payment": "Tahsilat",
+      "invoice": "Fatura",
+      "purchase": "Satın alma",
+      "payroll": "Bordro",
+      "manual": "Elle girilmiş",
+      "expense": "Gider"
+    },
+    "stats": {
+      "total": "Toplam fiş",
+      "posted": "Muhasebeleşen",
+      "drafts": "Taslak fiş",
+      "postedAmount": "İşlenen tutar"
+    }
+  },
+  "chart": {
+    "title": "Hesap Planı",
+    "description": "Tek düzen hesap planına uyumlu hesap ağacı, masraf merkezleri ve banka hesapları.",
+    "tabs": {
+      "accounts": "Hesaplar",
+      "costCenters": "Masraf merkezleri",
+      "banks": "Banka hesapları"
+    },
+    "postable": "Fiş kesilebilir",
+    "postableYes": "Evet",
+    "groupAccount": "Grup",
+    "costCenter": "Masraf merkezi",
+    "manager": "Sorumlu",
+    "budget": "Bütçe",
+    "actual": "Gerçekleşen",
+    "usage": "Kullanım",
+    "searchPlaceholder": "Hesap kodu veya adı",
+    "accountType": "Hesap türü",
+    "allTypes": "Tüm türler",
+    "costCenterSummary": "Toplam bütçe {{budget}} · Gerçekleşen {{actual}}"
+  },
+  "expenses": {
+    "title": "Giderler",
+    "description": "Tedarikçi faturaları, işletme giderleri ve onay süreci. Onaylanan giderler masraf merkezine işlenir.",
+    "expense": "Gider",
+    "supplier": "Tedarikçi",
+    "dueDate": "Vade",
+    "amountSeries": "Gider tutarı",
+    "chartTitle": "Kategori bazında gider",
+    "chartDescription": "En yüksek 10 gider kalemi, vergi hariç.",
+    "searchPlaceholder": "Gider no, açıklama veya tedarikçi",
+    "empty": "Gider kaydı bulunamadı",
+    "stats": {
+      "total": "Toplam gider",
+      "paid": "Ödenen",
+      "pending": "Onay bekleyen",
+      "pendingAmount": "Bekleyen tutar"
+    }
+  },
+  "statements": {
+    "title": "Mali Tablolar",
+    "description": "Gelir tablosu, mizan, cari yaşlandırma ve dönem kapanış durumları.",
+    "lineItem": "Kalem",
+    "currentPeriod": "Bu dönem",
+    "previousPeriod": "Önceki dönem",
+    "budgetVariance": "Bütçe farkı",
+    "opening": "Açılış",
+    "closing": "Kapanış",
+    "party": "Cari",
+    "partyTypes": {
+      "company": "Firma",
+      "supplier": "Tedarikçi",
+      "guest": "Misafir"
+    },
+    "notDue": "Vadesi gelmemiş",
+    "days": "{{range}} gün",
+    "tabs": {
+      "income": "Gelir tablosu",
+      "trial": "Mizan",
+      "aging": "Yaşlandırma",
+      "periods": "Dönemler"
+    },
+    "sections": {
+      "revenue": "Gelirler",
+      "cost_of_sales": "Satılan hizmet maliyeti",
+      "operating_expense": "Faaliyet giderleri",
+      "other": "Diğer"
+    },
+    "periodTotal": "Dönem toplamı {{amount}}",
+    "trialDescription": "Fiş kesilebilir hesapların borç, alacak ve bakiye dökümü.",
+    "agingTitle": "Cari yaşlandırma",
+    "agingDescription": "Acenta, firma ve tedarikçi bakiyelerinin vade analizi.",
+    "periodStatuses": {
+      "open": "Kayıt girişine açık",
+      "locked": "Kontrol aşamasında",
+      "closed": "Kapatıldı"
+    },
+    "profit": "Kâr",
+    "exportSuccess": "Rapor CSV olarak indirildi.",
+    "files": {
+      "income": "gelir-tablosu",
+      "trial": "mizan",
+      "aging": "yaslandirma",
+      "periods": "donemler"
+    },
+    "stats": {
+      "revenue": "Toplam gelir",
+      "grossProfit": "Brüt kâr",
+      "operatingProfit": "Faaliyet kârı"
+    }
+  }
+}

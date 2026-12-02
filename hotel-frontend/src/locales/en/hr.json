@@ -1,0 +1,191 @@
+{
+  "allStatuses": "All statuses",
+  "employees": {
+    "title": "Employee Records",
+    "description": "Personnel details, roles and leave balances. Salary data is visible only to users with payroll permission.",
+    "position": "Role",
+    "employmentType": "Employment type",
+    "hireDate": "Hire date",
+    "terminationDate": "Termination date",
+    "leaveRemaining": "Leave left",
+    "leaveRemainingOf": "/ {{total}} days remaining",
+    "grossSalary": "Gross salary",
+    "netSalary": "Net salary",
+    "searchPlaceholder": "Name, employee no, email or role",
+    "allDepartments": "All departments",
+    "empty": "No employees found",
+    "noManager": "No manager assigned",
+    "employeeNo": "Employee no {{code}}",
+    "personalInfo": "Personal details",
+    "jobInfo": "Employment details",
+    "salaryInfo": "Salary details",
+    "leaveStatus": "Leave balance",
+    "personnelFile": "Personnel file",
+    "address": "Address",
+    "emergencyContact": "Emergency contact",
+    "manager": "Manager",
+    "socialSecurityNo": "Social security no",
+    "stats": {
+      "active": "Active employees",
+      "onLeave": "On leave",
+      "seasonal": "Seasonal",
+      "monthlyGross": "Monthly gross payroll"
+    }
+  },
+  "shifts": {
+    "title": "Shift Planning",
+    "description": "Weekly shift roster. Click a cell to change an employee's shift.",
+    "updated": "Shift updated.",
+    "dayOff": "Off",
+    "previousWeek": "Previous week",
+    "thisWeek": "This week",
+    "nextWeek": "Next week",
+    "legendDescription": "Yellow and orange cells mark busy shifts; grey cells mark the weekly day off.",
+    "dailyStaffing": "Daily headcount",
+    "changeShift": "Change shift",
+    "noWork": "No work",
+    "break": "{{minutes}} min break",
+    "stats": {
+      "planned": "Planned shifts",
+      "workingThisWeek": "Working this week",
+      "dailyAverage": "Daily average",
+      "lowestStaffing": "Lowest headcount"
+    }
+  },
+  "attendance": {
+    "title": "Attendance",
+    "description": "Attendance, lateness and overtime records. Payroll is calculated from this data.",
+    "daysWorked": "Days worked",
+    "absent": "Absent",
+    "onLeave": "On leave",
+    "lateness": "Lateness",
+    "lateCount_one": "{{count}} time",
+    "lateCount_other": "{{count}} times",
+    "totalHours": "Total hours",
+    "overtime": "Overtime",
+    "absenteeism": "Absences",
+    "attendanceRate": "Attendance rate",
+    "statusBreakdown": "Daily status breakdown",
+    "statusBreakdownDescription": "All records between {{from}} and {{to}}.",
+    "searchPlaceholder": "Employee name",
+    "empty": "No attendance records found",
+    "exportFileName": "attendance",
+    "exportSuccess": "Attendance report downloaded."
+  },
+  "leaves": {
+    "title": "Leave Requests",
+    "description": "Employee leave applications and approvals. Approved annual leave is deducted from the employee's balance.",
+    "requestNo": "Request no",
+    "leaveType": "Leave type",
+    "allTypes": "All types",
+    "reason": "Reason",
+    "coveredBy": "Covered by",
+    "searchPlaceholder": "Employee name or request no",
+    "empty": "No leave requests found",
+    "decided": "Leave request for {{employee}} {{status}}.",
+    "approveTitle": "Approve leave request",
+    "rejectTitle": "Reject leave request",
+    "decisionSummary": "{{days}}-day {{type}} request for {{employee}} between {{from}} and {{to}}.",
+    "decisionNote": "Decision note",
+    "decisionNotePlaceholder": "Optional note",
+    "stats": {
+      "pending": "Awaiting approval",
+      "approved": "Approved requests",
+      "upcoming": "Upcoming leave",
+      "totalDays": "Total leave days"
+    }
+  },
+  "payroll": {
+    "title": "Payroll",
+    "description": "Period-based salary calculation, social security deductions and net pay breakdown.",
+    "forbidden": "You are not allowed to view payroll data",
+    "forbiddenDescription": "This screen is available only to HR and finance managers.",
+    "days": "Days",
+    "totalEarnings": "Total earnings",
+    "deductions": "Deductions",
+    "totalDeductions": "Total deductions",
+    "earnings": "Earnings",
+    "netPay": "Net pay",
+    "searchPlaceholder": "Search employee or department",
+    "empty": "No payroll records found",
+    "exportFileName": "payroll",
+    "exportSuccess": "Payroll summary downloaded.",
+    "periodSummary": "{{period}} period summary",
+    "payslipFor": "Payslip for {{period}}",
+    "payslipNote": "Days worked: {{days}}. Deduction rates follow current social security and tax legislation.",
+    "employeeCount_one": "{{count}} employee",
+    "employeeCount_other": "{{count}} employees",
+    "paidOn": "paid {{date}}",
+    "runStatuses": {
+      "draft": "Draft",
+      "calculated": "Calculated",
+      "approved": "Approved",
+      "paid": "Paid"
+    },
+    "items": {
+      "sgkEmployee": "Employee social security",
+      "sgkEmployer": "Employer social security",
+      "incomeTax": "Income tax",
+      "stampTax": "Stamp tax",
+      "unemploymentInsurance": "Unemployment insurance",
+      "advanceDeduction": "Advance deduction",
+      "bonus": "Bonus",
+      "serviceCharge": "Service charge share",
+      "mealAllowance": "Meal allowance"
+    },
+    "stats": {
+      "employeeCount": "Employees",
+      "grossTotal": "Gross total",
+      "employerCost": "Employer cost"
+    }
+  },
+  "development": {
+    "title": "Performance & Training",
+    "description": "Employee reviews and mandatory training tracking. Expired certificates are flagged as warnings.",
+    "reviewer": "Reviewer",
+    "overallScore": "Overall score",
+    "distribution": "Distribution",
+    "training": "Training",
+    "provider": "Provider",
+    "completedAt": "Completed",
+    "validUntil": "Valid until",
+    "criteriaScores": "Scores by criterion",
+    "strengths": "Strengths",
+    "improvements": "Areas to improve",
+    "goals": "Period goals",
+    "reviewFor": "Review for {{period}}",
+    "searchReviews": "Employee or reviewer",
+    "searchTrainings": "Employee, training or provider",
+    "emptyReviews": "No reviews found",
+    "emptyTrainings": "No training records found",
+    "tabs": {
+      "reviews": "Performance reviews",
+      "trainings": "Training records"
+    },
+    "reviewStatuses": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "acknowledged": "Acknowledged"
+    },
+    "trainingStatuses": {
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "expired": "Expired"
+    },
+    "categories": {
+      "onboarding": "Onboarding",
+      "safety": "Occupational safety",
+      "service": "Service quality",
+      "hygiene": "Hygiene",
+      "language": "Foreign language",
+      "technical": "Technical"
+    },
+    "stats": {
+      "averageScore": "Average performance",
+      "topPerformers": "Top performers",
+      "completedTrainings": "Completed trainings",
+      "expiredCertificates": "Expired certificates"
+    }
+  }
+}

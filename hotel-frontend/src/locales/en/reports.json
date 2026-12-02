@@ -1,0 +1,137 @@
+{
+  "title": "Reports",
+  "description": "A catalogue of ready reports plus revenue management analyses. Reports are filtered by role permission.",
+  "revenue": "Revenue",
+  "generate": "Generate report",
+  "generating": "{{name}} is being generated. You will be notified when it is ready.",
+  "downloaded": "Report downloaded.",
+  "tabs": {
+    "catalog": "Report catalogue",
+    "pace": "Booking pace",
+    "forecast": "Occupancy forecast",
+    "segments": "Channel analysis",
+    "satisfaction": "Guest satisfaction"
+  },
+  "categories": {
+    "front_office": "Front office",
+    "revenue": "Revenue management",
+    "housekeeping": "Housekeeping",
+    "finance": "Finance",
+    "hr": "Human resources",
+    "inventory": "Inventory"
+  },
+  "catalog": {
+    "daily-flash": {
+      "name": "Daily Flash Report",
+      "description": "Occupancy, ADR, RevPAR and revenue summary for the day."
+    },
+    "arrivals": {
+      "name": "Arrivals List",
+      "description": "Expected arrivals and room assignments for the selected day."
+    },
+    "departures": {
+      "name": "Departures List",
+      "description": "Guests departing on the selected day and their balances."
+    },
+    "in-house": {
+      "name": "In-House Guests",
+      "description": "List of all guests currently staying."
+    },
+    "manager-flash": {
+      "name": "Manager Report",
+      "description": "Revenue, cost and profitability summary by department."
+    },
+    "pace": {
+      "name": "Booking Pace Report",
+      "description": "Booking pace for future dates versus last year."
+    },
+    "forecast": {
+      "name": "Occupancy Forecast",
+      "description": "Occupancy and revenue forecast for the next 30 days."
+    },
+    "source-production": {
+      "name": "Channel Production Report",
+      "description": "Room nights, revenue and commission analysis by channel."
+    },
+    "housekeeping-productivity": {
+      "name": "Housekeeping Productivity",
+      "description": "Rooms cleaned and average duration per employee."
+    },
+    "room-status": {
+      "name": "Room Status Report",
+      "description": "Live status of all rooms and the out-of-order list."
+    },
+    "trial-balance": {
+      "name": "Trial Balance",
+      "description": "Debit, credit and balance breakdown by account."
+    },
+    "income-statement": {
+      "name": "Income Statement",
+      "description": "Revenue and expense statement broken down by department."
+    },
+    "aging": {
+      "name": "Ageing Report",
+      "description": "Due-date analysis of agency and company receivables."
+    },
+    "cashier-audit": {
+      "name": "Cashier Audit Report",
+      "description": "Collections and cash variances per shift."
+    },
+    "payroll-summary": {
+      "name": "Payroll Summary",
+      "description": "Gross, deduction and net pay summary per period."
+    },
+    "attendance": {
+      "name": "Attendance Report",
+      "description": "Attendance, lateness and overtime breakdown."
+    },
+    "stock-valuation": {
+      "name": "Stock Valuation Report",
+      "description": "Stock quantity and monetary value per warehouse."
+    },
+    "consumption": {
+      "name": "Consumption Report",
+      "description": "Material consumption and cost by department."
+    }
+  },
+  "pace": {
+    "description": "Rooms on the books for future dates, compared with the same day last year and the budget target.",
+    "thisYear": "This year (on the books)",
+    "lastYear": "Last year, same day",
+    "lastYearShort": "Last year",
+    "budgetTarget": "Budget target",
+    "budget": "Budget",
+    "onTheBooks": "On the books",
+    "difference": "Difference",
+    "pickup7": "Last 7 days pickup",
+    "dailyBreakdown": "Daily breakdown",
+    "exportFileName": "booking-pace"
+  },
+  "forecast": {
+    "estimatedRoomRevenue": "Forecast room revenue",
+    "chartTitle": "30-day revenue forecast",
+    "chartDescription": "Current reservations and historical pickup trends are evaluated together.",
+    "tableTitle": "Daily forecast table",
+    "confirmedRooms": "Confirmed rooms",
+    "forecastSold": "Forecast sold",
+    "forecastOccupancy": "Forecast occupancy",
+    "forecastAdr": "Forecast ADR",
+    "groupBlock": "Group block",
+    "forecastRevenue": "Forecast revenue"
+  },
+  "segments": {
+    "title": "Channel production analysis",
+    "description": "Distribution of the last 30 days by booking channel.",
+    "share": "Share"
+  },
+  "satisfaction": {
+    "reviewCount": "{{formatted}} reviews",
+    "points": "points",
+    "summaryTitle": "Summary assessment",
+    "highestArea": "Highest rated area",
+    "lowestArea": "Lowest rated area",
+    "location": "Location",
+    "valueForMoney": "Value for money",
+    "totalReviews": "Total reviews"
+  }
+}

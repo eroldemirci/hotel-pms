@@ -1,0 +1,53 @@
+{
+  "title": "Inventory & Purchasing",
+  "description": "Warehouse stock, consumption movements, purchase orders and supplier records.",
+  "movement": "Movement",
+  "movementSaved": "Stock movement saved.",
+  "searchPlaceholder": "Item, code, supplier",
+  "allWarehouses": "All warehouses",
+  "onlyLowStock": "Low stock only",
+  "warehouseDistribution": "Warehouse distribution",
+  "itemCount_one": "{{count}} item",
+  "itemCount_other": "{{count}} items",
+  "tabs": {
+    "items": "Stock items",
+    "movements": "Movements",
+    "orders": "Purchasing",
+    "suppliers": "Suppliers"
+  },
+  "stats": {
+    "stockValue": "Stock value",
+    "lowStock": "Below minimum",
+    "openOrders": "Open orders",
+    "expiringSoon": "Expiring within 30 days"
+  },
+  "movementTypes": {
+    "in": "Receipt",
+    "out": "Issue",
+    "transfer": "Transfer",
+    "waste": "Waste",
+    "count_adjustment": "Count adjustment"
+  },
+  "adjust": {
+    "title": "Stock movement",
+    "current": "On hand {{quantity}} {{unit}}",
+    "movementType": "Movement type",
+    "unit": "Unit: {{unit}}"
+  },
+  "columns": {
+    "item": "Item",
+    "warehouse": "Warehouse",
+    "onHand": "On hand",
+    "minLevel": "Min. level",
+    "averageCost": "Average cost",
+    "totalValue": "Total value",
+    "expiry": "Expiry",
+    "createdBy": "Recorded by",
+    "order": "Order",
+    "supplier": "Supplier",
+    "lines": "Lines",
+    "expectedDelivery": "Expected delivery",
+    "contact": "Contact",
+    "rating": "Rating"
+  }
+}

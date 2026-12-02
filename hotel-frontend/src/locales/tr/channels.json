@@ -1,0 +1,71 @@
+{
+  "title": "Kanal Yönetimi",
+  "description": "Online satış kanallarının bağlantı durumu, fiyat gönderimi ve kanal bazlı kârlılık analizi.",
+  "syncSuccess": "{{channel}} kanalına fiyat ve müsaitlik gönderildi.",
+  "channelTypes": {
+    "ota": "Online kanal",
+    "gds": "Global dağıtım",
+    "direct": "Doğrudan",
+    "metasearch": "Karşılaştırma",
+    "wholesaler": "Toptancı"
+  },
+  "stats": {
+    "connected": "Bağlı kanal",
+    "monthlyRevenue": "Aylık kanal geliri",
+    "commissionCost": "Komisyon maliyeti",
+    "syncErrors": "Senkron hatası"
+  },
+  "errorBanner": {
+    "title": "{{count}} kanalda fiyat ve müsaitlik gönderimi başarısız oldu.",
+    "description": "Gönderim yapılamayan kanallarda eski fiyatlar geçerli kalır ve aşırı rezervasyon riski doğar. Kanalları yeniden senkronize edin."
+  },
+  "card": {
+    "monthlyReservations": "Aylık rezervasyon",
+    "monthlyRevenue": "Aylık gelir",
+    "roomTypeMapping": "Oda tipi eşleştirmesi",
+    "lastSync": "Son gönderim {{date}}",
+    "neverSynced": "Henüz gönderim yapılmadı",
+    "sync": "Senkronize et"
+  },
+  "chart": {
+    "title": "Kanal kârlılığı",
+    "description": "Brüt gelir ile komisyon sonrası net gelir karşılaştırması.",
+    "netAfterCommission": "Komisyon sonrası net"
+  },
+  "columns": {
+    "channel": "Kanal",
+    "reservations": "Rezervasyon",
+    "roomNights": "Oda gecesi",
+    "grossRevenue": "Brüt gelir",
+    "commission": "Komisyon",
+    "netRevenue": "Net gelir",
+    "netAdr": "Net ADR",
+    "cancellationRate": "İptal oranı"
+  },
+  "performance": {
+    "title": "Kanal performansı",
+    "description": "Net ADR, komisyon düştükten sonra oda başına kalan geliri gösterir. Kanal seçimi bu sayıya göre yapılır."
+  },
+  "logs": {
+    "title": "Senkronizasyon kayıtları",
+    "description": "Son gönderim ve çekim işlemleri.",
+    "time": "Zaman",
+    "operation": "İşlem",
+    "direction": "Yön",
+    "push": "Gönderim",
+    "pull": "Çekim",
+    "affectedDates": "Etkilenen tarih",
+    "result": "Sonuç",
+    "types": {
+      "rates": "Fiyat",
+      "availability": "Müsaitlik",
+      "reservations": "Rezervasyon",
+      "restrictions": "Kısıtlar"
+    },
+    "statuses": {
+      "success": "Başarılı",
+      "partial": "Kısmi",
+      "failed": "Başarısız"
+    }
+  }
+}

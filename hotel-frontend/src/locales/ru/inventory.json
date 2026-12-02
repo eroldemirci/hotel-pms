@@ -1,0 +1,55 @@
+{
+  "title": "Склад и закупки",
+  "description": "Складские остатки, движения, заказы на закупку и данные поставщиков.",
+  "movement": "Движение",
+  "movementSaved": "Движение по складу сохранено.",
+  "searchPlaceholder": "Позиция, код, поставщик",
+  "allWarehouses": "Все склады",
+  "onlyLowStock": "Только ниже минимума",
+  "warehouseDistribution": "Распределение по складам",
+  "itemCount_one": "{{count}} позиция",
+  "itemCount_few": "{{count}} позиции",
+  "itemCount_many": "{{count}} позиций",
+  "itemCount_other": "{{count}} позиций",
+  "tabs": {
+    "items": "Позиции склада",
+    "movements": "Движения",
+    "orders": "Закупки",
+    "suppliers": "Поставщики"
+  },
+  "stats": {
+    "stockValue": "Стоимость запасов",
+    "lowStock": "Ниже минимума",
+    "openOrders": "Открытые заказы",
+    "expiringSoon": "Истекает в течение 30 дней"
+  },
+  "movementTypes": {
+    "in": "Приход",
+    "out": "Расход",
+    "transfer": "Перемещение",
+    "waste": "Списание",
+    "count_adjustment": "Корректировка по инвентаризации"
+  },
+  "adjust": {
+    "title": "Движение по складу",
+    "current": "В наличии {{quantity}} {{unit}}",
+    "movementType": "Тип движения",
+    "unit": "Единица: {{unit}}"
+  },
+  "columns": {
+    "item": "Позиция",
+    "warehouse": "Склад",
+    "onHand": "В наличии",
+    "minLevel": "Мин. уровень",
+    "averageCost": "Средняя себестоимость",
+    "totalValue": "Общая стоимость",
+    "expiry": "Срок годности",
+    "createdBy": "Оформил",
+    "order": "Заказ",
+    "supplier": "Поставщик",
+    "lines": "Позиций",
+    "expectedDelivery": "Ожидаемая поставка",
+    "contact": "Контакт",
+    "rating": "Рейтинг"
+  }
+}

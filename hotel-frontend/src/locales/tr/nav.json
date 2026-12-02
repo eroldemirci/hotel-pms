@@ -1,0 +1,58 @@
+{
+  "brand": {
+    "propertyName": "Kestrel Bay Resort",
+    "suite": "Otel Yönetim Sistemi"
+  },
+  "groups": {
+    "operations": "Operasyon",
+    "commercial": "Ticari",
+    "finance": "Finans",
+    "management": "Yönetim"
+  },
+  "sections": {
+    "dashboard": "Genel Bakış",
+    "frontDesk": "Ön Büro",
+    "reservations": "Rezervasyonlar",
+    "rooms": "Odalar",
+    "housekeeping": "Kat Hizmetleri",
+    "maintenance": "Teknik Servis",
+    "rates": "Fiyat Yönetimi",
+    "channels": "Kanal Yönetimi",
+    "guestsAndCompanies": "Misafir ve Firmalar",
+    "pos": "Satış Noktaları",
+    "accounting": "Muhasebe",
+    "inventory": "Stok ve Satın Alma",
+    "hr": "İnsan Kaynakları",
+    "reports": "Raporlar",
+    "settings": "Ayarlar"
+  },
+  "items": {
+    "frontDeskDaily": "Günlük İşlemler",
+    "roomRack": "Oda Planı",
+    "nightAudit": "Gece Denetimi",
+    "reservationList": "Rezervasyon Listesi",
+    "tapeChart": "Doluluk Takvimi",
+    "newReservation": "Yeni Rezervasyon",
+    "guests": "Misafirler",
+    "companies": "Firma ve Acentalar",
+    "folios": "Misafir Folyoları",
+    "payments": "Tahsilatlar",
+    "invoices": "Faturalar",
+    "cashier": "Kasa Vardiyaları",
+    "journal": "Yevmiye Fişleri",
+    "expenses": "Giderler",
+    "chartOfAccounts": "Hesap Planı",
+    "financialStatements": "Mali Tablolar",
+    "employees": "Personel Kayıtları",
+    "shifts": "Vardiya Planlama",
+    "attendance": "Puantaj",
+    "leaves": "İzin Talepleri",
+    "payroll": "Bordro",
+    "development": "Performans ve Eğitim"
+  },
+  "sidebar": {
+    "collapse": "Menüyü daralt",
+    "closeMenu": "Menüyü kapat",
+    "openMenu": "Menüyü aç"
+  }
+}

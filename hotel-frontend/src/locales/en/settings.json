@@ -1,0 +1,103 @@
+{
+  "title": "Settings",
+  "description": "Property details, user accounts, role permissions and the system audit log.",
+  "tabs": {
+    "property": "Property details",
+    "users": "Users",
+    "roles": "Roles & permissions",
+    "audit": "Audit log"
+  },
+  "property": {
+    "description": "Core details used on invoices and reports.",
+    "name": "Property name",
+    "legalName": "Legal name",
+    "taxNumber": "Tax number",
+    "city": "City",
+    "address": "Address",
+    "checkInTime": "Check-in time",
+    "checkInHint": "Standard check-in time",
+    "checkOutTime": "Check-out time",
+    "checkOutHint": "Standard check-out time",
+    "nightAuditTime": "Night audit time",
+    "nightAuditHint": "Time the automatic day close runs",
+    "save": "Save changes",
+    "saved": "Property details updated.",
+    "systemInfo": "System information",
+    "businessDate": "Current business date",
+    "totalRooms": "Total rooms",
+    "timezone": "Time zone",
+    "starRating": "Star rating"
+  },
+  "users": {
+    "title": "User accounts",
+    "description": "Staff accounts with access to the system.",
+    "user": "User",
+    "role": "Role",
+    "twoFactor": "Two-factor authentication",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "lastLogin": "Last sign-in",
+    "searchPlaceholder": "Search name, email or role",
+    "statusUpdated": "User status updated.",
+    "statuses": {
+      "active": "Active",
+      "invited": "Invited",
+      "suspended": "Suspended"
+    }
+  },
+  "roles": {
+    "systemRole": "System role",
+    "permissionCount_one": "{{count}} permission",
+    "permissionCount_other": "{{count}} permissions",
+    "userCount_one": "{{count}} user",
+    "userCount_other": "{{count}} users",
+    "editPermissions": "Edit permissions",
+    "savePermissions": "Save permissions",
+    "saved": "Role permissions updated.",
+    "permissionsHint": "Permissions are defined per module and action. Removing one hides the related menu and screen for that role.",
+    "selectedPermissions": "{{count}} permissions selected."
+  },
+  "audit": {
+    "description": "An immutable record of critical actions performed in the system.",
+    "time": "Time",
+    "action": "Action",
+    "record": "Record",
+    "searchPlaceholder": "Search user, action or record"
+  },
+  "permissionGroups": {
+    "dashboard": "Overview",
+    "reservation": "Reservations",
+    "frontdesk": "Front desk",
+    "room": "Rooms",
+    "rate": "Rate management",
+    "guest": "Guests",
+    "housekeeping": "Housekeeping",
+    "maintenance": "Maintenance",
+    "pos": "Points of sale",
+    "billing": "Folios & payments",
+    "accounting": "Accounting",
+    "hr": "Human resources",
+    "inventory": "Inventory",
+    "channel": "Channel manager",
+    "report": "Reports",
+    "settings": "Settings",
+    "user": "Users"
+  },
+  "permissionActions": {
+    "view": "View",
+    "create": "Create",
+    "update": "Edit",
+    "cancel": "Cancel",
+    "checkin": "Check in",
+    "checkout": "Check out",
+    "roommove": "Room move",
+    "merge": "Merge",
+    "operate": "Operate",
+    "post": "Post",
+    "refund": "Refund",
+    "void": "Void",
+    "close": "Close",
+    "payroll": "Payroll",
+    "export": "Export"
+  }
+}

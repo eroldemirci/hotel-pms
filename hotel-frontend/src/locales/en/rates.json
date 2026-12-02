@@ -1,0 +1,56 @@
+{
+  "title": "Rate Management",
+  "description": "Daily rate calendar, rate plans and cancellation policies. Calendar changes are pushed to connected channels.",
+  "bulkUpdate": "Bulk update",
+  "tabs": {
+    "calendar": "Rate calendar",
+    "plans": "Rate plans",
+    "policies": "Cancellation policies"
+  },
+  "bulk": {
+    "title": "Bulk rate update",
+    "description": "Changes prices and restrictions for the selected date range in one operation.",
+    "updated": "{{count}} dates updated.",
+    "roomTypes": "Room types",
+    "roomTypesHint": "If none are selected, all room types are updated.",
+    "mode": "Update mode",
+    "modePercent": "Percentage change",
+    "modeFixed": "Fixed price",
+    "changePercent": "Change (%)",
+    "changePercentHint": "A negative value applies a discount",
+    "newPrice": "New price",
+    "minStay": "Minimum stay",
+    "minStayHint": "Left empty means unchanged",
+    "closeDates": "Close these dates for sale"
+  },
+  "calendar": {
+    "full": "Full",
+    "min": "min {{count}}",
+    "closed": "Closed for sale",
+    "weekend": "Weekend",
+    "legendPlan": "Prices are shown for the selected plan"
+  },
+  "plans": {
+    "description": "Board type, cancellation terms and channel mappings.",
+    "baseDifference": "Base rate difference",
+    "minNights": "Min. nights",
+    "advanceBooking": "Advance",
+    "refund": "Refund",
+    "channels": "Channels",
+    "channelCount_one": "{{count}} channel",
+    "channelCount_other": "{{count}} channels"
+  },
+  "policies": {
+    "description": "Deduction rules applied when a reservation is cancelled.",
+    "policy": "Policy",
+    "freeCancellation": "Free cancellation",
+    "hoursBefore": "{{count}} hours before",
+    "penalty": "Penalty",
+    "penaltyTypes": {
+      "none": "None",
+      "first_night": "First night charge",
+      "percent": "{{value}}% of the total",
+      "full": "Full amount"
+    }
+  }
+}

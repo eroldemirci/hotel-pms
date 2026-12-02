@@ -1,0 +1,73 @@
+{
+  "identityMasked": "Скрыто в соответствии с требованиями о персональных данных",
+  "points_one": "{{count}} балл",
+  "points_few": "{{count}} балла",
+  "points_many": "{{count}} баллов",
+  "points_other": "{{count}} баллов",
+  "staysSummary": "заездов: {{stays}} / ночей: {{nights}}",
+  "columns": {
+    "nationality": "Гражданство",
+    "identity": "Документ",
+    "loyalty": "Лояльность",
+    "stays": "Проживания",
+    "totalSpend": "Общие расходы",
+    "lastStay": "Последнее проживание"
+  },
+  "filters": {
+    "allTiers": "Все уровни"
+  },
+  "stats": {
+    "registered": "Гостей в базе",
+    "vip": "VIP-гости",
+    "marketingConsent": "Согласие на рассылку",
+    "blacklisted": "В чёрном списке"
+  },
+  "list": {
+    "title": "Гости",
+    "description": "Профили гостей, уровни лояльности и история проживания. Данные документов маскируются.",
+    "searchPlaceholder": "Имя, почта, телефон или гражданство",
+    "empty": "Гости не найдены"
+  },
+  "detail": {
+    "registeredOn": "Дата регистрации {{date}}",
+    "blacklistedTitle": "Гость в чёрном списке",
+    "totalStays": "Всего проживаний",
+    "totalNights": "Всего ночей",
+    "loyaltyPoints": "Баллы лояльности",
+    "profile": "Профиль",
+    "nationalId": "Удостоверение личности",
+    "passport": "Паспорт",
+    "birthDate": "Дата рождения",
+    "cityCountry": "Город / Страна",
+    "preferences": "Предпочтения и заметки",
+    "preferencesDescription": "Показывается службам, чтобы персонализировать впечатление гостя.",
+    "noPreferences": "Предпочтения не записаны.",
+    "allergies": "Аллергии",
+    "stayHistory": "История проживаний",
+    "reservationCount_one": "{{count}} бронь",
+    "reservationCount_few": "{{count}} брони",
+    "reservationCount_many": "{{count}} броней",
+    "reservationCount_other": "{{count}} броней",
+    "noHistory": "Прошлых броней не найдено"
+  },
+  "companies": {
+    "title": "Компании и агентства",
+    "description": "Договорные и расчётные данные корпоративных клиентов, турагентств и онлайн-каналов.",
+    "company": "Компания",
+    "tax": "Налоги",
+    "commission": "Комиссия",
+    "paymentTerm": "Отсрочка",
+    "currentBalance": "Баланс расчётов",
+    "active": "Активна",
+    "inactive": "Неактивна",
+    "searchPlaceholder": "Название, контакт, ИНН",
+    "allTypes": "Все типы",
+    "empty": "Компании не найдены",
+    "stats": {
+      "registered": "Компаний в базе",
+      "agencies": "Агентства и каналы",
+      "avgCommission": "Средняя комиссия",
+      "receivables": "Общая задолженность"
+    }
+  }
+}

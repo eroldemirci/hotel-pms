@@ -1,0 +1,62 @@
+{
+  "title": "Maintenance",
+  "description": "Fault reports, work orders and preventive maintenance. Faults that block a room automatically stop it from being sold.",
+  "searchPlaceholder": "Work order no, title, room or technician",
+  "orderUpdated": "{{code}} updated.",
+  "roomSaleBlocked": "Room not sellable",
+  "emptyOrders": "No work orders found",
+  "assetsTitle": "Assets and equipment",
+  "assetsDescription": "Preventive maintenance plans and warranty details.",
+  "tabs": {
+    "orders": "Work orders",
+    "assets": "Assets"
+  },
+  "stats": {
+    "openOrders": "Open work orders",
+    "critical": "Critical priority",
+    "blocking": "Blocking room sales",
+    "assetsDue": "Assets due for service"
+  },
+  "columns": {
+    "workOrder": "Work order",
+    "location": "Location",
+    "priority": "Priority",
+    "assignee": "Assignee",
+    "reported": "Reported",
+    "asset": "Asset",
+    "vendor": "Service vendor",
+    "interval": "Service interval",
+    "lastService": "Last service",
+    "nextService": "Next service"
+  },
+  "filters": {
+    "allStatuses": "All statuses",
+    "allPriorities": "All priorities"
+  },
+  "assetStatus": {
+    "operational": "Operational",
+    "needs_service": "Needs service",
+    "under_repair": "Under repair",
+    "retired": "Retired"
+  },
+  "actions": {
+    "inProgress": "In progress",
+    "onHold": "Put on hold",
+    "resolve": "Mark as resolved"
+  },
+  "detail": {
+    "reportedBy": "Reported by",
+    "reportedAt": "Reported at",
+    "technician": "Assigned technician",
+    "unassigned": "Unassigned",
+    "dueAt": "Due",
+    "resolvedAt": "Resolved at",
+    "laborTime": "Labour time",
+    "partsCost": "Parts cost",
+    "resolutionNote": "Resolution note",
+    "resolutionHint": "Saved when the status is updated",
+    "resolutionPlaceholder": "Work performed, parts replaced...",
+    "assignTechnician": "Assign technician",
+    "selectTechnician": "Select a technician"
+  }
+}

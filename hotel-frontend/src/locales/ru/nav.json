@@ -1,0 +1,58 @@
+{
+  "brand": {
+    "propertyName": "Kestrel Bay Resort",
+    "suite": "Система управления отелем"
+  },
+  "groups": {
+    "operations": "Операции",
+    "commercial": "Коммерция",
+    "finance": "Финансы",
+    "management": "Управление"
+  },
+  "sections": {
+    "dashboard": "Обзор",
+    "frontDesk": "Служба приёма",
+    "reservations": "Бронирования",
+    "rooms": "Номера",
+    "housekeeping": "Хозяйственная служба",
+    "maintenance": "Техническая служба",
+    "rates": "Управление тарифами",
+    "channels": "Каналы продаж",
+    "guestsAndCompanies": "Гости и компании",
+    "pos": "Точки продаж",
+    "accounting": "Бухгалтерия",
+    "inventory": "Склад и закупки",
+    "hr": "Персонал",
+    "reports": "Отчёты",
+    "settings": "Настройки"
+  },
+  "items": {
+    "frontDeskDaily": "Операции дня",
+    "roomRack": "План номеров",
+    "nightAudit": "Ночной аудит",
+    "reservationList": "Список броней",
+    "tapeChart": "Шахматка",
+    "newReservation": "Новое бронирование",
+    "guests": "Гости",
+    "companies": "Компании и агентства",
+    "folios": "Счета гостей",
+    "payments": "Платежи",
+    "invoices": "Счета-фактуры",
+    "cashier": "Кассовые смены",
+    "journal": "Журнал проводок",
+    "expenses": "Расходы",
+    "chartOfAccounts": "План счетов",
+    "financialStatements": "Финансовая отчётность",
+    "employees": "Кадровые записи",
+    "shifts": "Планирование смен",
+    "attendance": "Табель учёта",
+    "leaves": "Заявки на отпуск",
+    "payroll": "Расчёт зарплаты",
+    "development": "Оценка и обучение"
+  },
+  "sidebar": {
+    "collapse": "Свернуть меню",
+    "closeMenu": "Закрыть меню",
+    "openMenu": "Открыть меню"
+  }
+}

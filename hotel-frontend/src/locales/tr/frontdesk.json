@@ -1,0 +1,117 @@
+{
+  "group": "Grup",
+  "floor": "{{floor}}. kat",
+  "guestCount_one": "{{count}} kişi",
+  "guestCount_other": "{{count}} kişi",
+  "actions": {
+    "checkIn": "Giriş yap",
+    "checkOut": "Çıkış yap",
+    "process": "İşlem"
+  },
+  "tabs": {
+    "arrivals": "Girişler",
+    "departures": "Çıkışlar",
+    "inHouse": "Otelde kalanlar"
+  },
+  "stats": {
+    "pendingArrivals": "Bekleyen giriş",
+    "pendingDepartures": "Bekleyen çıkış",
+    "unassigned": "Oda atanmamış",
+    "withBalance": "Bakiyeli misafir"
+  },
+  "daily": {
+    "title": "Ön Büro — Günlük İşlemler",
+    "description": "Bugünün girişleri, çıkışları ve otelde konaklayan misafirler tek ekranda yönetilir.",
+    "walkIn": "Kapıdan misafir",
+    "searchPlaceholder": "Misafir, oda veya rezervasyon kodu",
+    "emptyDescription": "Seçilen sekmede gösterilecek rezervasyon yok."
+  },
+  "checkIn": {
+    "title": "Giriş işlemi",
+    "complete": "Girişi tamamla",
+    "success": "Giriş işlemi tamamlandı.",
+    "failed": "Giriş yapılamadı.",
+    "roomSelection": "Oda seçimi",
+    "noRoomTitle": "Uygun oda bulunamadı",
+    "noRoomDescription": "Bu oda tipinde boş ve satışa açık oda yok. Oda tipi değişikliği gerekebilir.",
+    "note": "Giriş notu",
+    "notePlaceholder": "Resepsiyon notu, kimlik kaydı, araç plakası..."
+  },
+  "checkOut": {
+    "title": "Çıkış işlemi",
+    "complete": "Çıkışı tamamla",
+    "settleAndComplete": "Tahsil et ve çıkış yap",
+    "success": "Çıkış işlemi tamamlandı. Oda kat hizmetlerine bildirildi.",
+    "failed": "Çıkış yapılamadı.",
+    "totalSpend": "Toplam harcama",
+    "balanceWarning": "Ödenmemiş bakiye var. Çıkış onaylandığında kalan tutar tahsil edilmiş sayılır ve folyo kapatılır. Cari hesaba aktarım gerekiyorsa önce folyo ekranından işlem yapın.",
+    "openFolio": "Folyo detayını aç"
+  },
+  "rack": {
+    "title": "Oda Planı",
+    "description": "Tüm odaların anlık durumu. Bir odaya tıklayarak detayını görebilir ve durumunu değiştirebilirsiniz.",
+    "statusUpdated": "Oda {{room}} durumu güncellendi.",
+    "filters": {
+      "vacant": "Boş",
+      "occupied": "Dolu",
+      "attention": "Dikkat"
+    },
+    "departureOn": "{{date}} çıkış",
+    "floorBlock": "Kat / Blok",
+    "departureDate": "Çıkış tarihi",
+    "lastCleaned": "Son temizlik",
+    "outOfOrderRecord": "Arıza kaydı",
+    "estimatedEnd": "Tahmini bitiş: {{date}}",
+    "changeStatus": "Durum değiştir"
+  },
+  "nightAudit": {
+    "title": "Gece Denetimi",
+    "description": "Günü kapatan işlem zinciri. Oda ücretleri işlenir, gelmeyen rezervasyonlar işaretlenir, muhasebe fişleri oluşturulur ve iş günü bir sonraki tarihe geçer.",
+    "start": "Gece denetimini başlat",
+    "startAction": "Başlat",
+    "alreadyDone": "Bugün için tamamlandı",
+    "completed": "Gece denetimi tamamlandı. İş günü ilerletildi.",
+    "failed": "Gece denetimi tamamlanamadı.",
+    "chargesToPost": "İşlenecek oda ücreti",
+    "estimatedAmount": "Tahmini tutar",
+    "warnings": "Uyarı",
+    "stepsTitle": "İşlem adımları",
+    "stepsDoneDescription": "Denetim tamamlandı. Aşağıda çalışan adımlar listeleniyor.",
+    "stepsPendingDescription": "Başlatmadan önce kontrol edilmesi gereken adımlar.",
+    "whyTitle": "Denetim neden önemli",
+    "why1": "Gece denetimi otelin muhasebe gününü kapatır. Çalıştırılmadan geçen bir günde oda ücretleri işlenmez, gelir raporları eksik kalır ve ertesi günün doluluk hesabı yanlış çıkar.",
+    "why2": "Denetim sırasında bekleyen girişler gelmedi olarak işaretlenir, açık adisyonlar kapatılır ve kasa vardiyaları sonlandırılır. Bu yüzden işlemden önce tüm resepsiyon hareketlerinin tamamlanmış olması gerekir.",
+    "why3": "Üretim ortamında bu iş planlanmış görev olarak her gece {{time}} saatinde otomatik çalışır. Bu ekran manuel çalıştırma ve denetim izleme içindir.",
+    "beforeStart": "Başlatmadan önce",
+    "beforeStartDescription": "Aşağıdaki başlıklar denetim sonucunu etkiler.",
+    "summary": "Denetim özeti",
+    "postedCharges": "İşlenen oda ücreti",
+    "markedNoShow": "Gelmedi işaretlenen",
+    "runBy": "Çalıştıran",
+    "confirmRoll": "İş günü {{date}} tarihinden bir sonraki güne ilerletilecek.",
+    "confirmWarnings": "{{count}} uyarı var, işlem yine de devam edecek.",
+    "confirmIrreversible": "Bu işlem geri alınamaz.",
+    "steps": {
+      "pending_arrivals": "Bekleyen girişler kontrol edilir",
+      "pending_departures": "Bekleyen çıkışlar kontrol edilir",
+      "post_room_charges": "Oda ücretleri ve vergiler işlenir",
+      "post_city_tax": "Konaklama vergisi hesaplanır",
+      "close_pos": "Açık adisyonlar kapatılır",
+      "cashier_close": "Kasa vardiyaları kapatılır",
+      "open_balances": "Açık bakiyeler raporlanır",
+      "journal_post": "Muhasebe fişleri oluşturulur",
+      "roll_business_date": "İş günü ilerletilir"
+    },
+    "messages": {
+      "willMarkNoShow": "{{count}} rezervasyon gelmedi olarak işaretlenecek.",
+      "noPendingArrivals": "Bekleyen giriş yok.",
+      "pendingDepartures": "{{count}} misafirin çıkışı yapılmamış.",
+      "allDeparturesDone": "Tüm çıkışlar tamamlanmış.",
+      "willPostCharges": "{{count}} oda için ücret işlenecek.",
+      "openChecks": "{{count}} açık adisyon var.",
+      "foliosWithBalance": "{{count}} folyoda bakiye var.",
+      "markedNoShow": "{{count}} kayıt gelmedi olarak işaretlendi.",
+      "postedCharges": "{{count}} oda ücreti işlendi."
+    }
+  }
+}

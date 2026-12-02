@@ -1,0 +1,58 @@
+{
+  "brand": {
+    "propertyName": "Kestrel Bay Resort",
+    "suite": "Hotel Management System"
+  },
+  "groups": {
+    "operations": "Operations",
+    "commercial": "Commercial",
+    "finance": "Finance",
+    "management": "Management"
+  },
+  "sections": {
+    "dashboard": "Overview",
+    "frontDesk": "Front Desk",
+    "reservations": "Reservations",
+    "rooms": "Rooms",
+    "housekeeping": "Housekeeping",
+    "maintenance": "Maintenance",
+    "rates": "Rate Management",
+    "channels": "Channel Manager",
+    "guestsAndCompanies": "Guests & Companies",
+    "pos": "Points of Sale",
+    "accounting": "Accounting",
+    "inventory": "Inventory & Purchasing",
+    "hr": "Human Resources",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "items": {
+    "frontDeskDaily": "Daily Operations",
+    "roomRack": "Room Rack",
+    "nightAudit": "Night Audit",
+    "reservationList": "Reservation List",
+    "tapeChart": "Tape Chart",
+    "newReservation": "New Reservation",
+    "guests": "Guests",
+    "companies": "Companies & Agencies",
+    "folios": "Guest Folios",
+    "payments": "Payments",
+    "invoices": "Invoices",
+    "cashier": "Cashier Shifts",
+    "journal": "Journal Entries",
+    "expenses": "Expenses",
+    "chartOfAccounts": "Chart of Accounts",
+    "financialStatements": "Financial Statements",
+    "employees": "Employee Records",
+    "shifts": "Shift Planning",
+    "attendance": "Attendance",
+    "leaves": "Leave Requests",
+    "payroll": "Payroll",
+    "development": "Performance & Training"
+  },
+  "sidebar": {
+    "collapse": "Collapse menu",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu"
+  }
+}

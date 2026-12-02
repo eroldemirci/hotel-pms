@@ -1,0 +1,150 @@
+{
+  "account": "Account",
+  "allStatuses": "All statuses",
+  "departments": {
+    "frontOffice": "Front Office",
+    "foodBeverage": "Food & Beverage",
+    "spaWellness": "Spa & Wellness",
+    "allDepartments": "All departments",
+    "administration": "Administration",
+    "salesMarketing": "Sales & Marketing"
+  },
+  "incomeLines": {
+    "roomRevenue": "Room revenue",
+    "restaurantBarRevenue": "Restaurant and bar revenue",
+    "spaRevenue": "Spa revenue",
+    "minibarRevenue": "Minibar revenue",
+    "foodCost": "Food cost",
+    "beverageCost": "Beverage cost",
+    "spaSupplyCost": "Spa supplies cost",
+    "payrollCost": "Payroll cost",
+    "channelCommissions": "Channel commissions"
+  },
+  "journal": {
+    "title": "Journal Entries",
+    "description": "Accounting records generated automatically from night audit, payments, invoices and payroll.",
+    "entryNo": "Entry no",
+    "source": "Source",
+    "lines": "Lines",
+    "debit": "Debit",
+    "credit": "Credit",
+    "balanced": "Balanced",
+    "unbalanced": "Unbalanced",
+    "unbalancedWarning": "{{count}} entries have unequal debit and credit totals and cannot be posted.",
+    "searchPlaceholder": "Entry no or description",
+    "empty": "No journal entries found",
+    "postAction": "Post entry",
+    "posted": "{{number}} posted.",
+    "postFailed": "Debit and credit totals do not match; the entry cannot be posted.",
+    "period": "Period",
+    "postedBy": "Posted by",
+    "postedAt": "Posted at",
+    "entryLines": "Entry lines",
+    "sources": {
+      "night_audit": "Night audit",
+      "payment": "Payment",
+      "invoice": "Invoice",
+      "purchase": "Purchase",
+      "payroll": "Payroll",
+      "manual": "Manual entry",
+      "expense": "Expense"
+    },
+    "stats": {
+      "total": "Total entries",
+      "posted": "Posted",
+      "drafts": "Draft entries",
+      "postedAmount": "Posted amount"
+    }
+  },
+  "chart": {
+    "title": "Chart of Accounts",
+    "description": "Account tree aligned with the standard chart of accounts, cost centres and bank accounts.",
+    "tabs": {
+      "accounts": "Accounts",
+      "costCenters": "Cost centres",
+      "banks": "Bank accounts"
+    },
+    "postable": "Postable",
+    "postableYes": "Yes",
+    "groupAccount": "Group",
+    "costCenter": "Cost centre",
+    "manager": "Owner",
+    "budget": "Budget",
+    "actual": "Actual",
+    "usage": "Usage",
+    "searchPlaceholder": "Account code or name",
+    "accountType": "Account type",
+    "allTypes": "All types",
+    "costCenterSummary": "Total budget {{budget}} · Actual {{actual}}"
+  },
+  "expenses": {
+    "title": "Expenses",
+    "description": "Supplier invoices, operating expenses and the approval flow. Approved expenses post to the cost centre.",
+    "expense": "Expense",
+    "supplier": "Supplier",
+    "dueDate": "Due",
+    "amountSeries": "Expense amount",
+    "chartTitle": "Expenses by category",
+    "chartDescription": "Top 10 expense lines, excluding tax.",
+    "searchPlaceholder": "Expense no, description or supplier",
+    "empty": "No expense records found",
+    "stats": {
+      "total": "Total expenses",
+      "paid": "Paid",
+      "pending": "Awaiting approval",
+      "pendingAmount": "Pending amount"
+    }
+  },
+  "statements": {
+    "title": "Financial Statements",
+    "description": "Income statement, trial balance, receivables ageing and period close status.",
+    "lineItem": "Line item",
+    "currentPeriod": "Current period",
+    "previousPeriod": "Previous period",
+    "budgetVariance": "Budget variance",
+    "opening": "Opening",
+    "closing": "Closing",
+    "party": "Account holder",
+    "partyTypes": {
+      "company": "Company",
+      "supplier": "Supplier",
+      "guest": "Guest"
+    },
+    "notDue": "Not yet due",
+    "days": "{{range}} days",
+    "tabs": {
+      "income": "Income statement",
+      "trial": "Trial balance",
+      "aging": "Ageing",
+      "periods": "Periods"
+    },
+    "sections": {
+      "revenue": "Revenue",
+      "cost_of_sales": "Cost of sales",
+      "operating_expense": "Operating expenses",
+      "other": "Other"
+    },
+    "periodTotal": "Period total {{amount}}",
+    "trialDescription": "Debit, credit and balance breakdown of postable accounts.",
+    "agingTitle": "Receivables ageing",
+    "agingDescription": "Due-date analysis of agency, company and supplier balances.",
+    "periodStatuses": {
+      "open": "Open for posting",
+      "locked": "Under review",
+      "closed": "Closed"
+    },
+    "profit": "Profit",
+    "exportSuccess": "Report downloaded as CSV.",
+    "files": {
+      "income": "income-statement",
+      "trial": "trial-balance",
+      "aging": "ageing",
+      "periods": "periods"
+    },
+    "stats": {
+      "revenue": "Total revenue",
+      "grossProfit": "Gross profit",
+      "operatingProfit": "Operating profit"
+    }
+  }
+}

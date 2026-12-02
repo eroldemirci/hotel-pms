@@ -1,0 +1,71 @@
+{
+  "title": "Channel Manager",
+  "description": "Connection status of online sales channels, rate distribution and channel-level profitability.",
+  "syncSuccess": "Rates and availability pushed to {{channel}}.",
+  "channelTypes": {
+    "ota": "Online channel",
+    "gds": "Global distribution",
+    "direct": "Direct",
+    "metasearch": "Metasearch",
+    "wholesaler": "Wholesaler"
+  },
+  "stats": {
+    "connected": "Connected channels",
+    "monthlyRevenue": "Monthly channel revenue",
+    "commissionCost": "Commission cost",
+    "syncErrors": "Sync errors"
+  },
+  "errorBanner": {
+    "title": "Rate and availability push failed on {{count}} channels.",
+    "description": "Channels that failed to receive updates keep the old rates, creating an overbooking risk. Re-sync them."
+  },
+  "card": {
+    "monthlyReservations": "Monthly reservations",
+    "monthlyRevenue": "Monthly revenue",
+    "roomTypeMapping": "Room type mapping",
+    "lastSync": "Last push {{date}}",
+    "neverSynced": "Never synced",
+    "sync": "Sync now"
+  },
+  "chart": {
+    "title": "Channel profitability",
+    "description": "Gross revenue compared with net revenue after commission.",
+    "netAfterCommission": "Net after commission"
+  },
+  "columns": {
+    "channel": "Channel",
+    "reservations": "Reservations",
+    "roomNights": "Room nights",
+    "grossRevenue": "Gross revenue",
+    "commission": "Commission",
+    "netRevenue": "Net revenue",
+    "netAdr": "Net ADR",
+    "cancellationRate": "Cancellation rate"
+  },
+  "performance": {
+    "title": "Channel performance",
+    "description": "Net ADR shows the revenue left per room after commission. Channel selection is driven by this figure."
+  },
+  "logs": {
+    "title": "Synchronisation log",
+    "description": "Recent push and pull operations.",
+    "time": "Time",
+    "operation": "Operation",
+    "direction": "Direction",
+    "push": "Push",
+    "pull": "Pull",
+    "affectedDates": "Dates affected",
+    "result": "Result",
+    "types": {
+      "rates": "Rates",
+      "availability": "Availability",
+      "reservations": "Reservations",
+      "restrictions": "Restrictions"
+    },
+    "statuses": {
+      "success": "Success",
+      "partial": "Partial",
+      "failed": "Failed"
+    }
+  }
+}

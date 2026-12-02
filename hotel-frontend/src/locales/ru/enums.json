@@ -1,0 +1,233 @@
+{
+  "reservationStatus": {
+    "inquiry": "Запрос",
+    "option": "Опция",
+    "confirmed": "Подтверждено",
+    "checked_in": "Заселён",
+    "checked_out": "Выехал",
+    "cancelled": "Отменено",
+    "no_show": "Неявка",
+    "waitlist": "Лист ожидания"
+  },
+  "bookingSource": {
+    "direct": "Прямое",
+    "phone": "Телефон",
+    "walk_in": "Без брони",
+    "website": "Сайт",
+    "booking_com": "Booking.com",
+    "expedia": "Expedia",
+    "airbnb": "Airbnb",
+    "agency": "Агентство",
+    "corporate": "Корпоративный",
+    "tour_operator": "Туроператор"
+  },
+  "roomStatus": {
+    "vacant_clean": "Свободен / Чистый",
+    "vacant_dirty": "Свободен / Грязный",
+    "occupied_clean": "Занят / Чистый",
+    "occupied_dirty": "Занят / Грязный",
+    "inspected": "Проверен",
+    "out_of_order": "Неисправен",
+    "out_of_service": "Выведен из эксплуатации"
+  },
+  "housekeepingStatus": {
+    "clean": "Чистый",
+    "dirty": "Грязный",
+    "inspected": "Проверен",
+    "pickup": "Лёгкая уборка"
+  },
+  "hkTaskStatus": {
+    "pending": "Ожидает",
+    "in_progress": "В работе",
+    "done": "Выполнено",
+    "inspected": "Проверено",
+    "blocked": "Заблокировано"
+  },
+  "hkTaskType": {
+    "departure_clean": "Уборка после выезда",
+    "stayover_clean": "Текущая уборка",
+    "deep_clean": "Генеральная уборка",
+    "turndown": "Вечерний сервис",
+    "inspection": "Проверка",
+    "linen_change": "Смена белья"
+  },
+  "workOrderStatus": {
+    "open": "Открыта",
+    "assigned": "Назначена",
+    "in_progress": "В работе",
+    "on_hold": "Приостановлена",
+    "resolved": "Решена",
+    "closed": "Закрыта"
+  },
+  "workOrderCategory": {
+    "electrical": "Электрика",
+    "plumbing": "Сантехника",
+    "hvac": "Отопление / Кондиционирование",
+    "furniture": "Мебель",
+    "electronics": "Электроника",
+    "it": "ИТ",
+    "painting": "Покраска",
+    "other": "Прочее"
+  },
+  "priority": {
+    "low": "Низкий",
+    "normal": "Обычный",
+    "high": "Высокий",
+    "urgent": "Срочный",
+    "critical": "Критический"
+  },
+  "boardType": {
+    "RO": "Только номер",
+    "BB": "Завтрак включён",
+    "HB": "Полупансион",
+    "FB": "Полный пансион",
+    "AI": "Всё включено",
+    "UAI": "Ультра всё включено"
+  },
+  "paymentMethod": {
+    "cash": "Наличные",
+    "credit_card": "Кредитная карта",
+    "debit_card": "Дебетовая карта",
+    "bank_transfer": "Банковский перевод",
+    "online": "Онлайн-оплата",
+    "city_ledger": "Взаиморасчёты",
+    "voucher": "Ваучер",
+    "gift_card": "Подарочная карта"
+  },
+  "paymentType": {
+    "prepaid": "Предоплата",
+    "pay_at_hotel": "Оплата в отеле",
+    "city_ledger": "На взаиморасчёты",
+    "deposit": "Задаток получен"
+  },
+  "invoiceStatus": {
+    "draft": "Черновик",
+    "issued": "Выставлен",
+    "paid": "Оплачен",
+    "partially_paid": "Частично оплачен",
+    "overdue": "Просрочен",
+    "cancelled": "Отменён"
+  },
+  "folioStatus": {
+    "open": "Открыт",
+    "closed": "Закрыт",
+    "transferred": "Передан"
+  },
+  "employeeStatus": {
+    "active": "Работает",
+    "on_leave": "В отпуске",
+    "probation": "Испытательный срок",
+    "notice_period": "Отработка",
+    "terminated": "Уволен"
+  },
+  "employmentType": {
+    "full_time": "Полная занятость",
+    "part_time": "Частичная занятость",
+    "seasonal": "Сезонный",
+    "intern": "Стажёр",
+    "contractor": "По договору"
+  },
+  "leaveType": {
+    "annual": "Ежегодный отпуск",
+    "sick": "Больничный",
+    "unpaid": "Отпуск без содержания",
+    "maternity": "Декретный отпуск",
+    "paternity": "Отпуск по отцовству",
+    "marriage": "Отпуск по браку",
+    "bereavement": "Отпуск по утрате",
+    "excuse": "Отгул"
+  },
+  "requestStatus": {
+    "pending": "Ожидает согласования",
+    "approved": "Согласовано",
+    "rejected": "Отклонено",
+    "cancelled": "Отменено"
+  },
+  "shiftType": {
+    "morning": "Утренняя",
+    "evening": "Вечерняя",
+    "night": "Ночная",
+    "split": "Раздельная",
+    "off": "Выходной"
+  },
+  "attendanceStatus": {
+    "present": "Присутствует",
+    "absent": "Отсутствует",
+    "late": "Опоздание",
+    "leave": "В отпуске",
+    "holiday": "Праздничный день",
+    "off": "Выходной"
+  },
+  "loyaltyTier": {
+    "none": "Не участник",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
+  "companyType": {
+    "corporate": "Корпоративный клиент",
+    "travel_agency": "Турагентство",
+    "tour_operator": "Туроператор",
+    "ota": "Онлайн-канал"
+  },
+  "folioCategory": {
+    "room": "Проживание",
+    "tax": "Налог",
+    "city_tax": "Курортный сбор",
+    "food_beverage": "Питание и напитки",
+    "minibar": "Мини-бар",
+    "spa": "СПА",
+    "laundry": "Прачечная",
+    "telephone": "Телефон",
+    "transfer": "Трансфер",
+    "extra_bed": "Дополнительная кровать",
+    "late_checkout": "Поздний выезд",
+    "discount": "Скидка",
+    "payment": "Оплата",
+    "refund": "Возврат",
+    "other": "Прочее"
+  },
+  "purchaseOrderStatus": {
+    "draft": "Черновик",
+    "sent": "Отправлен",
+    "partially_received": "Частично получен",
+    "received": "Получен",
+    "cancelled": "Отменён"
+  },
+  "journalStatus": {
+    "draft": "Черновик",
+    "posted": "Проведён",
+    "reversed": "Сторнирован"
+  },
+  "accountType": {
+    "asset": "Актив",
+    "liability": "Обязательство",
+    "equity": "Капитал",
+    "revenue": "Доход",
+    "expense": "Расход"
+  },
+  "expenseStatus": {
+    "pending": "Ожидает согласования",
+    "approved": "Согласовано",
+    "paid": "Оплачено",
+    "rejected": "Отклонено"
+  },
+  "syncStatus": {
+    "ok": "Синхронизировано",
+    "pending": "Ожидает",
+    "error": "Ошибка",
+    "disabled": "Отключено"
+  },
+  "posOrderStatus": {
+    "open": "Открытый счёт",
+    "closed": "Закрыт",
+    "voided": "Аннулирован"
+  },
+  "roomView": {
+    "sea": "На море",
+    "garden": "На сад",
+    "city": "На город",
+    "pool": "На бассейн",
+    "inner": "Во двор"
+  }
+}

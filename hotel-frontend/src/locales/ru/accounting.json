@@ -1,0 +1,150 @@
+{
+  "account": "Счёт",
+  "allStatuses": "Все статусы",
+  "departments": {
+    "frontOffice": "Служба приёма",
+    "foodBeverage": "Питание и напитки",
+    "spaWellness": "СПА и велнес",
+    "allDepartments": "Все отделы",
+    "administration": "Административный отдел",
+    "salesMarketing": "Продажи и маркетинг"
+  },
+  "incomeLines": {
+    "roomRevenue": "Доход от номеров",
+    "restaurantBarRevenue": "Доход ресторана и бара",
+    "spaRevenue": "Доход СПА",
+    "minibarRevenue": "Доход мини-бара",
+    "foodCost": "Себестоимость питания",
+    "beverageCost": "Себестоимость напитков",
+    "spaSupplyCost": "Расходные материалы СПА",
+    "payrollCost": "Расходы на персонал",
+    "channelCommissions": "Комиссии каналов"
+  },
+  "journal": {
+    "title": "Журнал проводок",
+    "description": "Бухгалтерские записи, формируемые автоматически из ночного аудита, платежей, счетов и зарплаты.",
+    "entryNo": "Номер проводки",
+    "source": "Источник",
+    "lines": "Строк",
+    "debit": "Дебет",
+    "credit": "Кредит",
+    "balanced": "Сбалансирована",
+    "unbalanced": "Не сбалансирована",
+    "unbalancedWarning": "У {{count}} проводок дебет и кредит не совпадают. Такие проводки нельзя провести.",
+    "searchPlaceholder": "Номер проводки или описание",
+    "empty": "Проводки не найдены",
+    "postAction": "Провести",
+    "posted": "{{number}} проведена.",
+    "postFailed": "Дебет и кредит не совпадают, проводку нельзя провести.",
+    "period": "Период",
+    "postedBy": "Провёл",
+    "postedAt": "Время проведения",
+    "entryLines": "Строки проводки",
+    "sources": {
+      "night_audit": "Ночной аудит",
+      "payment": "Платёж",
+      "invoice": "Счёт-фактура",
+      "purchase": "Закупка",
+      "payroll": "Зарплата",
+      "manual": "Ручной ввод",
+      "expense": "Расход"
+    },
+    "stats": {
+      "total": "Всего проводок",
+      "posted": "Проведено",
+      "drafts": "Черновики",
+      "postedAmount": "Проведённая сумма"
+    }
+  },
+  "chart": {
+    "title": "План счетов",
+    "description": "Дерево счетов, центры затрат и банковские счета.",
+    "tabs": {
+      "accounts": "Счета",
+      "costCenters": "Центры затрат",
+      "banks": "Банковские счета"
+    },
+    "postable": "Проводимый",
+    "postableYes": "Да",
+    "groupAccount": "Группа",
+    "costCenter": "Центр затрат",
+    "manager": "Ответственный",
+    "budget": "Бюджет",
+    "actual": "Факт",
+    "usage": "Освоение",
+    "searchPlaceholder": "Код или название счёта",
+    "accountType": "Тип счёта",
+    "allTypes": "Все типы",
+    "costCenterSummary": "Общий бюджет {{budget}} · Факт {{actual}}"
+  },
+  "expenses": {
+    "title": "Расходы",
+    "description": "Счета поставщиков, операционные расходы и процесс согласования. Согласованные расходы относятся на центр затрат.",
+    "expense": "Расход",
+    "supplier": "Поставщик",
+    "dueDate": "Срок оплаты",
+    "amountSeries": "Сумма расходов",
+    "chartTitle": "Расходы по категориям",
+    "chartDescription": "10 крупнейших статей расходов без налогов.",
+    "searchPlaceholder": "Номер расхода, описание или поставщик",
+    "empty": "Записи расходов не найдены",
+    "stats": {
+      "total": "Всего расходов",
+      "paid": "Оплачено",
+      "pending": "На согласовании",
+      "pendingAmount": "Сумма на согласовании"
+    }
+  },
+  "statements": {
+    "title": "Финансовая отчётность",
+    "description": "Отчёт о доходах, оборотная ведомость, анализ задолженности и статусы закрытия периодов.",
+    "lineItem": "Статья",
+    "currentPeriod": "Текущий период",
+    "previousPeriod": "Предыдущий период",
+    "budgetVariance": "Отклонение от бюджета",
+    "opening": "Входящий остаток",
+    "closing": "Исходящий остаток",
+    "party": "Контрагент",
+    "partyTypes": {
+      "company": "Компания",
+      "supplier": "Поставщик",
+      "guest": "Гость"
+    },
+    "notDue": "Срок не наступил",
+    "days": "{{range}} дн.",
+    "tabs": {
+      "income": "Отчёт о доходах",
+      "trial": "Оборотная ведомость",
+      "aging": "Задолженность",
+      "periods": "Периоды"
+    },
+    "sections": {
+      "revenue": "Доходы",
+      "cost_of_sales": "Себестоимость услуг",
+      "operating_expense": "Операционные расходы",
+      "other": "Прочее"
+    },
+    "periodTotal": "Итого за период {{amount}}",
+    "trialDescription": "Дебет, кредит и остатки по проводимым счетам.",
+    "agingTitle": "Анализ задолженности",
+    "agingDescription": "Анализ сроков по остаткам агентств, компаний и поставщиков.",
+    "periodStatuses": {
+      "open": "Открыт для проводок",
+      "locked": "На проверке",
+      "closed": "Закрыт"
+    },
+    "profit": "Прибыль",
+    "exportSuccess": "Отчёт выгружен в CSV.",
+    "files": {
+      "income": "otchet-o-dohodah",
+      "trial": "oborotnaya-vedomost",
+      "aging": "zadolzhennost",
+      "periods": "periody"
+    },
+    "stats": {
+      "revenue": "Общий доход",
+      "grossProfit": "Валовая прибыль",
+      "operatingProfit": "Операционная прибыль"
+    }
+  }
+}

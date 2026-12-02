@@ -1,0 +1,93 @@
+{
+  "title": "Overview",
+  "description": "Today's operational summary, revenue indicators and items that need attention.",
+  "goToDailyOperations": "Go to daily operations",
+  "kpi": {
+    "occupancy": "Occupancy rate",
+    "occupancyShort": "Occupancy",
+    "adr": "ADR",
+    "revpar": "RevPAR",
+    "totalRevenue": "Total revenue",
+    "averageStay": "Average length of stay",
+    "cancellations": "Cancellations"
+  },
+  "stats": {
+    "occupancyHint": "{{sold}} / {{available}} rooms",
+    "adrHint": "Per room sold",
+    "revparHint": "Per available room",
+    "dailyRevenue": "Daily revenue",
+    "allDepartments": "All departments",
+    "inHouseGuests": "In-house guests",
+    "stayoversHint": "{{count}} rooms staying over",
+    "arrivalsDepartures": "Today arrivals / departures",
+    "pendingMovements": "{{arrivals}} arrivals, {{departures}} departures pending"
+  },
+  "series": {
+    "roomRevenue": "Room revenue",
+    "foodBeverage": "Food & beverage",
+    "otherRevenue": "Other revenue",
+    "adr": "ADR (average daily rate)",
+    "revpar": "RevPAR (revenue per available room)"
+  },
+  "charts": {
+    "revenueBreakdown": "Revenue breakdown",
+    "revenueBreakdownDescription": "Daily revenue by department over the last 30 days.",
+    "bookingSources": "Booking sources",
+    "bookingSourcesDescription": "Room revenue distribution over the last 30 days.",
+    "otherChannels": "Other channels",
+    "occupancyDescription": "Daily occupancy percentage, last 30 days.",
+    "adrRevpar": "ADR and RevPAR",
+    "adrRevparDescription": "Average daily rate compared with revenue per available room on the same currency scale."
+  },
+  "panels": {
+    "roomStatus": "Room status",
+    "todaysCleaningTasks": "Today's cleaning tasks",
+    "tasksCompleted": "/ {{total}} tasks completed",
+    "sevenDayForecast": "7-day forecast",
+    "forecastDescription": "Current reservations and pickup trend",
+    "revenue": "Revenue",
+    "todayArrivals": "Arriving today",
+    "todayDepartures": "Departing today",
+    "noArrivals": "No pending arrivals for today.",
+    "noDepartures": "No pending departures for today.",
+    "reservationCount_one": "{{count}} reservation",
+    "reservationCount_other": "{{count}} reservations"
+  },
+  "alerts": {
+    "unassignedArrivals": {
+      "title": "{{count}} arrivals without a room",
+      "description": "Some of today's arriving reservations are still waiting for a room assignment.",
+      "action": "Go to arrivals list"
+    },
+    "dirtyRooms": {
+      "title": "{{count}} rooms awaiting cleaning",
+      "description": "The number of rooms to be cleaned before check-in time is above average.",
+      "action": "Open task board"
+    },
+    "criticalWorkOrders": {
+      "title": "{{count}} critical faults open",
+      "description": "Critical priority work orders may be blocking room sales.",
+      "action": "View work orders"
+    },
+    "highBalance": {
+      "title": "{{count}} folios have a high balance",
+      "description": "Interim payment is recommended for guest accounts exceeding the credit limit.",
+      "action": "Review folios"
+    },
+    "pendingLeaves": {
+      "title": "{{count}} leave requests awaiting approval",
+      "description": "Requests must be resolved before the shift plan can be finalised.",
+      "action": "Open requests"
+    },
+    "lowStock": {
+      "title": "{{count}} items at critical stock level",
+      "description": "Create a purchase order for items that fell below the minimum level.",
+      "action": "Stock list"
+    },
+    "channelErrors": {
+      "title": "{{count}} channels have a sync error",
+      "description": "Rate and availability push failed; there is a risk of overbooking.",
+      "action": "Check channels"
+    }
+  }
+}

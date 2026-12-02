@@ -1,0 +1,39 @@
+{
+  "title": "Points of Sale",
+  "description": "Restaurant, bar, spa and minibar checks. Charges routed to a room post automatically to the guest folio.",
+  "revenue": "Revenue",
+  "walkIn": "Walk-in",
+  "chargedToRoom": "Charged to room",
+  "searchPlaceholder": "Check no, room, guest or server",
+  "allOutlets": "All outlets",
+  "allStatuses": "All statuses",
+  "emptyOrders": "No checks found",
+  "tabs": {
+    "orders": "Checks",
+    "products": "Products"
+  },
+  "stats": {
+    "totalRevenue": "Total revenue",
+    "averageCheck": "Average check",
+    "chargedToRoom": "Charged to room",
+    "openChecks": "Open checks"
+  },
+  "chart": {
+    "title": "Revenue by outlet",
+    "description": "Net-of-tax total of closed checks."
+  },
+  "columns": {
+    "check": "Check",
+    "outlet": "Outlet",
+    "items": "Items",
+    "covers": "Covers",
+    "openedAt": "Opened",
+    "product": "Product"
+  },
+  "detail": {
+    "closedAt": "Closed",
+    "waiter": "Server",
+    "subtotal": "Subtotal",
+    "chargedNotice": "This check was routed to the folio of room {{room}} and will be collected at check-out."
+  }
+}

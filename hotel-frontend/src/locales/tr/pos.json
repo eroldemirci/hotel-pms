@@ -1,0 +1,39 @@
+{
+  "title": "Satış Noktaları",
+  "description": "Restoran, bar, spa ve minibar adisyonları. Odaya aktarılan harcamalar misafir folyosuna otomatik işlenir.",
+  "revenue": "Ciro",
+  "walkIn": "Dışarıdan",
+  "chargedToRoom": "Odaya aktarıldı",
+  "searchPlaceholder": "Adisyon no, oda, misafir veya garson",
+  "allOutlets": "Tüm noktalar",
+  "allStatuses": "Tüm durumlar",
+  "emptyOrders": "Adisyon bulunamadı",
+  "tabs": {
+    "orders": "Adisyonlar",
+    "products": "Ürünler"
+  },
+  "stats": {
+    "totalRevenue": "Toplam ciro",
+    "averageCheck": "Ortalama adisyon",
+    "chargedToRoom": "Odaya aktarılan",
+    "openChecks": "Açık adisyon"
+  },
+  "chart": {
+    "title": "Satış noktası bazında ciro",
+    "description": "Kapanmış adisyonların vergi hariç toplamı."
+  },
+  "columns": {
+    "check": "Adisyon",
+    "outlet": "Satış noktası",
+    "items": "Kalem",
+    "covers": "Kişi",
+    "openedAt": "Açılış",
+    "product": "Ürün"
+  },
+  "detail": {
+    "closedAt": "Kapanış",
+    "waiter": "Garson",
+    "subtotal": "Ara toplam",
+    "chargedNotice": "Bu adisyon {{room}} numaralı odanın folyosuna aktarıldı ve çıkışta tahsil edilecek."
+  }
+}

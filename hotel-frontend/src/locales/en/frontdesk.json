@@ -1,0 +1,117 @@
+{
+  "group": "Group",
+  "floor": "Floor {{floor}}",
+  "guestCount_one": "{{count}} guest",
+  "guestCount_other": "{{count}} guests",
+  "actions": {
+    "checkIn": "Check in",
+    "checkOut": "Check out",
+    "process": "Process"
+  },
+  "tabs": {
+    "arrivals": "Arrivals",
+    "departures": "Departures",
+    "inHouse": "In house"
+  },
+  "stats": {
+    "pendingArrivals": "Pending arrivals",
+    "pendingDepartures": "Pending departures",
+    "unassigned": "Without a room",
+    "withBalance": "Guests with balance"
+  },
+  "daily": {
+    "title": "Front Desk — Daily Operations",
+    "description": "Today's arrivals, departures and in-house guests managed from a single screen.",
+    "walkIn": "Walk-in guest",
+    "searchPlaceholder": "Guest, room or reservation code",
+    "emptyDescription": "There are no reservations to show on this tab."
+  },
+  "checkIn": {
+    "title": "Check-in",
+    "complete": "Complete check-in",
+    "success": "Check-in completed.",
+    "failed": "Check-in could not be completed.",
+    "roomSelection": "Room selection",
+    "noRoomTitle": "No suitable room found",
+    "noRoomDescription": "There is no vacant, sellable room of this type. A room type change may be required.",
+    "note": "Check-in note",
+    "notePlaceholder": "Front desk note, ID record, vehicle plate..."
+  },
+  "checkOut": {
+    "title": "Check-out",
+    "complete": "Complete check-out",
+    "settleAndComplete": "Settle and check out",
+    "success": "Check-out completed. Housekeeping has been notified.",
+    "failed": "Check-out could not be completed.",
+    "totalSpend": "Total spend",
+    "balanceWarning": "There is an outstanding balance. Confirming check-out treats the remaining amount as collected and closes the folio. If it must be moved to a city ledger account, handle it from the folio screen first.",
+    "openFolio": "Open folio details"
+  },
+  "rack": {
+    "title": "Room Rack",
+    "description": "Live status of every room. Click a room to see details and change its status.",
+    "statusUpdated": "Status of room {{room}} updated.",
+    "filters": {
+      "vacant": "Vacant",
+      "occupied": "Occupied",
+      "attention": "Attention"
+    },
+    "departureOn": "departs {{date}}",
+    "floorBlock": "Floor / Block",
+    "departureDate": "Departure date",
+    "lastCleaned": "Last cleaned",
+    "outOfOrderRecord": "Out-of-order record",
+    "estimatedEnd": "Estimated end: {{date}}",
+    "changeStatus": "Change status"
+  },
+  "nightAudit": {
+    "title": "Night Audit",
+    "description": "The chain of tasks that closes the day. Room charges are posted, no-shows are marked, journal entries are created and the business date rolls forward.",
+    "start": "Start night audit",
+    "startAction": "Start",
+    "alreadyDone": "Completed for today",
+    "completed": "Night audit completed. The business date has rolled forward.",
+    "failed": "The night audit could not be completed.",
+    "chargesToPost": "Room charges to post",
+    "estimatedAmount": "Estimated amount",
+    "warnings": "Warnings",
+    "stepsTitle": "Process steps",
+    "stepsDoneDescription": "The audit is complete. The executed steps are listed below.",
+    "stepsPendingDescription": "Steps to review before starting.",
+    "whyTitle": "Why the audit matters",
+    "why1": "The night audit closes the hotel's accounting day. If a day passes without it, room charges are not posted, revenue reports stay incomplete and the next day's occupancy is calculated incorrectly.",
+    "why2": "During the audit, pending arrivals are marked as no-shows, open checks are closed and cashier shifts are ended. That is why all front desk activity must be finished beforehand.",
+    "why3": "In production this runs automatically as a scheduled job every night at {{time}}. This screen is for manual runs and monitoring.",
+    "beforeStart": "Before you start",
+    "beforeStartDescription": "The items below affect the outcome of the audit.",
+    "summary": "Audit summary",
+    "postedCharges": "Room charges posted",
+    "markedNoShow": "Marked as no-show",
+    "runBy": "Run by",
+    "confirmRoll": "The business date will roll forward from {{date}} to the next day.",
+    "confirmWarnings": "There are {{count}} warnings; the process will continue anyway.",
+    "confirmIrreversible": "This action cannot be undone.",
+    "steps": {
+      "pending_arrivals": "Pending arrivals are checked",
+      "pending_departures": "Pending departures are checked",
+      "post_room_charges": "Room charges and taxes are posted",
+      "post_city_tax": "City tax is calculated",
+      "close_pos": "Open checks are closed",
+      "cashier_close": "Cashier shifts are closed",
+      "open_balances": "Open balances are reported",
+      "journal_post": "Journal entries are created",
+      "roll_business_date": "Business date rolls forward"
+    },
+    "messages": {
+      "willMarkNoShow": "{{count}} reservations will be marked as no-show.",
+      "noPendingArrivals": "No pending arrivals.",
+      "pendingDepartures": "{{count}} guests have not checked out.",
+      "allDeparturesDone": "All departures are complete.",
+      "willPostCharges": "Charges will be posted for {{count}} rooms.",
+      "openChecks": "There are {{count}} open checks.",
+      "foliosWithBalance": "{{count}} folios have a balance.",
+      "markedNoShow": "{{count}} records were marked as no-show.",
+      "postedCharges": "Charges posted for {{count}} rooms."
+    }
+  }
+}

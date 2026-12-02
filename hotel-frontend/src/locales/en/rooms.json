@@ -1,0 +1,39 @@
+{
+  "title": "Rooms",
+  "description": "Room inventory, live statuses and room type definitions.",
+  "roomTypes": "Room types",
+  "searchPlaceholder": "Room number or guest",
+  "floorLabel": "Floor",
+  "smoking": "Smoking",
+  "smokingAllowed": "Allowed",
+  "smokingNotAllowed": "Not allowed",
+  "accessible": "Accessible",
+  "connecting": "Connecting",
+  "connectingRoom": "Connecting room",
+  "viewOf": "{{view}} view",
+  "inventoryDistribution": "Inventory distribution",
+  "columns": {
+    "roomType": "Room type",
+    "view": "View",
+    "features": "Features",
+    "housekeeping": "Housekeeping",
+    "size": "Size",
+    "capacity": "Capacity",
+    "basePrice": "Base rate",
+    "amenities": "Amenities"
+  },
+  "filters": {
+    "allStatuses": "All statuses",
+    "allFloors": "All floors"
+  },
+  "stats": {
+    "totalRooms": "Total rooms",
+    "occupied": "Occupied rooms",
+    "awaitingCleaning": "Awaiting cleaning",
+    "outOfOrder": "Out of order"
+  },
+  "rackHint": {
+    "title": "Room rack view",
+    "description": "Use the room rack in the front desk module for a visual floor-by-floor layout."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Stok ve Satın Alma",
+  "description": "Depo stokları, tüketim hareketleri, satın alma siparişleri ve tedarikçi kayıtları.",
+  "movement": "Hareket",
+  "movementSaved": "Stok hareketi kaydedildi.",
+  "searchPlaceholder": "Malzeme, kod, tedarikçi",
+  "allWarehouses": "Tüm depolar",
+  "onlyLowStock": "Sadece kritik seviyedekiler",
+  "warehouseDistribution": "Depo dağılımı",
+  "itemCount_one": "{{count}} kalem",
+  "itemCount_other": "{{count}} kalem",
+  "tabs": {
+    "items": "Stok kalemleri",
+    "movements": "Hareketler",
+    "orders": "Satın alma",
+    "suppliers": "Tedarikçiler"
+  },
+  "stats": {
+    "stockValue": "Stok değeri",
+    "lowStock": "Kritik seviye",
+    "openOrders": "Açık sipariş",
+    "expiringSoon": "30 gün içinde sonlanacak"
+  },
+  "movementTypes": {
+    "in": "Giriş",
+    "out": "Çıkış",
+    "transfer": "Transfer",
+    "waste": "Fire",
+    "count_adjustment": "Sayım düzeltmesi"
+  },
+  "adjust": {
+    "title": "Stok hareketi",
+    "current": "Mevcut {{quantity}} {{unit}}",
+    "movementType": "Hareket türü",
+    "unit": "Birim: {{unit}}"
+  },
+  "columns": {
+    "item": "Malzeme",
+    "warehouse": "Depo",
+    "onHand": "Mevcut",
+    "minLevel": "Min. seviye",
+    "averageCost": "Ortalama maliyet",
+    "totalValue": "Toplam değer",
+    "expiry": "Son kullanma",
+    "createdBy": "Kaydeden",
+    "order": "Sipariş",
+    "supplier": "Tedarikçi",
+    "lines": "Kalem",
+    "expectedDelivery": "Beklenen teslim",
+    "contact": "Yetkili",
+    "rating": "Puan"
+  }
+}

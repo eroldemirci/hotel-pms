@@ -1,0 +1,56 @@
+{
+  "title": "Fiyat Yönetimi",
+  "description": "Günlük fiyat takvimi, fiyat planları ve iptal politikaları. Takvimdeki değişiklikler bağlı kanallara gönderilir.",
+  "bulkUpdate": "Toplu güncelleme",
+  "tabs": {
+    "calendar": "Fiyat takvimi",
+    "plans": "Fiyat planları",
+    "policies": "İptal politikaları"
+  },
+  "bulk": {
+    "title": "Toplu fiyat güncelleme",
+    "description": "Seçilen tarih aralığındaki fiyat ve kısıtları tek işlemde değiştirir.",
+    "updated": "{{count}} tarih güncellendi.",
+    "roomTypes": "Oda tipleri",
+    "roomTypesHint": "Seçim yapılmazsa tüm oda tipleri güncellenir.",
+    "mode": "Güncelleme şekli",
+    "modePercent": "Yüzde değişim",
+    "modeFixed": "Sabit fiyat",
+    "changePercent": "Değişim (%)",
+    "changePercentHint": "Negatif değer indirim uygular",
+    "newPrice": "Yeni fiyat",
+    "minStay": "Minimum konaklama",
+    "minStayHint": "Boş bırakılırsa değiştirilmez",
+    "closeDates": "Bu tarihleri satışa kapat"
+  },
+  "calendar": {
+    "full": "Dolu",
+    "min": "min {{count}}",
+    "closed": "Satışa kapalı",
+    "weekend": "Hafta sonu",
+    "legendPlan": "Fiyatlar seçili plana göre gösterilir"
+  },
+  "plans": {
+    "description": "Pansiyon tipi, iptal koşulu ve kanal eşleşmeleri.",
+    "baseDifference": "Baz fiyat farkı",
+    "minNights": "Min. gece",
+    "advanceBooking": "Erken rez.",
+    "refund": "İade",
+    "channels": "Kanallar",
+    "channelCount_one": "{{count}} kanal",
+    "channelCount_other": "{{count}} kanal"
+  },
+  "policies": {
+    "description": "Rezervasyon iptal edildiğinde uygulanacak kesinti kuralları.",
+    "policy": "Politika",
+    "freeCancellation": "Ücretsiz iptal",
+    "hoursBefore": "{{count}} saat önce",
+    "penalty": "Ceza",
+    "penaltyTypes": {
+      "none": "Yok",
+      "first_night": "İlk gece ücreti",
+      "percent": "Tutarın %{{value}} kadarı",
+      "full": "Tutarın tamamı"
+    }
+  }
+}

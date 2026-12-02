@@ -1,0 +1,62 @@
+{
+  "title": "Техническая служба",
+  "description": "Заявки о неисправностях, наряды и плановое обслуживание. Неисправности, блокирующие номер, автоматически снимают его с продажи.",
+  "searchPlaceholder": "Номер наряда, тема, комната или техник",
+  "orderUpdated": "{{code}} обновлён.",
+  "roomSaleBlocked": "Номер снят с продажи",
+  "emptyOrders": "Наряды не найдены",
+  "assetsTitle": "Оборудование и имущество",
+  "assetsDescription": "Планы планового обслуживания и гарантийные данные.",
+  "tabs": {
+    "orders": "Наряды",
+    "assets": "Оборудование"
+  },
+  "stats": {
+    "openOrders": "Открытых нарядов",
+    "critical": "Критический приоритет",
+    "blocking": "Блокируют продажу",
+    "assetsDue": "Требуют обслуживания"
+  },
+  "columns": {
+    "workOrder": "Наряд",
+    "location": "Расположение",
+    "priority": "Приоритет",
+    "assignee": "Исполнитель",
+    "reported": "Заявка",
+    "asset": "Оборудование",
+    "vendor": "Сервисная организация",
+    "interval": "Периодичность",
+    "lastService": "Последнее ТО",
+    "nextService": "Следующее ТО"
+  },
+  "filters": {
+    "allStatuses": "Все статусы",
+    "allPriorities": "Все приоритеты"
+  },
+  "assetStatus": {
+    "operational": "Исправно",
+    "needs_service": "Требует ТО",
+    "under_repair": "В ремонте",
+    "retired": "Выведено"
+  },
+  "actions": {
+    "inProgress": "В работу",
+    "onHold": "Приостановить",
+    "resolve": "Отметить решённым"
+  },
+  "detail": {
+    "reportedBy": "Заявитель",
+    "reportedAt": "Время заявки",
+    "technician": "Назначенный техник",
+    "unassigned": "Не назначен",
+    "dueAt": "Срок",
+    "resolvedAt": "Время решения",
+    "laborTime": "Трудозатраты",
+    "partsCost": "Стоимость запчастей",
+    "resolutionNote": "Заметка о решении",
+    "resolutionHint": "Сохраняется при обновлении статуса",
+    "resolutionPlaceholder": "Выполненные работы, заменённые детали...",
+    "assignTechnician": "Назначить техника",
+    "selectTechnician": "Выберите техника"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Odalar",
+  "description": "Oda envanteri, anlık durumlar ve oda tipi tanımları.",
+  "roomTypes": "Oda tipleri",
+  "searchPlaceholder": "Oda numarası veya misafir",
+  "floorLabel": "Kat",
+  "smoking": "Sigara",
+  "smokingAllowed": "İçilebilir",
+  "smokingNotAllowed": "İçilmez",
+  "accessible": "Engelli erişimi",
+  "connecting": "Bağlantılı",
+  "connectingRoom": "Bağlantılı oda",
+  "viewOf": "{{view}} manzara",
+  "inventoryDistribution": "Envanter dağılımı",
+  "columns": {
+    "roomType": "Oda tipi",
+    "view": "Manzara",
+    "features": "Özellikler",
+    "housekeeping": "Temizlik",
+    "size": "Büyüklük",
+    "capacity": "Kapasite",
+    "basePrice": "Baz fiyat",
+    "amenities": "Donanım"
+  },
+  "filters": {
+    "allStatuses": "Tüm durumlar",
+    "allFloors": "Tüm katlar"
+  },
+  "stats": {
+    "totalRooms": "Toplam oda",
+    "occupied": "Dolu oda",
+    "awaitingCleaning": "Temizlik bekleyen",
+    "outOfOrder": "Arızalı oda"
+  },
+  "rackHint": {
+    "title": "Oda planı görünümü",
+    "description": "Kat bazında görsel yerleşim için ön büro modülündeki oda planını kullanın."
+  }
+}

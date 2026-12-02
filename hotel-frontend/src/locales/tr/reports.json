@@ -1,0 +1,137 @@
+{
+  "title": "Raporlar",
+  "description": "Hazır rapor kataloğu ile gelir yönetimi analizleri. Raporlar rol yetkisine göre filtrelenir.",
+  "revenue": "Gelir",
+  "generate": "Raporu oluştur",
+  "generating": "{{name}} oluşturuluyor. Rapor hazır olunca bildirim alacaksınız.",
+  "downloaded": "Rapor indirildi.",
+  "tabs": {
+    "catalog": "Rapor kataloğu",
+    "pace": "Rezervasyon hızı",
+    "forecast": "Doluluk tahmini",
+    "segments": "Kanal analizi",
+    "satisfaction": "Misafir memnuniyeti"
+  },
+  "categories": {
+    "front_office": "Ön büro",
+    "revenue": "Gelir yönetimi",
+    "housekeeping": "Kat hizmetleri",
+    "finance": "Finans",
+    "hr": "İnsan kaynakları",
+    "inventory": "Stok"
+  },
+  "catalog": {
+    "daily-flash": {
+      "name": "Günlük Özet Raporu",
+      "description": "Günün doluluk, ADR, RevPAR ve gelir özeti."
+    },
+    "arrivals": {
+      "name": "Giriş Listesi",
+      "description": "Seçilen gün beklenen girişler ve oda atamaları."
+    },
+    "departures": {
+      "name": "Çıkış Listesi",
+      "description": "Seçilen gün çıkış yapacak misafirler ve bakiyeleri."
+    },
+    "in-house": {
+      "name": "Otelde Kalanlar",
+      "description": "Şu an konaklayan tüm misafirlerin listesi."
+    },
+    "manager-flash": {
+      "name": "Yönetici Raporu",
+      "description": "Departman bazlı gelir, maliyet ve kârlılık özeti."
+    },
+    "pace": {
+      "name": "Rezervasyon Hız Raporu",
+      "description": "Gelecek tarihlerin geçen yıla göre doluluk hızı."
+    },
+    "forecast": {
+      "name": "Doluluk Tahmini",
+      "description": "Önümüzdeki 30 gün için doluluk ve gelir tahmini."
+    },
+    "source-production": {
+      "name": "Kanal Üretim Raporu",
+      "description": "Kanal bazlı oda gecesi, gelir ve komisyon analizi."
+    },
+    "housekeeping-productivity": {
+      "name": "Kat Hizmetleri Verimlilik",
+      "description": "Personel bazlı temizlenen oda ve ortalama süre."
+    },
+    "room-status": {
+      "name": "Oda Durum Raporu",
+      "description": "Tüm odaların anlık durumu ve arızalı oda listesi."
+    },
+    "trial-balance": {
+      "name": "Mizan",
+      "description": "Hesap bazlı borç, alacak ve bakiye dökümü."
+    },
+    "income-statement": {
+      "name": "Gelir Tablosu",
+      "description": "Departman kırılımlı gelir gider tablosu."
+    },
+    "aging": {
+      "name": "Yaşlandırma Raporu",
+      "description": "Acenta ve firma alacaklarının vade analizi."
+    },
+    "cashier-audit": {
+      "name": "Kasa Denetim Raporu",
+      "description": "Vardiya bazlı tahsilat ve kasa farkları."
+    },
+    "payroll-summary": {
+      "name": "Bordro Özeti",
+      "description": "Dönem bazlı brüt, kesinti ve net ücret özeti."
+    },
+    "attendance": {
+      "name": "Puantaj Raporu",
+      "description": "Personel devam, geç kalma ve fazla mesai dökümü."
+    },
+    "stock-valuation": {
+      "name": "Stok Değer Raporu",
+      "description": "Depo bazlı stok miktarı ve parasal değeri."
+    },
+    "consumption": {
+      "name": "Tüketim Raporu",
+      "description": "Departman bazlı malzeme tüketimi ve maliyeti."
+    }
+  },
+  "pace": {
+    "description": "Gelecek tarihler için bugüne kadar toplanan oda sayısı, geçen yıl aynı gün ve bütçe hedefi ile karşılaştırılır.",
+    "thisYear": "Bu yıl (mevcut rezervasyon)",
+    "lastYear": "Geçen yıl aynı gün",
+    "lastYearShort": "Geçen yıl",
+    "budgetTarget": "Bütçe hedefi",
+    "budget": "Bütçe",
+    "onTheBooks": "Mevcut oda",
+    "difference": "Fark",
+    "pickup7": "Son 7 gün pickup",
+    "dailyBreakdown": "Gün bazlı döküm",
+    "exportFileName": "rezervasyon-hizi"
+  },
+  "forecast": {
+    "estimatedRoomRevenue": "Tahmini oda geliri",
+    "chartTitle": "30 günlük gelir tahmini",
+    "chartDescription": "Mevcut rezervasyonlar ve tarihsel pickup eğilimi birlikte değerlendirilir.",
+    "tableTitle": "Günlük tahmin tablosu",
+    "confirmedRooms": "Onaylı oda",
+    "forecastSold": "Tahmini satış",
+    "forecastOccupancy": "Tahmini doluluk",
+    "forecastAdr": "Tahmini ADR",
+    "groupBlock": "Grup blokajı",
+    "forecastRevenue": "Tahmini gelir"
+  },
+  "segments": {
+    "title": "Kanal üretim analizi",
+    "description": "Son 30 günün rezervasyon kanallarına göre dağılımı.",
+    "share": "Pay"
+  },
+  "satisfaction": {
+    "reviewCount": "{{formatted}} değerlendirme",
+    "points": "puan",
+    "summaryTitle": "Özet değerlendirme",
+    "highestArea": "En yüksek puanlı alan",
+    "lowestArea": "En düşük puanlı alan",
+    "location": "Konum",
+    "valueForMoney": "Fiyat / Performans",
+    "totalReviews": "Toplam değerlendirme"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "allStatuses": "Tüm durumlar",
+  "folios": {
+    "title": "Misafir Folyoları",
+    "description": "Odaya işlenen tüm harcamalar ve tahsilatlar. Çıkış öncesi bakiyeler buradan kapatılır.",
+    "folio": "Folyo",
+    "items": "Kalem",
+    "charges": "Harcama",
+    "payments": "Tahsilat",
+    "tax": "Vergi",
+    "searchPlaceholder": "Folyo no, misafir, oda veya rezervasyon",
+    "onlyWithBalance": "Sadece bakiyeli folyolar",
+    "empty": "Folyo bulunamadı",
+    "postCharge": "Harcama işle",
+    "post": "İşle",
+    "chargePosted": "Harcama folyoya işlendi.",
+    "unitPrice": "Birim fiyat",
+    "vatRate": "KDV (%)",
+    "takePayment": "Tahsilat al",
+    "savePayment": "Tahsilatı kaydet",
+    "paymentSaved": "Tahsilat kaydedildi.",
+    "paymentMethod": "Ödeme yöntemi",
+    "collectFullBalance": "Kalan bakiyenin tamamını tahsil et",
+    "folioItems": "Folyo kalemleri",
+    "recordCount_one": "{{count}} kayıt",
+    "recordCount_other": "{{count}} kayıt",
+    "voidItem": "Kalemi iptal et",
+    "voidReason": "Yanlış işlem düzeltmesi",
+    "itemVoided": "Kalem iptal edildi.",
+    "openedOn": "Folyo {{date}} tarihinde açıldı.",
+    "closedOn": "{{date}} tarihinde kapatıldı.",
+    "stats": {
+      "open": "Açık folyo",
+      "openBalance": "Toplam açık bakiye",
+      "cityLedger": "Cari hesaba devreden",
+      "highBalance": "Yüksek bakiyeli"
+    }
+  },
+  "payments": {
+    "title": "Tahsilatlar",
+    "description": "Tüm ödeme kanallarından gelen tahsilatlar. Kasa denetimi ve günlük mutabakat bu veriye dayanır.",
+    "payment": "Tahsilat",
+    "guestOrCompany": "Misafir / Firma",
+    "method": "Yöntem",
+    "allMethods": "Tüm yöntemler",
+    "receivedBy": "Alan",
+    "installments_one": "{{count}} taksit",
+    "installments_other": "{{count}} taksit",
+    "amountSeries": "Tahsilat tutarı",
+    "chartTitle": "Ödeme yöntemine göre dağılım",
+    "chartDescription": "Seçilen tarih aralığındaki tahsilat toplamları.",
+    "searchPlaceholder": "Tahsilat no, misafir",
+    "empty": "Tahsilat bulunamadı",
+    "exportFileName": "tahsilatlar",
+    "exportSuccess": "Tahsilat listesi indirildi.",
+    "statuses": {
+      "completed": "Tamamlandı",
+      "pending": "Bekliyor",
+      "failed": "Başarısız",
+      "refunded": "İade edildi"
+    },
+    "stats": {
+      "total": "Toplam tahsilat",
+      "cash": "Nakit",
+      "card": "Kart",
+      "transactions": "İşlem sayısı"
+    }
+  },
+  "invoices": {
+    "title": "Faturalar",
+    "description": "Konaklama ve ekstra hizmet faturaları. e-Fatura ve e-Arşiv gönderim durumları burada izlenir.",
+    "number": "Fatura no",
+    "billTo": "Alıcı",
+    "taxNumberShort": "VKN {{number}}",
+    "taxOfficeNumber": "Vergi dairesi / no",
+    "address": "Adres",
+    "issueDate": "Düzenleme",
+    "dueDate": "Vade",
+    "remaining": "Kalan",
+    "lines": "Fatura kalemleri",
+    "eInvoiceUuid": "e-Fatura UUID",
+    "searchPlaceholder": "Fatura no, alıcı veya vergi numarası",
+    "empty": "Fatura bulunamadı",
+    "sendAction": "e-Fatura olarak gönder",
+    "sent": "{{number}} numaralı fatura e-Fatura sistemine gönderildi.",
+    "taxAuthorityRejected": "GİB reddi",
+    "types": {
+      "e_invoice": "e-Fatura",
+      "e_archive": "e-Arşiv",
+      "proforma": "Proforma"
+    },
+    "eInvoiceStatuses": {
+      "not_sent": "Gönderilmedi",
+      "sent": "Gönderildi",
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi"
+    },
+    "stats": {
+      "issued": "Kesilen fatura",
+      "outstanding": "Tahsil edilmemiş",
+      "overdueRejected": "Gecikmiş / Reddedilen"
+    }
+  },
+  "cashier": {
+    "title": "Kasa Vardiyaları",
+    "description": "Kasiyer bazında açılış, tahsilat ve kapanış sayımı. Kasa farkları denetim raporuna yansır.",
+    "cashier": "Kasiyer",
+    "closedAt": "Kapanış",
+    "openedAt": "Açılış {{date}}",
+    "openingFloat": "Açılış kasası",
+    "expectedCash": "Beklenen nakit",
+    "countedCash": "Sayılan nakit",
+    "countedCashHint": "Kasada fiziksel olarak sayılan tutarı girin",
+    "variance": "Fark",
+    "open": "Açık",
+    "closed": "Kapalı",
+    "closeShift": "Vardiyayı kapat",
+    "countTitle": "Vardiya kapanış sayımı",
+    "closedBalanced": "Vardiya farksız kapatıldı.",
+    "closedWithVariance": "Vardiya kapatıldı. Kasa farkı {{amount}}.",
+    "history": "Vardiya geçmişi",
+    "historyDescription": "Son 14 vardiya",
+    "stats": {
+      "openShift": "Açık vardiya",
+      "closedShifts": "Kapatılan vardiya",
+      "withVariance": "Farklı kapanış",
+      "totalVariance": "Toplam kasa farkı"
+    }
+  }
+}

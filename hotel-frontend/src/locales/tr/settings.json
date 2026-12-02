@@ -1,0 +1,103 @@
+{
+  "title": "Ayarlar",
+  "description": "Otel bilgileri, kullanıcı hesapları, rol yetkileri ve sistem denetim kaydı.",
+  "tabs": {
+    "property": "Otel bilgileri",
+    "users": "Kullanıcılar",
+    "roles": "Roller ve yetkiler",
+    "audit": "Denetim kaydı"
+  },
+  "property": {
+    "description": "Fatura ve raporlarda kullanılan temel bilgiler.",
+    "name": "Otel adı",
+    "legalName": "Ticari unvan",
+    "taxNumber": "Vergi numarası",
+    "city": "Şehir",
+    "address": "Adres",
+    "checkInTime": "Giriş saati",
+    "checkInHint": "Standart check-in saati",
+    "checkOutTime": "Çıkış saati",
+    "checkOutHint": "Standart check-out saati",
+    "nightAuditTime": "Gece denetimi saati",
+    "nightAuditHint": "Otomatik gün kapanışının çalışacağı saat",
+    "save": "Değişiklikleri kaydet",
+    "saved": "Otel bilgileri güncellendi.",
+    "systemInfo": "Sistem bilgisi",
+    "businessDate": "Aktif iş günü",
+    "totalRooms": "Toplam oda",
+    "timezone": "Zaman dilimi",
+    "starRating": "Yıldız"
+  },
+  "users": {
+    "title": "Kullanıcı hesapları",
+    "description": "Sisteme erişimi olan personel hesapları.",
+    "user": "Kullanıcı",
+    "role": "Rol",
+    "twoFactor": "İki adımlı doğrulama",
+    "enabled": "Açık",
+    "disabled": "Kapalı",
+    "lastLogin": "Son giriş",
+    "searchPlaceholder": "Ad, e-posta veya rol ara",
+    "statusUpdated": "Kullanıcı durumu güncellendi.",
+    "statuses": {
+      "active": "Aktif",
+      "invited": "Davet edildi",
+      "suspended": "Askıda"
+    }
+  },
+  "roles": {
+    "systemRole": "Sistem rolü",
+    "permissionCount_one": "{{count}} yetki",
+    "permissionCount_other": "{{count}} yetki",
+    "userCount_one": "{{count}} kullanıcı",
+    "userCount_other": "{{count}} kullanıcı",
+    "editPermissions": "Yetkileri düzenle",
+    "savePermissions": "Yetkileri kaydet",
+    "saved": "Rol yetkileri güncellendi.",
+    "permissionsHint": "Yetkiler modül ve eylem bazında tanımlanır. Bir yetki kaldırıldığında ilgili menü ve ekran o rol için gizlenir.",
+    "selectedPermissions": "{{count}} yetki seçili."
+  },
+  "audit": {
+    "description": "Sistemde yapılan kritik işlemlerin değiştirilemez kaydı.",
+    "time": "Zaman",
+    "action": "İşlem",
+    "record": "Kayıt",
+    "searchPlaceholder": "Kullanıcı, işlem veya kayıt ara"
+  },
+  "permissionGroups": {
+    "dashboard": "Genel bakış",
+    "reservation": "Rezervasyon",
+    "frontdesk": "Ön büro",
+    "room": "Odalar",
+    "rate": "Fiyat yönetimi",
+    "guest": "Misafirler",
+    "housekeeping": "Kat hizmetleri",
+    "maintenance": "Teknik servis",
+    "pos": "Satış noktaları",
+    "billing": "Folyo ve tahsilat",
+    "accounting": "Muhasebe",
+    "hr": "İnsan kaynakları",
+    "inventory": "Stok",
+    "channel": "Kanal yönetimi",
+    "report": "Raporlar",
+    "settings": "Ayarlar",
+    "user": "Kullanıcılar"
+  },
+  "permissionActions": {
+    "view": "Görüntüleme",
+    "create": "Oluşturma",
+    "update": "Düzenleme",
+    "cancel": "İptal",
+    "checkin": "Giriş",
+    "checkout": "Çıkış",
+    "roommove": "Oda değişimi",
+    "merge": "Birleştirme",
+    "operate": "İşlem",
+    "post": "Kayıt",
+    "refund": "İade",
+    "void": "İptal",
+    "close": "Kapanış",
+    "payroll": "Bordro",
+    "export": "Dışa aktarma"
+  }
+}

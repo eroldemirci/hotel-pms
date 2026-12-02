@@ -1,0 +1,47 @@
+{
+  "title": "Kat Hizmetleri",
+  "description": "Günlük temizlik görevleri, personel yükü ve kayıp eşya kayıtları.",
+  "searchPlaceholder": "Oda numarası veya personel",
+  "assignEmployee": "Personel ata",
+  "assigned": "Atalı",
+  "taskAssigned": "Görev atandı.",
+  "dndActive": "Rahatsız etmeyin işareti aktif",
+  "actualDuration": "gerçekleşen {{duration}}",
+  "noTasksInColumn": "Bu sütunda görev yok.",
+  "tabs": {
+    "board": "Görev panosu",
+    "workload": "Personel yükü",
+    "lostFound": "Kayıp eşya"
+  },
+  "stats": {
+    "todaysTasks": "Bugünün görevi",
+    "unassigned": "Personel atanmamış",
+    "blocked": "Engellenen görev"
+  },
+  "workload": {
+    "title": "Personel iş yükü",
+    "description": "{{date}} tarihindeki dağılım. Verimlilik, planlanan sürenin gerçekleşen süreye oranıdır.",
+    "assigned": "Atanan",
+    "completed": "Tamamlanan",
+    "pending": "Bekleyen",
+    "plannedTime": "Planlanan süre",
+    "actualTime": "Gerçekleşen",
+    "efficiency": "Verimlilik",
+    "progress": "İlerleme"
+  },
+  "lostFound": {
+    "title": "Kayıp eşya kayıtları",
+    "description": "Otelde bulunan eşyaların takibi ve teslim durumu.",
+    "recordNo": "Kayıt no",
+    "item": "Eşya",
+    "foundLocation": "Bulunduğu yer",
+    "foundAt": "Bulunma",
+    "storage": "Depo",
+    "statuses": {
+      "stored": "Depoda",
+      "claimed": "Talep edildi",
+      "returned": "Teslim edildi",
+      "disposed": "İmha edildi"
+    }
+  }
+}

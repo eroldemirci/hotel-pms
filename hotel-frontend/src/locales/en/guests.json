@@ -1,0 +1,69 @@
+{
+  "identityMasked": "Masked for data protection compliance",
+  "points_one": "{{count}} point",
+  "points_other": "{{count}} points",
+  "staysSummary": "{{stays}} stays / {{nights}} nights",
+  "columns": {
+    "nationality": "Nationality",
+    "identity": "ID",
+    "loyalty": "Loyalty",
+    "stays": "Stays",
+    "totalSpend": "Total spend",
+    "lastStay": "Last stay"
+  },
+  "filters": {
+    "allTiers": "All tiers"
+  },
+  "stats": {
+    "registered": "Registered guests",
+    "vip": "VIP guests",
+    "marketingConsent": "Marketing consent",
+    "blacklisted": "Blacklisted"
+  },
+  "list": {
+    "title": "Guests",
+    "description": "Guest profiles, loyalty tiers and stay history. Identity details are masked for data protection compliance.",
+    "searchPlaceholder": "Name, email, phone or nationality",
+    "empty": "No guests found"
+  },
+  "detail": {
+    "registeredOn": "Registered on {{date}}",
+    "blacklistedTitle": "This guest is blacklisted",
+    "totalStays": "Total stays",
+    "totalNights": "Total nights",
+    "loyaltyPoints": "Loyalty points",
+    "profile": "Profile",
+    "nationalId": "National ID",
+    "passport": "Passport",
+    "birthDate": "Date of birth",
+    "cityCountry": "City / Country",
+    "preferences": "Preferences and notes",
+    "preferencesDescription": "Surfaced to operations so the guest experience can be personalised.",
+    "noPreferences": "No preferences recorded.",
+    "allergies": "Allergies",
+    "stayHistory": "Stay history",
+    "reservationCount_one": "{{count}} reservation",
+    "reservationCount_other": "{{count}} reservations",
+    "noHistory": "No past reservations found"
+  },
+  "companies": {
+    "title": "Companies & Agencies",
+    "description": "Contract and account details for corporate clients, travel agencies and online channels.",
+    "company": "Company",
+    "tax": "Tax",
+    "commission": "Commission",
+    "paymentTerm": "Terms",
+    "currentBalance": "Account balance",
+    "active": "Active",
+    "inactive": "Inactive",
+    "searchPlaceholder": "Company name, contact, tax number",
+    "allTypes": "All types",
+    "empty": "No companies found",
+    "stats": {
+      "registered": "Registered companies",
+      "agencies": "Agencies and channels",
+      "avgCommission": "Average commission",
+      "receivables": "Total receivables"
+    }
+  }
+}

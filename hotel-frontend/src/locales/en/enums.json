@@ -1,0 +1,233 @@
+{
+  "reservationStatus": {
+    "inquiry": "Inquiry",
+    "option": "Option",
+    "confirmed": "Confirmed",
+    "checked_in": "Checked in",
+    "checked_out": "Checked out",
+    "cancelled": "Cancelled",
+    "no_show": "No show",
+    "waitlist": "Waitlist"
+  },
+  "bookingSource": {
+    "direct": "Direct",
+    "phone": "Phone",
+    "walk_in": "Walk-in",
+    "website": "Website",
+    "booking_com": "Booking.com",
+    "expedia": "Expedia",
+    "airbnb": "Airbnb",
+    "agency": "Agency",
+    "corporate": "Corporate",
+    "tour_operator": "Tour operator"
+  },
+  "roomStatus": {
+    "vacant_clean": "Vacant / Clean",
+    "vacant_dirty": "Vacant / Dirty",
+    "occupied_clean": "Occupied / Clean",
+    "occupied_dirty": "Occupied / Dirty",
+    "inspected": "Inspected",
+    "out_of_order": "Out of order",
+    "out_of_service": "Out of service"
+  },
+  "housekeepingStatus": {
+    "clean": "Clean",
+    "dirty": "Dirty",
+    "inspected": "Inspected",
+    "pickup": "Pickup"
+  },
+  "hkTaskStatus": {
+    "pending": "Pending",
+    "in_progress": "In progress",
+    "done": "Done",
+    "inspected": "Inspected",
+    "blocked": "Blocked"
+  },
+  "hkTaskType": {
+    "departure_clean": "Departure clean",
+    "stayover_clean": "Stayover clean",
+    "deep_clean": "Deep clean",
+    "turndown": "Turndown service",
+    "inspection": "Inspection",
+    "linen_change": "Linen change"
+  },
+  "workOrderStatus": {
+    "open": "Open",
+    "assigned": "Assigned",
+    "in_progress": "In progress",
+    "on_hold": "On hold",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "workOrderCategory": {
+    "electrical": "Electrical",
+    "plumbing": "Plumbing",
+    "hvac": "HVAC",
+    "furniture": "Furniture",
+    "electronics": "Electronics",
+    "it": "IT",
+    "painting": "Painting",
+    "other": "Other"
+  },
+  "priority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "urgent": "Urgent",
+    "critical": "Critical"
+  },
+  "boardType": {
+    "RO": "Room only",
+    "BB": "Bed & breakfast",
+    "HB": "Half board",
+    "FB": "Full board",
+    "AI": "All inclusive",
+    "UAI": "Ultra all inclusive"
+  },
+  "paymentMethod": {
+    "cash": "Cash",
+    "credit_card": "Credit card",
+    "debit_card": "Debit card",
+    "bank_transfer": "Bank transfer",
+    "online": "Online payment",
+    "city_ledger": "City ledger",
+    "voucher": "Voucher",
+    "gift_card": "Gift card"
+  },
+  "paymentType": {
+    "prepaid": "Prepaid",
+    "pay_at_hotel": "Pay at hotel",
+    "city_ledger": "City ledger",
+    "deposit": "Deposit taken"
+  },
+  "invoiceStatus": {
+    "draft": "Draft",
+    "issued": "Issued",
+    "paid": "Paid",
+    "partially_paid": "Partially paid",
+    "overdue": "Overdue",
+    "cancelled": "Cancelled"
+  },
+  "folioStatus": {
+    "open": "Open",
+    "closed": "Closed",
+    "transferred": "Transferred"
+  },
+  "employeeStatus": {
+    "active": "Active",
+    "on_leave": "On leave",
+    "probation": "Probation",
+    "notice_period": "Notice period",
+    "terminated": "Terminated"
+  },
+  "employmentType": {
+    "full_time": "Full time",
+    "part_time": "Part time",
+    "seasonal": "Seasonal",
+    "intern": "Intern",
+    "contractor": "Contractor"
+  },
+  "leaveType": {
+    "annual": "Annual leave",
+    "sick": "Sick leave",
+    "unpaid": "Unpaid leave",
+    "maternity": "Maternity leave",
+    "paternity": "Paternity leave",
+    "marriage": "Marriage leave",
+    "bereavement": "Bereavement leave",
+    "excuse": "Excuse leave"
+  },
+  "requestStatus": {
+    "pending": "Awaiting approval",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "shiftType": {
+    "morning": "Morning",
+    "evening": "Evening",
+    "night": "Night",
+    "split": "Split",
+    "off": "Off"
+  },
+  "attendanceStatus": {
+    "present": "Present",
+    "absent": "Absent",
+    "late": "Late",
+    "leave": "On leave",
+    "holiday": "Public holiday",
+    "off": "Weekly off"
+  },
+  "loyaltyTier": {
+    "none": "Not a member",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
+  "companyType": {
+    "corporate": "Corporate client",
+    "travel_agency": "Travel agency",
+    "tour_operator": "Tour operator",
+    "ota": "Online channel"
+  },
+  "folioCategory": {
+    "room": "Room charge",
+    "tax": "Tax",
+    "city_tax": "City tax",
+    "food_beverage": "Food & beverage",
+    "minibar": "Minibar",
+    "spa": "Spa",
+    "laundry": "Laundry",
+    "telephone": "Telephone",
+    "transfer": "Transfer",
+    "extra_bed": "Extra bed",
+    "late_checkout": "Late checkout",
+    "discount": "Discount",
+    "payment": "Payment",
+    "refund": "Refund",
+    "other": "Other"
+  },
+  "purchaseOrderStatus": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "partially_received": "Partially received",
+    "received": "Received",
+    "cancelled": "Cancelled"
+  },
+  "journalStatus": {
+    "draft": "Draft",
+    "posted": "Posted",
+    "reversed": "Reversed"
+  },
+  "accountType": {
+    "asset": "Asset",
+    "liability": "Liability",
+    "equity": "Equity",
+    "revenue": "Revenue",
+    "expense": "Expense"
+  },
+  "expenseStatus": {
+    "pending": "Awaiting approval",
+    "approved": "Approved",
+    "paid": "Paid",
+    "rejected": "Rejected"
+  },
+  "syncStatus": {
+    "ok": "In sync",
+    "pending": "Pending",
+    "error": "Error",
+    "disabled": "Disabled"
+  },
+  "posOrderStatus": {
+    "open": "Open check",
+    "closed": "Closed",
+    "voided": "Voided"
+  },
+  "roomView": {
+    "sea": "Sea",
+    "garden": "Garden",
+    "city": "City",
+    "pool": "Pool",
+    "inner": "Inner"
+  }
+}

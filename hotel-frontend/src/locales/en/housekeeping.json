@@ -1,0 +1,47 @@
+{
+  "title": "Housekeeping",
+  "description": "Daily cleaning tasks, staff workload and lost-and-found records.",
+  "searchPlaceholder": "Room number or employee",
+  "assignEmployee": "Assign employee",
+  "assigned": "Assigned",
+  "taskAssigned": "Task assigned.",
+  "dndActive": "Do-not-disturb sign is active",
+  "actualDuration": "actual {{duration}}",
+  "noTasksInColumn": "No tasks in this column.",
+  "tabs": {
+    "board": "Task board",
+    "workload": "Staff workload",
+    "lostFound": "Lost & found"
+  },
+  "stats": {
+    "todaysTasks": "Today's tasks",
+    "unassigned": "Unassigned",
+    "blocked": "Blocked tasks"
+  },
+  "workload": {
+    "title": "Staff workload",
+    "description": "Distribution for {{date}}. Efficiency is planned time divided by actual time.",
+    "assigned": "Assigned",
+    "completed": "Completed",
+    "pending": "Pending",
+    "plannedTime": "Planned time",
+    "actualTime": "Actual",
+    "efficiency": "Efficiency",
+    "progress": "Progress"
+  },
+  "lostFound": {
+    "title": "Lost and found records",
+    "description": "Tracking of items found on the property and their return status.",
+    "recordNo": "Record no",
+    "item": "Item",
+    "foundLocation": "Found at",
+    "foundAt": "Found on",
+    "storage": "Storage",
+    "statuses": {
+      "stored": "Stored",
+      "claimed": "Claimed",
+      "returned": "Returned",
+      "disposed": "Disposed"
+    }
+  }
+}

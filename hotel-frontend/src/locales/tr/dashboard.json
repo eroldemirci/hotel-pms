@@ -1,0 +1,93 @@
+{
+  "title": "Genel Bakış",
+  "description": "Günün operasyon özeti, gelir göstergeleri ve dikkat edilmesi gereken başlıklar.",
+  "goToDailyOperations": "Günlük işlemlere git",
+  "kpi": {
+    "occupancy": "Doluluk oranı",
+    "occupancyShort": "Doluluk",
+    "adr": "ADR",
+    "revpar": "RevPAR",
+    "totalRevenue": "Toplam gelir",
+    "averageStay": "Ortalama konaklama",
+    "cancellations": "İptal sayısı"
+  },
+  "stats": {
+    "occupancyHint": "{{sold}} / {{available}} oda",
+    "adrHint": "Satılan oda başına",
+    "revparHint": "Mevcut oda başına",
+    "dailyRevenue": "Günlük gelir",
+    "allDepartments": "Tüm departmanlar",
+    "inHouseGuests": "Otelde misafir",
+    "stayoversHint": "{{count}} oda konaklamaya devam ediyor",
+    "arrivalsDepartures": "Bugün giriş / çıkış",
+    "pendingMovements": "{{arrivals}} giriş, {{departures}} çıkış bekliyor"
+  },
+  "series": {
+    "roomRevenue": "Oda geliri",
+    "foodBeverage": "Yiyecek içecek",
+    "otherRevenue": "Diğer gelirler",
+    "adr": "ADR (ortalama oda fiyatı)",
+    "revpar": "RevPAR (oda başına gelir)"
+  },
+  "charts": {
+    "revenueBreakdown": "Gelir dağılımı",
+    "revenueBreakdownDescription": "Son 30 günün departman bazlı günlük geliri.",
+    "bookingSources": "Rezervasyon kaynakları",
+    "bookingSourcesDescription": "Son 30 günün oda geliri dağılımı.",
+    "otherChannels": "Diğer kanallar",
+    "occupancyDescription": "Günlük doluluk yüzdesi, son 30 gün.",
+    "adrRevpar": "ADR ve RevPAR",
+    "adrRevparDescription": "Ortalama oda fiyatı ile mevcut oda başına gelir aynı para birimi ölçeğinde karşılaştırılır."
+  },
+  "panels": {
+    "roomStatus": "Oda durumu",
+    "todaysCleaningTasks": "Bugünün temizlik görevleri",
+    "tasksCompleted": "/ {{total}} görev tamamlandı",
+    "sevenDayForecast": "7 günlük tahmin",
+    "forecastDescription": "Mevcut rezervasyonlar ve pickup eğilimi",
+    "revenue": "Gelir",
+    "todayArrivals": "Bugün giriş yapacaklar",
+    "todayDepartures": "Bugün çıkış yapacaklar",
+    "noArrivals": "Bugün için bekleyen giriş yok.",
+    "noDepartures": "Bugün için bekleyen çıkış yok.",
+    "reservationCount_one": "{{count}} rezervasyon",
+    "reservationCount_other": "{{count}} rezervasyon"
+  },
+  "alerts": {
+    "unassignedArrivals": {
+      "title": "{{count}} girişe oda atanmadı",
+      "description": "Bugün giriş yapacak rezervasyonların bir kısmı için oda seçimi bekleniyor.",
+      "action": "Giriş listesine git"
+    },
+    "dirtyRooms": {
+      "title": "{{count}} oda temizlik bekliyor",
+      "description": "Giriş saatine kadar temizlenmesi gereken oda sayısı ortalamanın üzerinde.",
+      "action": "Görev panosunu aç"
+    },
+    "criticalWorkOrders": {
+      "title": "{{count}} kritik arıza açık",
+      "description": "Kritik öncelikli iş emirleri oda satışını engelliyor olabilir.",
+      "action": "İş emirlerini gör"
+    },
+    "highBalance": {
+      "title": "{{count}} folyoda yüksek bakiye var",
+      "description": "Kredi limitini aşan misafir hesapları için ara ödeme alınması önerilir.",
+      "action": "Folyoları incele"
+    },
+    "pendingLeaves": {
+      "title": "{{count}} izin talebi onay bekliyor",
+      "description": "Vardiya planının kesinleşmesi için taleplerin sonuçlandırılması gerekiyor.",
+      "action": "Talepleri aç"
+    },
+    "lowStock": {
+      "title": "{{count}} kalem kritik stok seviyesinde",
+      "description": "Minimum seviyenin altına düşen malzemeler için sipariş oluşturun.",
+      "action": "Stok listesi"
+    },
+    "channelErrors": {
+      "title": "{{count}} kanalda senkronizasyon hatası",
+      "description": "Fiyat ve müsaitlik gönderimi başarısız oldu, aşırı rezervasyon riski var.",
+      "action": "Kanalları kontrol et"
+    }
+  }
+}

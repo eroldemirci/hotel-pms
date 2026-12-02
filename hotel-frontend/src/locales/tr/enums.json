@@ -1,0 +1,233 @@
+{
+  "reservationStatus": {
+    "inquiry": "Talep",
+    "option": "Opsiyon",
+    "confirmed": "Onaylı",
+    "checked_in": "Giriş yaptı",
+    "checked_out": "Çıkış yaptı",
+    "cancelled": "İptal",
+    "no_show": "Gelmedi",
+    "waitlist": "Bekleme listesi"
+  },
+  "bookingSource": {
+    "direct": "Doğrudan",
+    "phone": "Telefon",
+    "walk_in": "Kapıdan",
+    "website": "Web sitesi",
+    "booking_com": "Booking.com",
+    "expedia": "Expedia",
+    "airbnb": "Airbnb",
+    "agency": "Acenta",
+    "corporate": "Kurumsal",
+    "tour_operator": "Tur operatörü"
+  },
+  "roomStatus": {
+    "vacant_clean": "Boş / Temiz",
+    "vacant_dirty": "Boş / Kirli",
+    "occupied_clean": "Dolu / Temiz",
+    "occupied_dirty": "Dolu / Kirli",
+    "inspected": "Kontrol edildi",
+    "out_of_order": "Arızalı",
+    "out_of_service": "Servis dışı"
+  },
+  "housekeepingStatus": {
+    "clean": "Temiz",
+    "dirty": "Kirli",
+    "inspected": "Kontrollü",
+    "pickup": "Toparlama"
+  },
+  "hkTaskStatus": {
+    "pending": "Bekliyor",
+    "in_progress": "Devam ediyor",
+    "done": "Tamamlandı",
+    "inspected": "Kontrol edildi",
+    "blocked": "Engelli"
+  },
+  "hkTaskType": {
+    "departure_clean": "Çıkış temizliği",
+    "stayover_clean": "Konaklama temizliği",
+    "deep_clean": "Detaylı temizlik",
+    "turndown": "Akşam servisi",
+    "inspection": "Kontrol",
+    "linen_change": "Çamaşır değişimi"
+  },
+  "workOrderStatus": {
+    "open": "Açık",
+    "assigned": "Atandı",
+    "in_progress": "Devam ediyor",
+    "on_hold": "Beklemede",
+    "resolved": "Çözüldü",
+    "closed": "Kapandı"
+  },
+  "workOrderCategory": {
+    "electrical": "Elektrik",
+    "plumbing": "Tesisat",
+    "hvac": "Isıtma / Soğutma",
+    "furniture": "Mobilya",
+    "electronics": "Elektronik",
+    "it": "Bilgi işlem",
+    "painting": "Boya",
+    "other": "Diğer"
+  },
+  "priority": {
+    "low": "Düşük",
+    "normal": "Normal",
+    "high": "Yüksek",
+    "urgent": "Acil",
+    "critical": "Kritik"
+  },
+  "boardType": {
+    "RO": "Sadece oda",
+    "BB": "Oda + Kahvaltı",
+    "HB": "Yarım pansiyon",
+    "FB": "Tam pansiyon",
+    "AI": "Her şey dahil",
+    "UAI": "Ultra her şey dahil"
+  },
+  "paymentMethod": {
+    "cash": "Nakit",
+    "credit_card": "Kredi kartı",
+    "debit_card": "Banka kartı",
+    "bank_transfer": "Havale / EFT",
+    "online": "Online ödeme",
+    "city_ledger": "Cari hesap",
+    "voucher": "Voucher",
+    "gift_card": "Hediye kartı"
+  },
+  "paymentType": {
+    "prepaid": "Ön ödemeli",
+    "pay_at_hotel": "Otelde ödeme",
+    "city_ledger": "Cari hesaba",
+    "deposit": "Kapora alındı"
+  },
+  "invoiceStatus": {
+    "draft": "Taslak",
+    "issued": "Kesildi",
+    "paid": "Ödendi",
+    "partially_paid": "Kısmi ödendi",
+    "overdue": "Gecikmiş",
+    "cancelled": "İptal"
+  },
+  "folioStatus": {
+    "open": "Açık",
+    "closed": "Kapalı",
+    "transferred": "Devredildi"
+  },
+  "employeeStatus": {
+    "active": "Çalışıyor",
+    "on_leave": "İzinde",
+    "probation": "Deneme süresi",
+    "notice_period": "İhbar süresi",
+    "terminated": "Ayrıldı"
+  },
+  "employmentType": {
+    "full_time": "Tam zamanlı",
+    "part_time": "Yarı zamanlı",
+    "seasonal": "Sezonluk",
+    "intern": "Stajyer",
+    "contractor": "Sözleşmeli"
+  },
+  "leaveType": {
+    "annual": "Yıllık izin",
+    "sick": "Hastalık izni",
+    "unpaid": "Ücretsiz izin",
+    "maternity": "Doğum izni",
+    "paternity": "Babalık izni",
+    "marriage": "Evlilik izni",
+    "bereavement": "Ölüm izni",
+    "excuse": "Mazeret izni"
+  },
+  "requestStatus": {
+    "pending": "Onay bekliyor",
+    "approved": "Onaylandı",
+    "rejected": "Reddedildi",
+    "cancelled": "İptal edildi"
+  },
+  "shiftType": {
+    "morning": "Sabah",
+    "evening": "Akşam",
+    "night": "Gece",
+    "split": "Bölünmüş",
+    "off": "İzinli"
+  },
+  "attendanceStatus": {
+    "present": "Geldi",
+    "absent": "Gelmedi",
+    "late": "Geç geldi",
+    "leave": "İzinli",
+    "holiday": "Resmi tatil",
+    "off": "Haftalık izin"
+  },
+  "loyaltyTier": {
+    "none": "Üye değil",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
+  "companyType": {
+    "corporate": "Kurumsal müşteri",
+    "travel_agency": "Seyahat acentası",
+    "tour_operator": "Tur operatörü",
+    "ota": "Online kanal"
+  },
+  "folioCategory": {
+    "room": "Oda ücreti",
+    "tax": "Vergi",
+    "city_tax": "Konaklama vergisi",
+    "food_beverage": "Yiyecek / İçecek",
+    "minibar": "Minibar",
+    "spa": "Spa",
+    "laundry": "Çamaşırhane",
+    "telephone": "Telefon",
+    "transfer": "Transfer",
+    "extra_bed": "İlave yatak",
+    "late_checkout": "Geç çıkış",
+    "discount": "İndirim",
+    "payment": "Tahsilat",
+    "refund": "İade",
+    "other": "Diğer"
+  },
+  "purchaseOrderStatus": {
+    "draft": "Taslak",
+    "sent": "Gönderildi",
+    "partially_received": "Kısmi teslim",
+    "received": "Teslim alındı",
+    "cancelled": "İptal"
+  },
+  "journalStatus": {
+    "draft": "Taslak",
+    "posted": "Muhasebeleşti",
+    "reversed": "Ters kayıt"
+  },
+  "accountType": {
+    "asset": "Varlık",
+    "liability": "Yükümlülük",
+    "equity": "Özkaynak",
+    "revenue": "Gelir",
+    "expense": "Gider"
+  },
+  "expenseStatus": {
+    "pending": "Onay bekliyor",
+    "approved": "Onaylandı",
+    "paid": "Ödendi",
+    "rejected": "Reddedildi"
+  },
+  "syncStatus": {
+    "ok": "Senkron",
+    "pending": "Bekliyor",
+    "error": "Hata",
+    "disabled": "Kapalı"
+  },
+  "posOrderStatus": {
+    "open": "Açık adisyon",
+    "closed": "Kapandı",
+    "voided": "İptal"
+  },
+  "roomView": {
+    "sea": "Deniz",
+    "garden": "Bahçe",
+    "city": "Şehir",
+    "pool": "Havuz",
+    "inner": "İç cephe"
+  }
+}

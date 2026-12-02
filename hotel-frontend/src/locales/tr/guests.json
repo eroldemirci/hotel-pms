@@ -1,0 +1,69 @@
+{
+  "identityMasked": "KVKK gereği maskelenmiştir",
+  "points_one": "{{count}} puan",
+  "points_other": "{{count}} puan",
+  "staysSummary": "{{stays}} kez / {{nights}} gece",
+  "columns": {
+    "nationality": "Uyruk",
+    "identity": "Kimlik",
+    "loyalty": "Sadakat",
+    "stays": "Konaklama",
+    "totalSpend": "Toplam harcama",
+    "lastStay": "Son konaklama"
+  },
+  "filters": {
+    "allTiers": "Tüm seviyeler"
+  },
+  "stats": {
+    "registered": "Kayıtlı misafir",
+    "vip": "VIP misafir",
+    "marketingConsent": "Pazarlama izni",
+    "blacklisted": "Kara listede"
+  },
+  "list": {
+    "title": "Misafirler",
+    "description": "Misafir profilleri, sadakat seviyeleri ve konaklama geçmişi. Kimlik bilgileri KVKK uyumlu olarak maskelenir.",
+    "searchPlaceholder": "Ad, e-posta, telefon veya uyruk",
+    "empty": "Misafir bulunamadı"
+  },
+  "detail": {
+    "registeredOn": "Kayıt tarihi {{date}}",
+    "blacklistedTitle": "Bu misafir kara listede",
+    "totalStays": "Toplam konaklama",
+    "totalNights": "Toplam gece",
+    "loyaltyPoints": "Sadakat puanı",
+    "profile": "Profil",
+    "nationalId": "TC Kimlik",
+    "passport": "Pasaport",
+    "birthDate": "Doğum tarihi",
+    "cityCountry": "Şehir / Ülke",
+    "preferences": "Tercihler ve notlar",
+    "preferencesDescription": "Misafir deneyimini kişiselleştirmek için operasyona hatırlatılır.",
+    "noPreferences": "Kayıtlı tercih yok.",
+    "allergies": "Alerji",
+    "stayHistory": "Konaklama geçmişi",
+    "reservationCount_one": "{{count}} rezervasyon",
+    "reservationCount_other": "{{count}} rezervasyon",
+    "noHistory": "Geçmiş rezervasyon bulunamadı"
+  },
+  "companies": {
+    "title": "Firma ve Acentalar",
+    "description": "Kurumsal müşteriler, seyahat acentaları ve online kanalların sözleşme ve cari hesap bilgileri.",
+    "company": "Firma",
+    "tax": "Vergi",
+    "commission": "Komisyon",
+    "paymentTerm": "Vade",
+    "currentBalance": "Cari bakiye",
+    "active": "Aktif",
+    "inactive": "Pasif",
+    "searchPlaceholder": "Firma adı, yetkili, vergi numarası",
+    "allTypes": "Tüm türler",
+    "empty": "Firma bulunamadı",
+    "stats": {
+      "registered": "Kayıtlı firma",
+      "agencies": "Acenta ve kanal",
+      "avgCommission": "Ortalama komisyon",
+      "receivables": "Toplam cari alacak"
+    }
+  }
+}

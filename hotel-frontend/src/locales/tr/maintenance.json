@@ -1,0 +1,62 @@
+{
+  "title": "Teknik Servis",
+  "description": "Arıza bildirimleri, iş emirleri ve periyodik bakım takibi. Odayı bloke eden arızalar oda satışını otomatik kapatır.",
+  "searchPlaceholder": "İş emri no, başlık, oda veya teknisyen",
+  "orderUpdated": "{{code}} güncellendi.",
+  "roomSaleBlocked": "Oda satışı kapalı",
+  "emptyOrders": "İş emri bulunamadı",
+  "assetsTitle": "Demirbaş ve ekipman",
+  "assetsDescription": "Periyodik bakım planları ve garanti bilgileri.",
+  "tabs": {
+    "orders": "İş emirleri",
+    "assets": "Demirbaşlar"
+  },
+  "stats": {
+    "openOrders": "Açık iş emri",
+    "critical": "Kritik öncelikli",
+    "blocking": "Oda satışını engelleyen",
+    "assetsDue": "Bakım bekleyen demirbaş"
+  },
+  "columns": {
+    "workOrder": "İş emri",
+    "location": "Konum",
+    "priority": "Öncelik",
+    "assignee": "Atanan",
+    "reported": "Bildirim",
+    "asset": "Demirbaş",
+    "vendor": "Servis firması",
+    "interval": "Bakım periyodu",
+    "lastService": "Son bakım",
+    "nextService": "Sonraki bakım"
+  },
+  "filters": {
+    "allStatuses": "Tüm durumlar",
+    "allPriorities": "Tüm öncelikler"
+  },
+  "assetStatus": {
+    "operational": "Çalışıyor",
+    "needs_service": "Bakım gerekli",
+    "under_repair": "Onarımda",
+    "retired": "Kullanım dışı"
+  },
+  "actions": {
+    "inProgress": "İşlemde",
+    "onHold": "Beklemeye al",
+    "resolve": "Çözüldü olarak işaretle"
+  },
+  "detail": {
+    "reportedBy": "Bildiren",
+    "reportedAt": "Bildirim zamanı",
+    "technician": "Atanan teknisyen",
+    "unassigned": "Atanmadı",
+    "dueAt": "Termin",
+    "resolvedAt": "Çözüm zamanı",
+    "laborTime": "Çalışma süresi",
+    "partsCost": "Parça maliyeti",
+    "resolutionNote": "Çözüm notu",
+    "resolutionHint": "Durum güncellenirken kaydedilir",
+    "resolutionPlaceholder": "Yapılan işlem, değişen parça...",
+    "assignTechnician": "Teknisyen ata",
+    "selectTechnician": "Teknisyen seçin"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "allStatuses": "All statuses",
+  "folios": {
+    "title": "Guest Folios",
+    "description": "All charges and payments posted to a room. Balances are settled here before check-out.",
+    "folio": "Folio",
+    "items": "Items",
+    "charges": "Charges",
+    "payments": "Payments",
+    "tax": "Tax",
+    "searchPlaceholder": "Folio no, guest, room or reservation",
+    "onlyWithBalance": "Only folios with a balance",
+    "empty": "No folios found",
+    "postCharge": "Post charge",
+    "post": "Post",
+    "chargePosted": "Charge posted to the folio.",
+    "unitPrice": "Unit price",
+    "vatRate": "VAT (%)",
+    "takePayment": "Take payment",
+    "savePayment": "Save payment",
+    "paymentSaved": "Payment recorded.",
+    "paymentMethod": "Payment method",
+    "collectFullBalance": "Collect the full remaining balance",
+    "folioItems": "Folio items",
+    "recordCount_one": "{{count}} record",
+    "recordCount_other": "{{count}} records",
+    "voidItem": "Void item",
+    "voidReason": "Correction of an incorrect posting",
+    "itemVoided": "Item voided.",
+    "openedOn": "Folio opened on {{date}}.",
+    "closedOn": "Closed on {{date}}.",
+    "stats": {
+      "open": "Open folios",
+      "openBalance": "Total open balance",
+      "cityLedger": "Moved to city ledger",
+      "highBalance": "High balance"
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "description": "Payments from every channel. Cashier audits and daily reconciliation rely on this data.",
+    "payment": "Payment",
+    "guestOrCompany": "Guest / Company",
+    "method": "Method",
+    "allMethods": "All methods",
+    "receivedBy": "Received by",
+    "installments_one": "{{count}} installment",
+    "installments_other": "{{count}} installments",
+    "amountSeries": "Payment amount",
+    "chartTitle": "Breakdown by payment method",
+    "chartDescription": "Payment totals for the selected date range.",
+    "searchPlaceholder": "Payment no, guest",
+    "empty": "No payments found",
+    "exportFileName": "payments",
+    "exportSuccess": "Payment list downloaded.",
+    "statuses": {
+      "completed": "Completed",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "stats": {
+      "total": "Total collected",
+      "cash": "Cash",
+      "card": "Card",
+      "transactions": "Transactions"
+    }
+  },
+  "invoices": {
+    "title": "Invoices",
+    "description": "Accommodation and ancillary service invoices. E-invoice delivery status is tracked here.",
+    "number": "Invoice no",
+    "billTo": "Bill to",
+    "taxNumberShort": "Tax no {{number}}",
+    "taxOfficeNumber": "Tax office / number",
+    "address": "Address",
+    "issueDate": "Issued",
+    "dueDate": "Due",
+    "remaining": "Outstanding",
+    "lines": "Invoice lines",
+    "eInvoiceUuid": "E-invoice UUID",
+    "searchPlaceholder": "Invoice no, recipient or tax number",
+    "empty": "No invoices found",
+    "sendAction": "Send as e-invoice",
+    "sent": "Invoice {{number}} was submitted to the e-invoice system.",
+    "taxAuthorityRejected": "Rejected by tax authority",
+    "types": {
+      "e_invoice": "E-invoice",
+      "e_archive": "E-archive",
+      "proforma": "Proforma"
+    },
+    "eInvoiceStatuses": {
+      "not_sent": "Not sent",
+      "sent": "Sent",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "stats": {
+      "issued": "Invoices issued",
+      "outstanding": "Outstanding",
+      "overdueRejected": "Overdue / Rejected"
+    }
+  },
+  "cashier": {
+    "title": "Cashier Shifts",
+    "description": "Opening float, collections and closing count per cashier. Variances feed the audit report.",
+    "cashier": "Cashier",
+    "closedAt": "Closed",
+    "openedAt": "Opened {{date}}",
+    "openingFloat": "Opening float",
+    "expectedCash": "Expected cash",
+    "countedCash": "Counted cash",
+    "countedCashHint": "Enter the amount physically counted in the drawer",
+    "variance": "Variance",
+    "open": "Open",
+    "closed": "Closed",
+    "closeShift": "Close shift",
+    "countTitle": "Shift closing count",
+    "closedBalanced": "Shift closed with no variance.",
+    "closedWithVariance": "Shift closed. Cash variance {{amount}}.",
+    "history": "Shift history",
+    "historyDescription": "Last 14 shifts",
+    "stats": {
+      "openShift": "Open shift",
+      "closedShifts": "Closed shifts",
+      "withVariance": "Closed with variance",
+      "totalVariance": "Total cash variance"
+    }
+  }
+}

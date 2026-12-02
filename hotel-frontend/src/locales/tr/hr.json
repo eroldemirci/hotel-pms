@@ -1,0 +1,191 @@
+{
+  "allStatuses": "Tüm durumlar",
+  "employees": {
+    "title": "Personel Kayıtları",
+    "description": "Özlük bilgileri, görev ve izin durumları. Ücret bilgileri yalnızca bordro yetkisi olan kullanıcılara gösterilir.",
+    "position": "Görev",
+    "employmentType": "Çalışma şekli",
+    "hireDate": "İşe giriş",
+    "terminationDate": "Çıkış tarihi",
+    "leaveRemaining": "Kalan izin",
+    "leaveRemainingOf": "/ {{total}} gün kaldı",
+    "grossSalary": "Brüt ücret",
+    "netSalary": "Net ücret",
+    "searchPlaceholder": "Ad, sicil no, e-posta veya görev",
+    "allDepartments": "Tüm departmanlar",
+    "empty": "Personel bulunamadı",
+    "noManager": "Müdür atanmadı",
+    "employeeNo": "Sicil no {{code}}",
+    "personalInfo": "Kişisel bilgiler",
+    "jobInfo": "İş bilgileri",
+    "salaryInfo": "Ücret bilgileri",
+    "leaveStatus": "İzin durumu",
+    "personnelFile": "Özlük dosyası",
+    "address": "Adres",
+    "emergencyContact": "Acil durum",
+    "manager": "Yönetici",
+    "socialSecurityNo": "SGK sicil no",
+    "stats": {
+      "active": "Aktif personel",
+      "onLeave": "İzinde",
+      "seasonal": "Sezonluk",
+      "monthlyGross": "Aylık brüt ücret"
+    }
+  },
+  "shifts": {
+    "title": "Vardiya Planlama",
+    "description": "Haftalık vardiya çizelgesi. Hücreye tıklayarak personelin vardiyasını değiştirebilirsiniz.",
+    "updated": "Vardiya güncellendi.",
+    "dayOff": "İzin",
+    "previousWeek": "Önceki hafta",
+    "thisWeek": "Bu hafta",
+    "nextWeek": "Sonraki hafta",
+    "legendDescription": "Sarı ve turuncu hücreler yoğun vardiyaları, gri hücreler haftalık izni gösterir.",
+    "dailyStaffing": "Günlük kadro",
+    "changeShift": "Vardiya değiştir",
+    "noWork": "Çalışma yok",
+    "break": "{{minutes}} dk mola",
+    "stats": {
+      "planned": "Planlanan vardiya",
+      "workingThisWeek": "Bu hafta çalışan",
+      "dailyAverage": "Günlük ortalama",
+      "lowestStaffing": "En düşük kadro"
+    }
+  },
+  "attendance": {
+    "title": "Puantaj",
+    "description": "Personel devam, geç kalma ve fazla mesai kayıtları. Bordro hesaplaması bu veriye dayanır.",
+    "daysWorked": "Çalışılan gün",
+    "absent": "Devamsız",
+    "onLeave": "İzinli",
+    "lateness": "Geç kalma",
+    "lateCount_one": "{{count}} kez",
+    "lateCount_other": "{{count}} kez",
+    "totalHours": "Toplam mesai",
+    "overtime": "Fazla mesai",
+    "absenteeism": "Devamsızlık",
+    "attendanceRate": "Devam oranı",
+    "statusBreakdown": "Gün durumu dağılımı",
+    "statusBreakdownDescription": "{{from}} - {{to}} aralığındaki tüm kayıtlar.",
+    "searchPlaceholder": "Personel adı",
+    "empty": "Puantaj kaydı bulunamadı",
+    "exportFileName": "puantaj",
+    "exportSuccess": "Puantaj raporu indirildi."
+  },
+  "leaves": {
+    "title": "İzin Talepleri",
+    "description": "Personel izin başvuruları ve onay süreci. Onaylanan yıllık izinler personelin izin bakiyesinden düşülür.",
+    "requestNo": "Talep no",
+    "leaveType": "İzin türü",
+    "allTypes": "Tüm türler",
+    "reason": "Gerekçe",
+    "coveredBy": "Yerine bakan",
+    "searchPlaceholder": "Personel adı veya talep no",
+    "empty": "İzin talebi bulunamadı",
+    "decided": "{{employee}} için izin talebi {{status}}.",
+    "approveTitle": "İzin talebini onayla",
+    "rejectTitle": "İzin talebini reddet",
+    "decisionSummary": "{{employee}} için {{from}} - {{to}} tarihleri arasında {{days}} günlük {{type}} talebi.",
+    "decisionNote": "Karar notu",
+    "decisionNotePlaceholder": "Opsiyonel açıklama",
+    "stats": {
+      "pending": "Onay bekleyen",
+      "approved": "Onaylanan talep",
+      "upcoming": "Yaklaşan izin",
+      "totalDays": "Toplam izin günü"
+    }
+  },
+  "payroll": {
+    "title": "Bordro",
+    "description": "Dönem bazlı ücret hesaplama, sosyal güvenlik kesintileri ve net ödeme dökümü.",
+    "forbidden": "Bordro bilgilerini görme yetkiniz yok",
+    "forbiddenDescription": "Bu ekran yalnızca insan kaynakları ve mali işler yöneticilerine açıktır.",
+    "days": "Gün",
+    "totalEarnings": "Toplam hakediş",
+    "deductions": "Kesintiler",
+    "totalDeductions": "Toplam kesinti",
+    "earnings": "Hakedişler",
+    "netPay": "Net ödenen",
+    "searchPlaceholder": "Personel veya departman ara",
+    "empty": "Bordro kaydı bulunamadı",
+    "exportFileName": "bordro",
+    "exportSuccess": "Bordro özeti indirildi.",
+    "periodSummary": "{{period}} dönemi özeti",
+    "payslipFor": "{{period}} dönemi ücret pusulası",
+    "payslipNote": "Çalışılan gün: {{days}}. Kesinti oranları yürürlükteki sosyal güvenlik ve vergi mevzuatına göre hesaplanır.",
+    "employeeCount_one": "{{count}} personel",
+    "employeeCount_other": "{{count}} personel",
+    "paidOn": "{{date}} ödendi",
+    "runStatuses": {
+      "draft": "Taslak",
+      "calculated": "Hesaplandı",
+      "approved": "Onaylandı",
+      "paid": "Ödendi"
+    },
+    "items": {
+      "sgkEmployee": "SGK işçi payı",
+      "sgkEmployer": "SGK işveren payı",
+      "incomeTax": "Gelir vergisi",
+      "stampTax": "Damga vergisi",
+      "unemploymentInsurance": "İşsizlik sigortası",
+      "advanceDeduction": "Avans kesintisi",
+      "bonus": "Prim",
+      "serviceCharge": "Servis ücreti payı",
+      "mealAllowance": "Yemek yardımı"
+    },
+    "stats": {
+      "employeeCount": "Personel sayısı",
+      "grossTotal": "Brüt toplam",
+      "employerCost": "İşveren maliyeti"
+    }
+  },
+  "development": {
+    "title": "Performans ve Eğitim",
+    "description": "Personel değerlendirmeleri ve zorunlu eğitim takibi. Süresi dolan sertifikalar uyarı olarak gösterilir.",
+    "reviewer": "Değerlendiren",
+    "overallScore": "Genel puan",
+    "distribution": "Dağılım",
+    "training": "Eğitim",
+    "provider": "Sağlayıcı",
+    "completedAt": "Tamamlanma",
+    "validUntil": "Geçerlilik",
+    "criteriaScores": "Kriter bazlı puanlar",
+    "strengths": "Güçlü yönler",
+    "improvements": "Geliştirilecek alanlar",
+    "goals": "Dönem hedefleri",
+    "reviewFor": "{{period}} dönemi değerlendirmesi",
+    "searchReviews": "Personel veya değerlendiren",
+    "searchTrainings": "Personel, eğitim veya sağlayıcı",
+    "emptyReviews": "Değerlendirme bulunamadı",
+    "emptyTrainings": "Eğitim kaydı bulunamadı",
+    "tabs": {
+      "reviews": "Performans değerlendirmeleri",
+      "trainings": "Eğitim kayıtları"
+    },
+    "reviewStatuses": {
+      "draft": "Taslak",
+      "submitted": "Gönderildi",
+      "acknowledged": "Okundu"
+    },
+    "trainingStatuses": {
+      "planned": "Planlandı",
+      "in_progress": "Devam ediyor",
+      "completed": "Tamamlandı",
+      "expired": "Süresi doldu"
+    },
+    "categories": {
+      "onboarding": "Oryantasyon",
+      "safety": "İş güvenliği",
+      "service": "Hizmet kalitesi",
+      "hygiene": "Hijyen",
+      "language": "Yabancı dil",
+      "technical": "Teknik"
+    },
+    "stats": {
+      "averageScore": "Ortalama performans",
+      "topPerformers": "Yüksek performanslı",
+      "completedTrainings": "Tamamlanan eğitim",
+      "expiredCertificates": "Süresi dolan sertifika"
+    }
+  }
+}

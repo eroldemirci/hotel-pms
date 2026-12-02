@@ -1,0 +1,95 @@
+{
+  "title": "Обзор",
+  "description": "Сводка операций дня, показатели дохода и вопросы, требующие внимания.",
+  "goToDailyOperations": "К операциям дня",
+  "kpi": {
+    "occupancy": "Загрузка",
+    "occupancyShort": "Загрузка",
+    "adr": "ADR",
+    "revpar": "RevPAR",
+    "totalRevenue": "Общий доход",
+    "averageStay": "Средняя продолжительность",
+    "cancellations": "Отмены"
+  },
+  "stats": {
+    "occupancyHint": "{{sold}} / {{available}} номеров",
+    "adrHint": "На проданный номер",
+    "revparHint": "На доступный номер",
+    "dailyRevenue": "Доход за день",
+    "allDepartments": "Все отделы",
+    "inHouseGuests": "Гостей в отеле",
+    "stayoversHint": "{{count}} номеров продолжают проживание",
+    "arrivalsDepartures": "Заезды / выезды сегодня",
+    "pendingMovements": "Ожидается заездов: {{arrivals}}, выездов: {{departures}}"
+  },
+  "series": {
+    "roomRevenue": "Доход от номеров",
+    "foodBeverage": "Питание и напитки",
+    "otherRevenue": "Прочие доходы",
+    "adr": "ADR (средний тариф)",
+    "revpar": "RevPAR (доход на номер)"
+  },
+  "charts": {
+    "revenueBreakdown": "Структура дохода",
+    "revenueBreakdownDescription": "Ежедневный доход по отделам за последние 30 дней.",
+    "bookingSources": "Источники бронирований",
+    "bookingSourcesDescription": "Распределение дохода от номеров за последние 30 дней.",
+    "otherChannels": "Прочие каналы",
+    "occupancyDescription": "Ежедневная загрузка в процентах за последние 30 дней.",
+    "adrRevpar": "ADR и RevPAR",
+    "adrRevparDescription": "Средний тариф и доход на доступный номер в одной валютной шкале."
+  },
+  "panels": {
+    "roomStatus": "Статус номеров",
+    "todaysCleaningTasks": "Задачи уборки на сегодня",
+    "tasksCompleted": "/ {{total}} задач выполнено",
+    "sevenDayForecast": "Прогноз на 7 дней",
+    "forecastDescription": "Текущие брони и динамика пикапа",
+    "revenue": "Доход",
+    "todayArrivals": "Заезды сегодня",
+    "todayDepartures": "Выезды сегодня",
+    "noArrivals": "Ожидаемых заездов на сегодня нет.",
+    "noDepartures": "Ожидаемых выездов на сегодня нет.",
+    "reservationCount_one": "{{count}} бронь",
+    "reservationCount_few": "{{count}} брони",
+    "reservationCount_many": "{{count}} броней",
+    "reservationCount_other": "{{count}} броней"
+  },
+  "alerts": {
+    "unassignedArrivals": {
+      "title": "Заездов без назначенного номера: {{count}}",
+      "description": "Для части сегодняшних заездов ещё не выбран номер.",
+      "action": "К списку заездов"
+    },
+    "dirtyRooms": {
+      "title": "Номеров ожидает уборки: {{count}}",
+      "description": "Количество номеров к уборке до времени заезда выше среднего.",
+      "action": "Открыть доску задач"
+    },
+    "criticalWorkOrders": {
+      "title": "Критических заявок открыто: {{count}}",
+      "description": "Заявки с критическим приоритетом могут блокировать продажу номеров.",
+      "action": "Посмотреть заявки"
+    },
+    "highBalance": {
+      "title": "Счетов с высоким балансом: {{count}}",
+      "description": "По счетам гостей сверх кредитного лимита рекомендуется промежуточная оплата.",
+      "action": "Проверить счета"
+    },
+    "pendingLeaves": {
+      "title": "Заявок на отпуск на согласовании: {{count}}",
+      "description": "Для утверждения графика смен заявки должны быть рассмотрены.",
+      "action": "Открыть заявки"
+    },
+    "lowStock": {
+      "title": "Позиций на критическом остатке: {{count}}",
+      "description": "Создайте заказ на позиции, опустившиеся ниже минимального уровня.",
+      "action": "Список склада"
+    },
+    "channelErrors": {
+      "title": "Каналов с ошибкой синхронизации: {{count}}",
+      "description": "Отправка тарифов и наличия не удалась, есть риск овербукинга.",
+      "action": "Проверить каналы"
+    }
+  }
+}
