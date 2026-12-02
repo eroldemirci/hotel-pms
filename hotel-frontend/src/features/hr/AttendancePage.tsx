@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Clock, Download, TimerOff, UserCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { hrApi } from '@/api/services/hr.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { formatDate, formatDuration, formatPercent, lower } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { downloadBlob, toCsv } from '@/lib/utils';

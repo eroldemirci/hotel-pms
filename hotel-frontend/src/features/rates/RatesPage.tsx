@@ -6,7 +6,7 @@ import { CalendarCog, ChevronLeft, ChevronRight, Percent, Wand2 } from 'lucide-r
 import { toast } from 'sonner';
 import type { CancellationPolicy, RatePlan } from '@/types';
 import { ratesApi } from '@/api/services/catalog.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { ratePlansQuery, roomTypesQuery } from '@/api/queries';
 import { formatDayMonth, formatMoney, formatWeekday } from '@/lib/format';
 import { useLabels } from '@/lib/labels';

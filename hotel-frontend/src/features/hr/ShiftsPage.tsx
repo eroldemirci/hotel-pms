@@ -5,7 +5,7 @@ import { addDays, format, parseISO } from 'date-fns';
 import { CalendarRange, ChevronLeft, ChevronRight, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { hrApi } from '@/api/services/hr.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { formatDate, formatDayMonth } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';

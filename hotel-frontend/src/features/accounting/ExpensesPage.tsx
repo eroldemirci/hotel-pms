@@ -5,10 +5,10 @@ import { Check, CircleDollarSign, FileClock, X } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Expense } from '@/types';
 import { accountingApi } from '@/api/services/accounting.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { formatDate, formatMoney, lower } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Badge, Card, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Button } from '@/components/ui/Button';
@@ -20,7 +20,7 @@ export default function ExpensesPage() {
   const { t } = useTranslation(['accounting', 'common']);
   const L = useLabels();
   const categorySeries = useMemo(
-    () => withColors([{ key: 'tutar', label: t('expenses.amountSeries'), format: 'currency' as const }]),
+    () => withColors([{ key: 'amount', label: t('expenses.amountSeries'), format: 'currency' as const }]),
     [t],
   );
   const queryClient = useQueryClient();
@@ -43,19 +43,8 @@ export default function ExpensesPage() {
     },
   });
 
-  const pending = db.expenses.filter((expense) => expense.status === 'pending');
-  const total = db.expenses.reduce((acc, expense) => acc + expense.grandTotal, 0);
-  const paid = db.expenses.filter((expense) => expense.status === 'paid').reduce((acc, expense) => acc + expense.grandTotal, 0);
-
-  const byCategory = Object.entries(
-    db.expenses.reduce<Record<string, number>>((acc, expense) => {
-      acc[expense.categoryName] = (acc[expense.categoryName] ?? 0) + expense.amount;
-      return acc;
-    }, {}),
-  )
-    .map(([name, tutar]) => ({ name, tutar }))
-    .sort((a, b) => b.tutar - a.tutar)
-    .slice(0, 10);
+  const { data: summary } = useQuery({ queryKey: ['expenses', 'summary'], queryFn: summaryApi.expenses });
+  const pendingCount = summary?.pendingCount ?? 0;
 
   const columns: Column<Expense>[] = [
     {
@@ -105,10 +94,10 @@ export default function ExpensesPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('expenses.stats.total')} value={formatMoney(total, 'TRY', true)} icon={<CircleDollarSign className="size-4" />} tone="danger" />
-        <MiniStat label={t('expenses.stats.paid')} value={formatMoney(paid, 'TRY', true)} tone="success" />
-        <MiniStat label={t('expenses.stats.pending')} value={pending.length} tone={pending.length ? 'warning' : 'success'} icon={<FileClock className="size-4" />} />
-        <MiniStat label={t('expenses.stats.pendingAmount')} value={formatMoney(pending.reduce((acc, e) => acc + e.grandTotal, 0), 'TRY', true)} tone="warning" />
+        <MiniStat label={t('expenses.stats.total')} value={formatMoney(summary?.total ?? 0, 'TRY', true)} icon={<CircleDollarSign className="size-4" />} tone="danger" />
+        <MiniStat label={t('expenses.stats.paid')} value={formatMoney(summary?.paid ?? 0, 'TRY', true)} tone="success" />
+        <MiniStat label={t('expenses.stats.pending')} value={pendingCount} tone={pendingCount ? 'warning' : 'success'} icon={<FileClock className="size-4" />} />
+        <MiniStat label={t('expenses.stats.pendingAmount')} value={formatMoney(summary?.pendingAmount ?? 0, 'TRY', true)} tone="warning" />
       </div>
 
       <div className="mb-4">
@@ -116,11 +105,11 @@ export default function ExpensesPage() {
           title={t('expenses.chartTitle')}
           description={t('expenses.chartDescription')}
           series={categorySeries}
-          data={byCategory}
+          data={summary?.byCategory ?? []}
           labelKey="name"
           height={300}
         >
-          <SeriesBarChart data={byCategory} series={categorySeries} labelKey="name" layout="vertical" />
+          <SeriesBarChart data={summary?.byCategory ?? []} series={categorySeries} labelKey="name" layout="vertical" />
         </ChartCard>
       </div>
 

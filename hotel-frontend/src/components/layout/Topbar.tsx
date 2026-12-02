@@ -1,89 +1,117 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import {
   Bell, CalendarDays, LogOut, Menu, Moon, Search, Sun, UserCog,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { formatDate, formatRelative, lower } from '@/lib/format';
+import { formatDate, formatRelative } from '@/lib/format';
+import { useDebouncedValue } from '@/lib/hooks';
 import { useAuth } from '@/store/auth';
 import { useUi } from '@/store/ui';
-import { db } from '@/api/mock/db';
+import type { SearchHit } from '@/types';
+import { notificationsApi, searchApi } from '@/api/services/summary.service';
 import { propertyQuery } from '@/api/queries';
 import { Avatar, Badge } from '@/components/ui/primitives';
 import { Dropdown, DropdownItem, Modal } from '@/components/ui/overlay';
 import { IconButton } from '@/components/ui/Button';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 
-interface SearchHit {
-  id: string;
-  group: string;
-  title: string;
-  subtitle: string;
-  to: string;
+const MIN_SEARCH_LENGTH = 2;
+
+function hitRoute(hit: SearchHit) {
+  switch (hit.type) {
+    case 'reservation':
+      return `/reservations/${hit.id}`;
+    case 'guest':
+      return `/guests/${hit.id}`;
+    case 'room':
+      return '/rooms';
+    case 'employee':
+      return '/staff';
+  }
 }
 
-/** Global search across reservations, guests, rooms and staff. */
-function useGlobalSearch(term: string): SearchHit[] {
-  const { t, i18n } = useTranslation();
+function SearchPanel({ onSelect }: { onSelect: (to: string) => void }) {
+  const { t } = useTranslation();
+  const [term, setTerm] = useState('');
+  const query = useDebouncedValue(term.trim());
+  const enabled = query.length >= MIN_SEARCH_LENGTH;
 
-  return useMemo(() => {
-    const query = lower(term.trim());
-    if (query.length < 2) return [];
-    const hits: SearchHit[] = [];
+  const { data: hits = [], isFetching } = useQuery({
+    queryKey: ['search', query],
+    queryFn: () => searchApi.global(query),
+    enabled,
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+  });
 
-    db.reservations
-      .filter((r) => lower(`${r.code} ${r.primaryGuest.fullName} ${r.roomStays[0].roomNumber ?? ''}`).includes(query))
-      .slice(0, 5)
-      .forEach((r) =>
-        hits.push({
-          id: r.id,
+  const describe = (hit: SearchHit) => {
+    switch (hit.type) {
+      case 'reservation':
+        return {
           group: t('topbar.groups.reservation'),
-          title: `${r.code} — ${r.primaryGuest.fullName}`,
-          subtitle: `${formatDate(r.checkIn)} - ${formatDate(r.checkOut)}`,
-          to: `/reservations/${r.id}`,
-        }),
-      );
+          title: hit.title,
+          subtitle: `${formatDate(hit.meta.checkIn ?? '')} - ${formatDate(hit.meta.checkOut ?? '')}`,
+        };
+      case 'guest':
+        return { group: t('topbar.groups.guest'), title: hit.title, subtitle: hit.meta.email ?? '' };
+      case 'room':
+        return { group: t('topbar.groups.room'), title: `${t('fields.room')} ${hit.title}`, subtitle: hit.meta.roomType ?? '' };
+      case 'employee':
+        return { group: t('topbar.groups.employee'), title: hit.title, subtitle: hit.meta.position ?? '' };
+    }
+  };
 
-    db.guests
-      .filter((g) => lower(`${g.fullName} ${g.email} ${g.phone}`).includes(query))
-      .slice(0, 5)
-      .forEach((g) =>
-        hits.push({ id: g.id, group: t('topbar.groups.guest'), title: g.fullName, subtitle: g.email, to: `/guests/${g.id}` }),
-      );
+  const visible = enabled ? hits : [];
 
-    db.rooms
-      .filter((r) => lower(`${r.number} ${r.roomTypeName} ${r.currentGuestName ?? ''}`).includes(query))
-      .slice(0, 5)
-      .forEach((r) =>
-        hits.push({
-          id: r.id,
-          group: t('topbar.groups.room'),
-          title: `${t('fields.room')} ${r.number}`,
-          subtitle: r.roomTypeName,
-          to: '/rooms',
-        }),
-      );
-
-    db.employees
-      .filter((e) => lower(`${e.fullName} ${e.code} ${e.positionTitle}`).includes(query))
-      .slice(0, 4)
-      .forEach((e) =>
-        hits.push({ id: e.id, group: t('topbar.groups.employee'), title: e.fullName, subtitle: e.positionTitle, to: '/staff' }),
-      );
-
-    return hits;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [term, t, i18n.language]);
+  return (
+    <>
+      <input
+        autoFocus
+        value={term}
+        onChange={(event) => setTerm(event.target.value)}
+        placeholder={t('topbar.quickSearchPlaceholder')}
+        className="w-full rounded-lg border border-line bg-surface px-3 h-11 text-sm text-ink placeholder:text-ink-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+      />
+      <div className={cn('mt-3 max-h-80 overflow-y-auto transition-opacity', isFetching && 'opacity-60')}>
+        {visible.length === 0 ? (
+          <p className="py-8 text-center text-sm text-ink-subtle">
+            {term.trim().length < MIN_SEARCH_LENGTH ? t('topbar.quickSearchHint') : isFetching ? t('states.loading') : t('states.noResults')}
+          </p>
+        ) : (
+          <div className="space-y-1">
+            {visible.map((hit) => {
+              const view = describe(hit);
+              return (
+                <button
+                  key={`${hit.type}-${hit.id}`}
+                  type="button"
+                  onClick={() => onSelect(hitRoute(hit))}
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-surface-2"
+                >
+                  <Badge tone="brand" size="sm">
+                    {view.group}
+                  </Badge>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm text-ink">{view.title}</span>
+                    <span className="block truncate text-xs text-ink-subtle">{view.subtitle}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </>
+  );
 }
 
 function CommandPalette() {
   const { t } = useTranslation();
   const { commandOpen, setCommandOpen } = useUi();
-  const [term, setTerm] = useState('');
   const navigate = useNavigate();
-  const hits = useGlobalSearch(term);
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -96,10 +124,6 @@ function CommandPalette() {
     return () => window.removeEventListener('keydown', handler);
   }, [setCommandOpen]);
 
-  useEffect(() => {
-    if (!commandOpen) setTerm('');
-  }, [commandOpen]);
-
   return (
     <Modal
       open={commandOpen}
@@ -108,42 +132,12 @@ function CommandPalette() {
       description={t('topbar.quickSearchDescription')}
       size="md"
     >
-      <input
-        autoFocus
-        value={term}
-        onChange={(event) => setTerm(event.target.value)}
-        placeholder={t('topbar.quickSearchPlaceholder')}
-        className="w-full rounded-lg border border-line bg-surface px-3 h-11 text-sm text-ink placeholder:text-ink-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+      <SearchPanel
+        onSelect={(to) => {
+          navigate(to);
+          setCommandOpen(false);
+        }}
       />
-      <div className="mt-3 max-h-80 overflow-y-auto">
-        {hits.length === 0 ? (
-          <p className="py-8 text-center text-sm text-ink-subtle">
-            {term.length < 2 ? t('topbar.quickSearchHint') : t('states.noResults')}
-          </p>
-        ) : (
-          <div className="space-y-1">
-            {hits.map((hit) => (
-              <button
-                key={`${hit.group}-${hit.id}`}
-                type="button"
-                onClick={() => {
-                  navigate(hit.to);
-                  setCommandOpen(false);
-                }}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-surface-2"
-              >
-                <Badge tone="brand" size="sm">
-                  {hit.group}
-                </Badge>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm text-ink">{hit.title}</span>
-                  <span className="block truncate text-xs text-ink-subtle">{hit.subtitle}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
     </Modal>
   );
 }
@@ -154,7 +148,8 @@ export function Topbar() {
   const { theme, toggleTheme, setMobileNavOpen, setCommandOpen } = useUi();
   const navigate = useNavigate();
   const { data: property } = useQuery(propertyQuery);
-  const unread = db.notifications.filter((n) => !n.read).length;
+  const { data: notifications = [] } = useQuery({ queryKey: ['notifications'], queryFn: notificationsApi.list });
+  const unread = notifications.filter((n) => !n.read).length;
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur sm:px-6">
@@ -208,10 +203,10 @@ export function Topbar() {
             <div>
               <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('topbar.notifications')}</p>
               <div className="max-h-80 overflow-y-auto">
-                {db.notifications.length === 0 ? (
+                {notifications.length === 0 ? (
                   <p className="px-3 py-6 text-center text-sm text-ink-subtle">{t('topbar.noNotifications')}</p>
                 ) : (
-                  db.notifications.map((notification) => (
+                  notifications.map((notification) => (
                     <button
                       key={notification.id}
                       type="button"

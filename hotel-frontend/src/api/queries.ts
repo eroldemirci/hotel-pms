@@ -1,6 +1,7 @@
 import { queryOptions, type QueryClient } from '@tanstack/react-query';
 import { propertyApi, ratesApi, roomsApi } from './services/catalog.service';
 import { hrApi } from './services/hr.service';
+import { summaryApi } from './services/summary.service';
 
 // Reference data read by several pages. Defining it once keeps the key and the
 // fetcher from drifting apart between call sites.
@@ -61,3 +62,8 @@ const PAYMENT_ROOTS = ['folio', 'folios', 'payments', 'reservation', 'dashboard'
 export function invalidatePaymentData(client: QueryClient) {
   return Promise.all(PAYMENT_ROOTS.map((root) => client.invalidateQueries({ queryKey: [root] })));
 }
+
+export const navBadgesQuery = queryOptions({
+  queryKey: ['navBadges'],
+  queryFn: summaryApi.navBadges,
+});

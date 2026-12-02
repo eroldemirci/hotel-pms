@@ -6,7 +6,7 @@ import type { Employee } from '@/types';
 import { hrApi } from '@/api/services/hr.service';
 import { formatDate, formatIban, formatMoney, maskIdentity } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Avatar, Badge, Card, CardHeader, DataList, PageHeader, ProgressBar } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Drawer } from '@/components/ui/overlay';
@@ -32,12 +32,9 @@ export default function EmployeesPage() {
       hrApi.employees({ page, pageSize: 20, search, departmentId: departmentId || undefined, status: status || undefined }),
   });
 
-  const active = db.employees.filter((employee) => employee.status === 'active').length;
-  const onLeave = db.employees.filter((employee) => employee.status === 'on_leave').length;
-  const seasonal = db.employees.filter((employee) => employee.employmentType === 'seasonal').length;
-  const payrollCost = db.employees
-    .filter((employee) => employee.status !== 'terminated')
-    .reduce((acc, employee) => acc + employee.grossSalary, 0);
+  const { data: summary } = useQuery({ queryKey: ['employees', 'summary'], queryFn: summaryApi.employees });
+  const active = summary?.active ?? 0;
+  const onLeave = summary?.onLeave ?? 0;
 
   const columns: Column<Employee>[] = [
     {
@@ -117,9 +114,9 @@ export default function EmployeesPage() {
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MiniStat label={t('employees.stats.active')} value={active} icon={<Users className="size-4" />} tone="brand" />
         <MiniStat label={t('employees.stats.onLeave')} value={onLeave} tone={onLeave > 5 ? 'warning' : 'neutral'} icon={<CalendarCheck className="size-4" />} />
-        <MiniStat label={t('employees.stats.seasonal')} value={seasonal} tone="gold" icon={<BriefcaseBusiness className="size-4" />} />
+        <MiniStat label={t('employees.stats.seasonal')} value={summary?.seasonal ?? 0} tone="gold" icon={<BriefcaseBusiness className="size-4" />} />
         {can('hr:payroll') ? (
-          <MiniStat label={t('employees.stats.monthlyGross')} value={formatMoney(payrollCost, 'TRY', true)} tone="info" />
+          <MiniStat label={t('employees.stats.monthlyGross')} value={formatMoney(summary?.monthlyGross ?? 0, 'TRY', true)} tone="info" />
         ) : (
           <MiniStat label={t('common:fields.department')} value={departments.data?.length ?? 0} tone="info" />
         )}

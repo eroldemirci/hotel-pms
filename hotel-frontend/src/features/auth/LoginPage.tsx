@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Building2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/store/auth';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Button } from '@/components/ui/Button';
 import { Checkbox, Field, Input } from '@/components/ui/form';
 import { LanguageSegmented } from '@/components/common/LanguageSwitcher';
@@ -25,6 +26,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('demo1234');
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
+  const { data: stats } = useQuery({ queryKey: ['highlights'], queryFn: summaryApi.highlights });
 
   if (status === 'authenticated') return <Navigate to="/" replace />;
 
@@ -39,9 +41,9 @@ export default function LoginPage() {
   };
 
   const highlights = [
-    { value: `${db.rooms.length}`, label: t('highlights.rooms') },
-    { value: `${db.employees.length}`, label: t('highlights.employees') },
-    { value: `${db.salesChannels.filter((channel) => channel.isConnected).length}`, label: t('highlights.connectedChannels') },
+    { value: stats?.rooms ?? '-', label: t('highlights.rooms') },
+    { value: stats?.employees ?? '-', label: t('highlights.employees') },
+    { value: stats?.connectedChannels ?? '-', label: t('highlights.connectedChannels') },
   ];
 
   return (

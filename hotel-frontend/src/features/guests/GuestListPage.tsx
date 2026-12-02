@@ -11,7 +11,7 @@ import { Avatar, Badge, Card, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Field, SearchInput, Select } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 
 export default function GuestListPage() {
   const { t } = useTranslation(['guests', 'common']);
@@ -78,9 +78,8 @@ export default function GuestListPage() {
     { key: 'last', header: t('columns.lastStay'), align: 'right', hideBelow: 'lg', cell: (row) => formatDate(row.lastStayDate) },
   ];
 
-  const vipCount = db.guests.filter((guest) => guest.vip).length;
-  const blacklisted = db.guests.filter((guest) => guest.blacklisted).length;
-  const consent = db.guests.filter((guest) => guest.marketingConsent).length;
+  const { data: summary } = useQuery({ queryKey: ['guests', 'summary'], queryFn: summaryApi.guests });
+  const blacklisted = summary?.blacklisted ?? 0;
 
   return (
     <>
@@ -90,9 +89,9 @@ export default function GuestListPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.registered')} value={db.guests.length} icon={<Users className="size-4" />} tone="brand" />
-        <MiniStat label={t('stats.vip')} value={vipCount} tone="warning" icon={<Crown className="size-4" />} />
-        <MiniStat label={t('stats.marketingConsent')} value={consent} tone="success" />
+        <MiniStat label={t('stats.registered')} value={summary?.total ?? 0} icon={<Users className="size-4" />} tone="brand" />
+        <MiniStat label={t('stats.vip')} value={summary?.vip ?? 0} tone="warning" icon={<Crown className="size-4" />} />
+        <MiniStat label={t('stats.marketingConsent')} value={summary?.marketingConsent ?? 0} tone="success" />
         <MiniStat label={t('stats.blacklisted')} value={blacklisted} tone={blacklisted ? 'danger' : 'success'} icon={<ShieldBan className="size-4" />} />
       </div>
 

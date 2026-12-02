@@ -14,7 +14,8 @@ import { Drawer, Tabs } from '@/components/ui/overlay';
 import { Button } from '@/components/ui/Button';
 import { Field, SearchInput, Select, Textarea } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
+import { navBadgesQuery } from '@/api/queries';
 
 export default function MaintenancePage() {
   const { t } = useTranslation(['maintenance', 'common']);
@@ -59,13 +60,15 @@ export default function MaintenancePage() {
       setResolution('');
       void queryClient.invalidateQueries({ queryKey: ['workOrders'] });
       void queryClient.invalidateQueries({ queryKey: ['rooms'] });
+      void queryClient.invalidateQueries({ queryKey: navBadgesQuery.queryKey });
     },
   });
 
-  const open = db.workOrders.filter((order) => ['open', 'assigned', 'in_progress'].includes(order.status)).length;
-  const critical = db.workOrders.filter((order) => order.priority === 'critical' && !['resolved', 'closed'].includes(order.status)).length;
-  const blocking = db.workOrders.filter((order) => order.blocksRoom && !['resolved', 'closed'].includes(order.status)).length;
-  const dueSoon = db.maintenanceAssets.filter((asset) => asset.status === 'needs_service').length;
+  const { data: summary } = useQuery({ queryKey: ['workOrders', 'summary'], queryFn: summaryApi.maintenance });
+  const openCount = summary?.open ?? 0;
+  const critical = summary?.critical ?? 0;
+  const blocking = summary?.blocking ?? 0;
+  const dueSoon = summary?.assetsDue ?? 0;
 
   const orderColumns: Column<WorkOrder>[] = [
     {
@@ -161,7 +164,7 @@ export default function MaintenancePage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.openOrders')} value={open} icon={<Wrench className="size-4" />} tone={open > 20 ? 'warning' : 'brand'} />
+        <MiniStat label={t('stats.openOrders')} value={openCount} icon={<Wrench className="size-4" />} tone={openCount > 20 ? 'warning' : 'brand'} />
         <MiniStat label={t('stats.critical')} value={critical} icon={<ShieldAlert className="size-4" />} tone={critical ? 'danger' : 'success'} />
         <MiniStat label={t('stats.blocking')} value={blocking} tone={blocking ? 'danger' : 'success'} />
         <MiniStat label={t('stats.assetsDue')} value={dueSoon} icon={<CalendarClock className="size-4" />} tone={dueSoon ? 'warning' : 'success'} />
@@ -172,8 +175,8 @@ export default function MaintenancePage() {
         onChange={setTab}
         className="mb-4"
         items={[
-          { value: 'orders', label: t('tabs.orders'), count: db.workOrders.length },
-          { value: 'assets', label: t('tabs.assets'), count: db.maintenanceAssets.length },
+          { value: 'orders', label: t('tabs.orders'), count: summary?.workOrderCount },
+          { value: 'assets', label: t('tabs.assets'), count: summary?.assetCount },
         ]}
       />
 

@@ -6,7 +6,7 @@ import { Download, Plus, SlidersHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 import type { BookingSource, Reservation, ReservationStatus } from '@/types';
 import { reservationsApi } from '@/api/services/reservations.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { roomTypesQuery } from '@/api/queries';
 import { formatDate, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';

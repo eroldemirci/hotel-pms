@@ -6,7 +6,7 @@ import type { Company } from '@/types';
 import { guestsApi } from '@/api/services/catalog.service';
 import { formatMoney, formatPercent } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Badge, Card, PageHeader, ProgressBar } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Field, SearchInput, Select } from '@/components/ui/form';
@@ -89,11 +89,7 @@ export default function CompaniesPage() {
     },
   ];
 
-  const totalBalance = db.companies.reduce((acc, company) => acc + company.currentBalance, 0);
-  const agencies = db.companies.filter((company) => company.type !== 'corporate').length;
-  const avgCommission =
-    db.companies.filter((c) => c.commissionRate > 0).reduce((acc, c) => acc + c.commissionRate, 0) /
-    Math.max(1, db.companies.filter((c) => c.commissionRate > 0).length);
+  const { data: summary } = useQuery({ queryKey: ['companies', 'summary'], queryFn: summaryApi.companies });
 
   return (
     <>
@@ -103,10 +99,10 @@ export default function CompaniesPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('companies.stats.registered')} value={db.companies.length} icon={<Building2 className="size-4" />} tone="brand" />
-        <MiniStat label={t('companies.stats.agencies')} value={agencies} icon={<Handshake className="size-4" />} tone="info" />
-        <MiniStat label={t('companies.stats.avgCommission')} value={formatPercent(avgCommission)} icon={<Percent className="size-4" />} tone="warning" />
-        <MiniStat label={t('companies.stats.receivables')} value={formatMoney(totalBalance, 'TRY', true)} icon={<Wallet className="size-4" />} tone="danger" />
+        <MiniStat label={t('companies.stats.registered')} value={summary?.total ?? 0} icon={<Building2 className="size-4" />} tone="brand" />
+        <MiniStat label={t('companies.stats.agencies')} value={summary?.agencies ?? 0} icon={<Handshake className="size-4" />} tone="info" />
+        <MiniStat label={t('companies.stats.avgCommission')} value={formatPercent(summary?.avgCommission ?? 0)} icon={<Percent className="size-4" />} tone="warning" />
+        <MiniStat label={t('companies.stats.receivables')} value={formatMoney(summary?.receivables ?? 0, 'TRY', true)} icon={<Wallet className="size-4" />} tone="danger" />
       </div>
 
       <Card className="overflow-hidden">

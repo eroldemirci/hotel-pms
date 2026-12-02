@@ -3,13 +3,13 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Banknote, CreditCard, Download, Landmark } from 'lucide-react';
 import { toast } from 'sonner';
-import type { Payment } from '@/types';
+import type { Payment, PaymentMethod } from '@/types';
 import { billingApi } from '@/api/services/billing.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { formatDateTime, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { downloadBlob, toCsv } from '@/lib/utils';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Badge, Card, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Button } from '@/components/ui/Button';
@@ -21,7 +21,7 @@ export default function PaymentsPage() {
   const { t } = useTranslation(['billing', 'common']);
   const L = useLabels();
   const methodSeries = useMemo(
-    () => withColors([{ key: 'tutar', label: t('payments.amountSeries'), format: 'currency' as const }]),
+    () => withColors([{ key: 'amount', label: t('payments.amountSeries'), format: 'currency' as const }]),
     [t],
   );
   const [page, setPage] = useState(1);
@@ -35,20 +35,14 @@ export default function PaymentsPage() {
     queryFn: () => billingApi.payments({ page, pageSize: 25, search, method: method || undefined, from, to }),
   });
 
-  const inRange = db.payments.filter((payment) => {
-    const date = payment.receivedAt.slice(0, 10);
-    return date >= from && date <= to;
+  const { data: summary } = useQuery({
+    queryKey: ['payments', 'summary', from, to],
+    queryFn: () => summaryApi.payments({ from, to }),
   });
-  const total = inRange.reduce((acc, payment) => acc + payment.amount, 0);
-  const cash = inRange.filter((p) => p.method === 'cash').reduce((acc, p) => acc + p.amount, 0);
-  const card = inRange.filter((p) => p.method === 'credit_card' || p.method === 'debit_card').reduce((acc, p) => acc + p.amount, 0);
 
   const byMethod = L.paymentMethod.options
-    .map((option) => ({
-      name: option.label,
-      tutar: inRange.filter((p) => p.method === option.value).reduce((acc, p) => acc + p.amount, 0),
-    }))
-    .filter((row) => row.tutar > 0);
+    .map((option) => ({ name: option.label, amount: summary?.byMethod[option.value as PaymentMethod] ?? 0 }))
+    .filter((row) => row.amount > 0);
 
   const columns: Column<Payment>[] = [
     {
@@ -125,10 +119,10 @@ export default function PaymentsPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('payments.stats.total')} value={formatMoney(total, 'TRY', true)} tone="success" />
-        <MiniStat label={t('payments.stats.cash')} value={formatMoney(cash, 'TRY', true)} icon={<Banknote className="size-4" />} tone="brand" />
-        <MiniStat label={t('payments.stats.card')} value={formatMoney(card, 'TRY', true)} icon={<CreditCard className="size-4" />} tone="info" />
-        <MiniStat label={t('payments.stats.transactions')} value={inRange.length} icon={<Landmark className="size-4" />} tone="neutral" />
+        <MiniStat label={t('payments.stats.total')} value={formatMoney(summary?.total ?? 0, 'TRY', true)} tone="success" />
+        <MiniStat label={t('payments.stats.cash')} value={formatMoney(summary?.cash ?? 0, 'TRY', true)} icon={<Banknote className="size-4" />} tone="brand" />
+        <MiniStat label={t('payments.stats.card')} value={formatMoney(summary?.card ?? 0, 'TRY', true)} icon={<CreditCard className="size-4" />} tone="info" />
+        <MiniStat label={t('payments.stats.transactions')} value={summary?.count ?? 0} icon={<Landmark className="size-4" />} tone="neutral" />
       </div>
 
       <div className="mb-4">

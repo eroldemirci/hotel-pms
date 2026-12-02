@@ -7,7 +7,7 @@ import type { Invoice } from '@/types';
 import { billingApi } from '@/api/services/billing.service';
 import { formatDate, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Badge, Card, CardHeader, DataList, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Drawer } from '@/components/ui/overlay';
@@ -39,10 +39,9 @@ export default function InvoicesPage() {
     },
   });
 
-  const unpaid = db.invoices.filter((invoice) => invoice.balance > 0);
-  const overdue = db.invoices.filter((invoice) => invoice.status === 'overdue');
-  const totalIssued = db.invoices.reduce((acc, invoice) => acc + invoice.grandTotal, 0);
-  const rejected = db.invoices.filter((invoice) => invoice.eInvoiceStatus === 'rejected').length;
+  const { data: summary } = useQuery({ queryKey: ['invoices', 'summary'], queryFn: summaryApi.invoices });
+  const overdue = summary?.overdueCount ?? 0;
+  const rejected = summary?.rejectedCount ?? 0;
 
   const columns: Column<Invoice>[] = [
     {
@@ -105,13 +104,13 @@ export default function InvoicesPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('invoices.stats.issued')} value={db.invoices.length} icon={<FileText className="size-4" />} tone="brand" />
-        <MiniStat label={t('common:fields.total')} value={formatMoney(totalIssued, 'TRY', true)} tone="success" />
-        <MiniStat label={t('invoices.stats.outstanding')} value={formatMoney(unpaid.reduce((acc, i) => acc + i.balance, 0), 'TRY', true)} tone="warning" />
+        <MiniStat label={t('invoices.stats.issued')} value={summary?.issuedCount ?? 0} icon={<FileText className="size-4" />} tone="brand" />
+        <MiniStat label={t('common:fields.total')} value={formatMoney(summary?.issuedAmount ?? 0, 'TRY', true)} tone="success" />
+        <MiniStat label={t('invoices.stats.outstanding')} value={formatMoney(summary?.outstanding ?? 0, 'TRY', true)} tone="warning" />
         <MiniStat
           label={t('invoices.stats.overdueRejected')}
-          value={`${overdue.length} / ${rejected}`}
-          tone={overdue.length || rejected ? 'danger' : 'success'}
+          value={`${overdue} / ${rejected}`}
+          tone={overdue || rejected ? 'danger' : 'success'}
           icon={<TriangleAlert className="size-4" />}
         />
       </div>

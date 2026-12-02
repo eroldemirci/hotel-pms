@@ -7,7 +7,8 @@ import type { LeaveRequest } from '@/types';
 import { hrApi } from '@/api/services/hr.service';
 import { formatDate, lower } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
+import { navBadgesQuery } from '@/api/queries';
 import { Badge, Card, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { ConfirmDialog } from '@/components/ui/overlay';
@@ -38,13 +39,12 @@ export default function LeavesPage() {
       setDecision(null);
       setNote('');
       void queryClient.invalidateQueries({ queryKey: ['leaves'] });
+      void queryClient.invalidateQueries({ queryKey: navBadgesQuery.queryKey });
     },
   });
 
-  const pending = db.leaveRequests.filter((leave) => leave.status === 'pending');
-  const approved = db.leaveRequests.filter((leave) => leave.status === 'approved');
-  const upcoming = approved.filter((leave) => leave.startDate >= new Date().toISOString().slice(0, 10)).length;
-  const totalDays = approved.reduce((acc, leave) => acc + leave.days, 0);
+  const { data: summary } = useQuery({ queryKey: ['leaves', 'summary'], queryFn: summaryApi.leaves });
+  const pendingCount = summary?.pending ?? 0;
 
   const columns: Column<LeaveRequest>[] = [
     {
@@ -118,10 +118,10 @@ export default function LeavesPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('leaves.stats.pending')} value={pending.length} tone={pending.length ? 'warning' : 'success'} icon={<CalendarCheck2 className="size-4" />} />
-        <MiniStat label={t('leaves.stats.approved')} value={approved.length} tone="success" />
-        <MiniStat label={t('leaves.stats.upcoming')} value={upcoming} tone="info" />
-        <MiniStat label={t('leaves.stats.totalDays')} value={totalDays} tone="neutral" icon={<CalendarX2 className="size-4" />} />
+        <MiniStat label={t('leaves.stats.pending')} value={pendingCount} tone={pendingCount ? 'warning' : 'success'} icon={<CalendarCheck2 className="size-4" />} />
+        <MiniStat label={t('leaves.stats.approved')} value={summary?.approved ?? 0} tone="success" />
+        <MiniStat label={t('leaves.stats.upcoming')} value={summary?.upcoming ?? 0} tone="info" />
+        <MiniStat label={t('leaves.stats.totalDays')} value={summary?.approvedDays ?? 0} tone="neutral" icon={<CalendarX2 className="size-4" />} />
       </div>
 
       <Card className="overflow-hidden">

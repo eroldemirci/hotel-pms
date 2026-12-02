@@ -7,7 +7,8 @@ import type { InventoryItem, PurchaseOrder, StockMovement, Supplier } from '@/ty
 import { inventoryApi } from '@/api/services/operations.service';
 import { formatDate, formatDateTime, formatMoney, formatNumber } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
+import { navBadgesQuery } from '@/api/queries';
 import { cn } from '@/lib/utils';
 import { Badge, Card, CardHeader, PageHeader, ProgressBar } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
@@ -30,6 +31,7 @@ function AdjustModal({ item, onClose }: { item: InventoryItem | null; onClose: (
     onSuccess: () => {
       toast.success(t('movementSaved'));
       void queryClient.invalidateQueries({ queryKey: ['inventory'] });
+      void queryClient.invalidateQueries({ queryKey: navBadgesQuery.queryKey });
       onClose();
       setQuantity('');
       setNote('');
@@ -106,12 +108,10 @@ export default function InventoryPage() {
     enabled: tab === 'suppliers',
   });
 
-  const lowStockCount = db.inventoryItems.filter((item) => item.quantity < item.minQuantity).length;
-  const totalValue = db.inventoryItems.reduce((acc, item) => acc + item.totalValue, 0);
-  const openOrders = db.purchaseOrders.filter((order) => ['sent', 'partially_received'].includes(order.status)).length;
-  const expiring = db.inventoryItems.filter(
-    (item) => item.expiryDate && item.expiryDate < new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10),
-  ).length;
+  const { data: summary } = useQuery({ queryKey: ['inventory', 'summary'], queryFn: summaryApi.inventory });
+  const lowStockCount = summary?.lowStock ?? 0;
+  const openOrders = summary?.openOrders ?? 0;
+  const expiring = summary?.expiringSoon ?? 0;
 
   const itemColumns: Column<InventoryItem>[] = [
     {
@@ -257,7 +257,7 @@ export default function InventoryPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.stockValue')} value={formatMoney(totalValue, 'TRY', true)} icon={<Boxes className="size-4" />} tone="brand" />
+        <MiniStat label={t('stats.stockValue')} value={formatMoney(summary?.totalValue ?? 0, 'TRY', true)} icon={<Boxes className="size-4" />} tone="brand" />
         <MiniStat label={t('stats.lowStock')} value={lowStockCount} tone={lowStockCount ? 'danger' : 'success'} icon={<TriangleAlert className="size-4" />} />
         <MiniStat label={t('stats.openOrders')} value={openOrders} tone="info" icon={<ArrowDownToLine className="size-4" />} />
         <MiniStat label={t('stats.expiringSoon')} value={expiring} tone={expiring ? 'warning' : 'success'} icon={<PackageX className="size-4" />} />
@@ -271,10 +271,10 @@ export default function InventoryPage() {
         }}
         className="mb-4"
         items={[
-          { value: 'items', label: t('tabs.items'), count: db.inventoryItems.length },
-          { value: 'movements', label: t('tabs.movements'), count: db.stockMovements.length },
-          { value: 'orders', label: t('tabs.orders'), count: db.purchaseOrders.length },
-          { value: 'suppliers', label: t('tabs.suppliers'), count: db.suppliers.length },
+          { value: 'items', label: t('tabs.items'), count: summary?.itemCount },
+          { value: 'movements', label: t('tabs.movements'), count: summary?.movementCount },
+          { value: 'orders', label: t('tabs.orders'), count: summary?.purchaseOrderCount },
+          { value: 'suppliers', label: t('tabs.suppliers'), count: summary?.supplierCount },
         ]}
       />
 
@@ -345,14 +345,13 @@ export default function InventoryPage() {
         <CardHeader title={t('warehouseDistribution')} icon={<ArrowUpFromLine className="size-4.5" />} />
         <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
           {(warehouses.data ?? []).map((warehouse) => {
-            const warehouseItems = db.inventoryItems.filter((item) => item.warehouseId === warehouse.id);
-            const value = warehouseItems.reduce((acc, item) => acc + item.totalValue, 0);
+            const { itemCount, value } = summary?.byWarehouse[warehouse.id] ?? { itemCount: 0, value: 0 };
             return (
               <div key={warehouse.id} className="rounded-lg border border-line p-4">
                 <p className="font-medium text-ink">{warehouse.name}</p>
                 <p className="text-xs text-ink-subtle">{warehouse.responsibleName}</p>
                 <p className="mt-2 text-lg font-semibold text-ink tabular">{formatMoney(value, 'TRY', true)}</p>
-                <p className="text-xs text-ink-subtle">{t('itemCount', { count: warehouseItems.length })}</p>
+                <p className="text-xs text-ink-subtle">{t('itemCount', { count: itemCount })}</p>
               </div>
             );
           })}

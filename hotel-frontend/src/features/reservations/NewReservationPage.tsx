@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import { BOOKING_SOURCES, PAYMENT_TYPES } from '@/types';
 import { reservationsApi } from '@/api/services/reservations.service';
 import { guestsApi, ratesApi } from '@/api/services/catalog.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { invalidateBookingData, ratePlansQuery, roomTypesQuery } from '@/api/queries';
 import { formatDate, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';

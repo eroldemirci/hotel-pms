@@ -5,7 +5,7 @@ import { Award, GraduationCap, Star, TriangleAlert } from 'lucide-react';
 import type { PerformanceReview, TrainingRecord } from '@/types';
 import { hrApi } from '@/api/services/hr.service';
 import { formatDate } from '@/lib/format';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { cn } from '@/lib/utils';
 import { Badge, Card, CardHeader, DataList, PageHeader, ProgressBar } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
@@ -39,11 +39,8 @@ export default function DevelopmentPage() {
     enabled: tab === 'trainings',
   });
 
-  const avgScore =
-    db.performanceReviews.reduce((acc, review) => acc + review.overallScore, 0) / Math.max(1, db.performanceReviews.length);
-  const topPerformers = db.performanceReviews.filter((review) => review.overallScore >= 4.2).length;
-  const expiredTrainings = db.trainings.filter((training) => training.status === 'expired').length;
-  const completedTrainings = db.trainings.filter((training) => training.status === 'completed').length;
+  const { data: summary } = useQuery({ queryKey: ['development', 'summary'], queryFn: summaryApi.development });
+  const expiredTrainings = summary?.expiredTrainings ?? 0;
 
   const reviewColumns: Column<PerformanceReview>[] = [
     {
@@ -136,9 +133,9 @@ export default function DevelopmentPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('development.stats.averageScore')} value={`${avgScore.toFixed(2)} / 5`} icon={<Star className="size-4" />} tone="brand" />
-        <MiniStat label={t('development.stats.topPerformers')} value={topPerformers} icon={<Award className="size-4" />} tone="success" />
-        <MiniStat label={t('development.stats.completedTrainings')} value={completedTrainings} icon={<GraduationCap className="size-4" />} tone="info" />
+        <MiniStat label={t('development.stats.averageScore')} value={`${(summary?.averageScore ?? 0).toFixed(2)} / 5`} icon={<Star className="size-4" />} tone="brand" />
+        <MiniStat label={t('development.stats.topPerformers')} value={summary?.topPerformers ?? 0} icon={<Award className="size-4" />} tone="success" />
+        <MiniStat label={t('development.stats.completedTrainings')} value={summary?.completedTrainings ?? 0} icon={<GraduationCap className="size-4" />} tone="info" />
         <MiniStat
           label={t('development.stats.expiredCertificates')}
           value={expiredTrainings}
@@ -155,8 +152,8 @@ export default function DevelopmentPage() {
         }}
         className="mb-4"
         items={[
-          { value: 'reviews', label: t('development.tabs.reviews'), count: db.performanceReviews.length },
-          { value: 'trainings', label: t('development.tabs.trainings'), count: db.trainings.length },
+          { value: 'reviews', label: t('development.tabs.reviews'), count: summary?.reviewCount },
+          { value: 'trainings', label: t('development.tabs.trainings'), count: summary?.trainingCount },
         ]}
       />
 

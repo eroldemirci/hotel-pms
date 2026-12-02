@@ -7,7 +7,7 @@ import type { Folio, FolioItemCategory, PaymentMethod } from '@/types';
 import { billingApi } from '@/api/services/billing.service';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { invalidatePaymentData } from '@/api/queries';
 import { Badge, Card, CardHeader, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
@@ -176,10 +176,8 @@ export default function FoliosPage() {
     },
   });
 
-  const openFolios = db.folios.filter((folio) => folio.status === 'open');
-  const totalBalance = openFolios.reduce((acc, folio) => acc + folio.balance, 0);
-  const cityLedger = db.folios.reduce((acc, folio) => acc + folio.cityLedgerAmount, 0);
-  const highBalance = openFolios.filter((folio) => folio.balance > 40_000).length;
+  const { data: summary } = useQuery({ queryKey: ['folios', 'summary'], queryFn: summaryApi.folios });
+  const highBalance = summary?.highBalanceCount ?? 0;
 
   const columns: Column<Folio>[] = [
     {
@@ -232,9 +230,9 @@ export default function FoliosPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('folios.stats.open')} value={openFolios.length} icon={<Receipt className="size-4" />} tone="brand" />
-        <MiniStat label={t('folios.stats.openBalance')} value={formatMoney(totalBalance, 'TRY', true)} tone="danger" icon={<BadgeDollarSign className="size-4" />} />
-        <MiniStat label={t('folios.stats.cityLedger')} value={formatMoney(cityLedger, 'TRY', true)} tone="gold" />
+        <MiniStat label={t('folios.stats.open')} value={summary?.openCount ?? 0} icon={<Receipt className="size-4" />} tone="brand" />
+        <MiniStat label={t('folios.stats.openBalance')} value={formatMoney(summary?.openBalance ?? 0, 'TRY', true)} tone="danger" icon={<BadgeDollarSign className="size-4" />} />
+        <MiniStat label={t('folios.stats.cityLedger')} value={formatMoney(summary?.cityLedger ?? 0, 'TRY', true)} tone="gold" />
         <MiniStat label={t('folios.stats.highBalance')} value={highBalance} tone={highBalance ? 'warning' : 'success'} />
       </div>
 

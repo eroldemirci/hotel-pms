@@ -5,11 +5,11 @@ import { BookOpenCheck, CircleCheck, ScrollText } from 'lucide-react';
 import { toast } from 'sonner';
 import type { JournalEntry } from '@/types';
 import { accountingApi } from '@/api/services/accounting.service';
-import { dayIso } from '@/api/mock/context';
+import { dayIso } from '@/lib/dates';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { translateError } from '@/lib/errors';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Badge, Card, CardHeader, DataList, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Drawer } from '@/components/ui/overlay';
@@ -44,10 +44,9 @@ export default function JournalPage() {
     onError: (error) => toast.error(translateError(error, t('journal.postFailed'))),
   });
 
-  const drafts = db.journalEntries.filter((entry) => entry.status === 'draft').length;
-  const unbalanced = db.journalEntries.filter((entry) => !entry.isBalanced).length;
-  const posted = db.journalEntries.filter((entry) => entry.status === 'posted');
-  const postedTotal = posted.reduce((acc, entry) => acc + entry.debitTotal, 0);
+  const { data: summary } = useQuery({ queryKey: ['journal', 'summary'], queryFn: summaryApi.journal });
+  const drafts = summary?.drafts ?? 0;
+  const unbalanced = summary?.unbalanced ?? 0;
 
   const columns: Column<JournalEntry>[] = [
     {
@@ -94,10 +93,10 @@ export default function JournalPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('journal.stats.total')} value={db.journalEntries.length} icon={<ScrollText className="size-4" />} tone="brand" />
-        <MiniStat label={t('journal.stats.posted')} value={posted.length} icon={<CircleCheck className="size-4" />} tone="success" />
+        <MiniStat label={t('journal.stats.total')} value={summary?.total ?? 0} icon={<ScrollText className="size-4" />} tone="brand" />
+        <MiniStat label={t('journal.stats.posted')} value={summary?.postedCount ?? 0} icon={<CircleCheck className="size-4" />} tone="success" />
         <MiniStat label={t('journal.stats.drafts')} value={drafts} tone={drafts ? 'warning' : 'success'} />
-        <MiniStat label={t('journal.stats.postedAmount')} value={formatMoney(postedTotal, 'TRY', true)} tone="info" />
+        <MiniStat label={t('journal.stats.postedAmount')} value={formatMoney(summary?.postedAmount ?? 0, 'TRY', true)} tone="info" />
       </div>
 
       {unbalanced > 0 ? (

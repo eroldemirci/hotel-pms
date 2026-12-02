@@ -6,7 +6,7 @@ import type { PosOrder, PosProduct } from '@/types';
 import { posApi } from '@/api/services/operations.service';
 import { formatDateTime, formatMoney, formatNumber } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
-import { db } from '@/api/mock/db';
+import { summaryApi } from '@/api/services/summary.service';
 import { Badge, Card, DataList, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Drawer, Tabs } from '@/components/ui/overlay';
@@ -18,7 +18,7 @@ export default function PosPage() {
   const { t } = useTranslation(['pos', 'common', 'reservations']);
   const L = useLabels();
   const outletSeries = useMemo(
-    () => withColors([{ key: 'ciro', label: t('revenue'), format: 'currency' as const }]),
+    () => withColors([{ key: 'revenue', label: t('revenue'), format: 'currency' as const }]),
     [t],
   );
   const [tab, setTab] = useState<'orders' | 'products'>('orders');
@@ -35,15 +35,12 @@ export default function PosPage() {
   });
   const products = useQuery({ queryKey: ['posProducts', outletId], queryFn: () => posApi.products(outletId || undefined) });
 
-  const closed = db.posOrders.filter((order) => order.status === 'closed');
-  const totalRevenue = closed.reduce((acc, order) => acc + order.subtotal, 0);
-  const roomCharges = closed.filter((order) => order.chargeToFolioId).length;
-  const openOrders = db.posOrders.filter((order) => order.status === 'open').length;
-  const averageCheck = totalRevenue / Math.max(1, closed.length);
+  const { data: summary } = useQuery({ queryKey: ['posOrders', 'summary'], queryFn: summaryApi.pos });
+  const openOrders = summary?.openChecks ?? 0;
 
   const outletRevenue = (outlets.data ?? []).map((outlet) => ({
     name: outlet.name,
-    ciro: closed.filter((order) => order.outletId === outlet.id).reduce((acc, order) => acc + order.subtotal, 0),
+    revenue: summary?.revenueByOutlet[outlet.id] ?? 0,
   }));
 
   const orderColumns: Column<PosOrder>[] = [
@@ -119,9 +116,9 @@ export default function PosPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.totalRevenue')} value={formatMoney(totalRevenue, 'TRY', true)} icon={<Store className="size-4" />} tone="success" />
-        <MiniStat label={t('stats.averageCheck')} value={formatMoney(averageCheck)} icon={<Receipt className="size-4" />} tone="brand" />
-        <MiniStat label={t('stats.chargedToRoom')} value={formatNumber(roomCharges)} tone="gold" />
+        <MiniStat label={t('stats.totalRevenue')} value={formatMoney(summary?.revenue ?? 0, 'TRY', true)} icon={<Store className="size-4" />} tone="success" />
+        <MiniStat label={t('stats.averageCheck')} value={formatMoney(summary?.averageCheck ?? 0)} icon={<Receipt className="size-4" />} tone="brand" />
+        <MiniStat label={t('stats.chargedToRoom')} value={formatNumber(summary?.chargedToRoom ?? 0)} tone="gold" />
         <MiniStat label={t('stats.openChecks')} value={openOrders} tone={openOrders ? 'warning' : 'success'} icon={<Utensils className="size-4" />} />
       </div>
 
@@ -143,8 +140,8 @@ export default function PosPage() {
         onChange={setTab}
         className="mb-4"
         items={[
-          { value: 'orders', label: t('tabs.orders'), count: db.posOrders.length },
-          { value: 'products', label: t('tabs.products'), count: db.posProducts.length },
+          { value: 'orders', label: t('tabs.orders'), count: summary?.orderCount },
+          { value: 'products', label: t('tabs.products'), count: summary?.productCount },
         ]}
       />
 

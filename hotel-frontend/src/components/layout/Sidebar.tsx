@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import type { NavBadges } from '@/types';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/store/auth';
 import { useUi } from '@/store/ui';
@@ -94,7 +95,7 @@ function SectionLink({
   );
 }
 
-export function Sidebar({ badges }: { badges: Record<string, number> }) {
+export function Sidebar({ badges }: { badges?: NavBadges }) {
   const { t } = useTranslation('nav');
   const can = useAuth((state) => state.can);
   const { sidebarCollapsed, setSidebarCollapsed, mobileNavOpen, setMobileNavOpen } = useUi();
@@ -139,7 +140,7 @@ export function Sidebar({ badges }: { badges: Record<string, number> }) {
                     key={section.labelKey}
                     section={section}
                     collapsed={sidebarCollapsed}
-                    badge={section.badge ? badges[section.badge] : undefined}
+                    badge={section.badge ? badges?.[section.badge] : undefined}
                     onNavigate={() => setMobileNavOpen(false)}
                   />
                 ))}

@@ -1,20 +1,13 @@
-import { Suspense, useMemo } from 'react';
+import { Suspense } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Outlet } from 'react-router-dom';
-import { db } from '@/api/mock/db';
+import { navBadgesQuery } from '@/api/queries';
 import { Skeleton } from '@/components/ui/primitives';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
 export function AppShell() {
-  const badges = useMemo(
-    () => ({
-      openWorkOrders: db.workOrders.filter((wo) => ['open', 'assigned', 'in_progress'].includes(wo.status)).length,
-      pendingLeaves: db.leaveRequests.filter((leave) => leave.status === 'pending').length,
-      lowStock: db.inventoryItems.filter((item) => item.quantity < item.minQuantity).length,
-      channelErrors: db.salesChannels.filter((channel) => channel.syncStatus === 'error').length,
-    }),
-    [],
-  );
+  const { data: badges } = useQuery(navBadgesQuery);
 
   return (
     <div className="flex h-dvh overflow-hidden bg-canvas">
