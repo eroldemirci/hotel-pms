@@ -8,6 +8,7 @@ import { billingApi } from '@/api/services/billing.service';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { db } from '@/api/mock/db';
+import { invalidatePaymentData } from '@/api/queries';
 import { Badge, Card, CardHeader, PageHeader } from '@/components/ui/primitives';
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Drawer, Modal } from '@/components/ui/overlay';
@@ -99,7 +100,7 @@ function AddPaymentModal({ folio, open, onClose }: { folio: Folio | null; open: 
     mutationFn: () => billingApi.addPayment(folio!.id, { method, amount: Number(amount) }),
     onSuccess: () => {
       toast.success(t('folios.paymentSaved'));
-      void queryClient.invalidateQueries();
+      void invalidatePaymentData(queryClient);
       onClose();
       setAmount('');
     },

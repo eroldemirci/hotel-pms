@@ -6,8 +6,8 @@ import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns';
 import { ChevronLeft, ChevronRight, Crown } from 'lucide-react';
 import type { TapeChartBar } from '@/types';
 import { reservationsApi } from '@/api/services/reservations.service';
-import { roomsApi } from '@/api/services/catalog.service';
 import { dayIso } from '@/api/mock/context';
+import { roomsQuery } from '@/api/queries';
 import { formatMoney, formatPercent, formatWeekday } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
@@ -33,7 +33,7 @@ export default function TapeChartPage() {
   const [days, setDays] = useState(21);
 
   const from = dayIso(startOffset);
-  const { data: rooms, isLoading: roomsLoading } = useQuery({ queryKey: ['rooms', 'all'], queryFn: () => roomsApi.list() });
+  const { data: rooms, isLoading: roomsLoading } = useQuery(roomsQuery);
   const { data: chart, isLoading } = useQuery({
     queryKey: ['tapeChart', from, days],
     queryFn: () => reservationsApi.tapeChart(from, days),

@@ -6,8 +6,8 @@ import { Download, Plus, SlidersHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 import type { BookingSource, Reservation, ReservationStatus } from '@/types';
 import { reservationsApi } from '@/api/services/reservations.service';
-import { roomsApi } from '@/api/services/catalog.service';
 import { dayIso } from '@/api/mock/context';
+import { roomTypesQuery } from '@/api/queries';
 import { formatDate, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { downloadBlob, toCsv } from '@/lib/utils';
@@ -29,7 +29,7 @@ export default function ReservationListPage() {
   const [dateTo, setDateTo] = useState(dayIso(30));
   const [showFilters, setShowFilters] = useState(false);
 
-  const { data: roomTypes } = useQuery({ queryKey: ['roomTypes'], queryFn: roomsApi.types });
+  const { data: roomTypes } = useQuery(roomTypesQuery);
 
   const statusFilters = [{ value: 'all', label: t('filters.allStatuses') }, ...L.reservationStatus.options];
   const sourceFilters = [{ value: 'all', label: t('filters.allChannels') }, ...L.bookingSource.options];

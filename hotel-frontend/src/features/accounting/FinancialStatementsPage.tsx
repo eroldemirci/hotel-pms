@@ -118,13 +118,13 @@ export default function FinancialStatementsPage() {
   ];
 
   const exportCurrent = () => {
-    const map = {
-      income: { name: t('statements.files.income'), rows: rows as unknown as Record<string, unknown>[] },
-      trial: { name: t('statements.files.trial'), rows: (trial.data ?? []) as unknown as Record<string, unknown>[] },
-      aging: { name: t('statements.files.aging'), rows: (aging.data ?? []) as unknown as Record<string, unknown>[] },
-      periods: { name: t('statements.files.periods'), rows: (periods.data ?? []) as unknown as Record<string, unknown>[] },
+    const csv = {
+      income: () => toCsv(rows),
+      trial: () => toCsv(trial.data ?? []),
+      aging: () => toCsv(aging.data ?? []),
+      periods: () => toCsv(periods.data ?? []),
     }[tab];
-    downloadBlob(`${map.name}.csv`, toCsv(map.rows));
+    downloadBlob(`${t(`statements.files.${tab}`)}.csv`, csv());
     toast.success(t('statements.exportSuccess'));
   };
 

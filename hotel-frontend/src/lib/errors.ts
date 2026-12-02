@@ -1,3 +1,5 @@
+import i18n from '@/i18n';
+
 /** Services only return error codes; this is where they become user-facing text. */
 export interface ApiErrorLike {
   status?: number;
@@ -11,11 +13,6 @@ export function errorCode(error: unknown): string {
 }
 
 /** Translates `error.code`, falling back to a module-specific message. */
-export function translateError(
-  t: (key: string, options?: Record<string, unknown>) => string,
-  error: unknown,
-  fallback: string,
-): string {
-  const code = errorCode(error);
-  return t(`common:errors.${code}`, { defaultValue: fallback });
+export function translateError(error: unknown, fallback: string): string {
+  return i18n.t(`common:errors.${errorCode(error)}`, { defaultValue: fallback });
 }

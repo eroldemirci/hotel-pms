@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { BedDouble, LayoutGrid, Users } from 'lucide-react';
 import type { Room, RoomType } from '@/types';
-import { roomsApi } from '@/api/services/catalog.service';
+import { roomTypesQuery, roomsQuery } from '@/api/queries';
 import { formatMoney, formatNumber, lower } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { Badge, Card, CardHeader, PageHeader, ProgressBar, Skeleton } from '@/components/ui/primitives';
@@ -20,8 +20,8 @@ export default function RoomsPage() {
   const [status, setStatus] = useState('');
   const [floor, setFloor] = useState('');
 
-  const { data: rooms, isLoading } = useQuery({ queryKey: ['rooms', 'all'], queryFn: () => roomsApi.list() });
-  const { data: types, isLoading: typesLoading } = useQuery({ queryKey: ['roomTypes'], queryFn: roomsApi.types });
+  const { data: rooms, isLoading } = useQuery(roomsQuery);
+  const { data: types, isLoading: typesLoading } = useQuery(roomTypesQuery);
 
   const filtered = (rooms ?? []).filter((room) => {
     if (status && room.status !== status) return false;

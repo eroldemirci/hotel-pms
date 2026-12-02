@@ -8,8 +8,8 @@ import {
 } from 'lucide-react';
 import { dashboardApi } from '@/api/services/dashboard.service';
 import { frontDeskApi } from '@/api/services/frontdesk.service';
-import { roomsApi } from '@/api/services/catalog.service';
 import { housekeepingApi } from '@/api/services/operations.service';
+import { roomsQuery } from '@/api/queries';
 import { formatDayMonth, formatMoney, formatNumber, formatPercent } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
@@ -36,8 +36,8 @@ export default function DashboardPage() {
   const forecast = useQuery({ queryKey: ['dashboard', 'forecast'], queryFn: () => dashboardApi.forecast(7) });
   const arrivals = useQuery({ queryKey: ['frontdesk', 'arrivals'], queryFn: () => frontDeskApi.arrivals() });
   const departures = useQuery({ queryKey: ['frontdesk', 'departures'], queryFn: () => frontDeskApi.departures() });
-  const rooms = useQuery({ queryKey: ['rooms', 'all'], queryFn: () => roomsApi.list() });
-  const tasks = useQuery({ queryKey: ['hk', 'tasks', 'today'], queryFn: () => housekeepingApi.tasks() });
+  const rooms = useQuery(roomsQuery);
+  const tasks = useQuery({ queryKey: ['housekeeping', 'tasks', 'today'], queryFn: () => housekeepingApi.tasks() });
 
   const revenueSeries = useMemo(
     () =>

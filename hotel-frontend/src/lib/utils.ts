@@ -98,9 +98,9 @@ export function downloadBlob(filename: string, content: string, mime = 'text/csv
   URL.revokeObjectURL(url);
 }
 
-export function toCsv(rows: Record<string, unknown>[]) {
+export function toCsv<T extends object>(rows: readonly T[]) {
   if (!rows.length) return '';
-  const headers = Object.keys(rows[0]);
+  const headers = Object.keys(rows[0]) as (keyof T)[];
   const escape = (value: unknown) => {
     const text = value === null || value === undefined ? '' : String(value);
     return /[";\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;

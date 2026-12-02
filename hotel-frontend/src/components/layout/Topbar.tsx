@@ -10,7 +10,7 @@ import { formatDate, formatRelative, lower } from '@/lib/format';
 import { useAuth } from '@/store/auth';
 import { useUi } from '@/store/ui';
 import { db } from '@/api/mock/db';
-import { propertyApi } from '@/api/services/catalog.service';
+import { propertyQuery } from '@/api/queries';
 import { Avatar, Badge } from '@/components/ui/primitives';
 import { Dropdown, DropdownItem, Modal } from '@/components/ui/overlay';
 import { IconButton } from '@/components/ui/Button';
@@ -153,7 +153,7 @@ export function Topbar() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme, setMobileNavOpen, setCommandOpen } = useUi();
   const navigate = useNavigate();
-  const { data: property } = useQuery({ queryKey: ['property'], queryFn: propertyApi.current });
+  const { data: property } = useQuery(propertyQuery);
   const unread = db.notifications.filter((n) => !n.read).length;
 
   return (

@@ -8,6 +8,7 @@ import {
 import { toast } from 'sonner';
 import { reservationsApi } from '@/api/services/reservations.service';
 import { billingApi } from '@/api/services/billing.service';
+import { invalidateBookingData } from '@/api/queries';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { Avatar, Badge, Card, CardHeader, DataList, PageHeader, Skeleton } from '@/components/ui/primitives';
@@ -48,7 +49,7 @@ export default function ReservationDetailPage() {
           : t('detail.cancelled'),
       );
       setCancelOpen(false);
-      void queryClient.invalidateQueries();
+      void invalidateBookingData(queryClient);
     },
   });
 

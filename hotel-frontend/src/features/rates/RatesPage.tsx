@@ -5,8 +5,9 @@ import { addDays, format, parseISO } from 'date-fns';
 import { CalendarCog, ChevronLeft, ChevronRight, Percent, Wand2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { CancellationPolicy, RatePlan } from '@/types';
-import { ratesApi, roomsApi } from '@/api/services/catalog.service';
+import { ratesApi } from '@/api/services/catalog.service';
 import { dayIso } from '@/api/mock/context';
+import { ratePlansQuery, roomTypesQuery } from '@/api/queries';
 import { formatDayMonth, formatMoney, formatWeekday } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
@@ -29,7 +30,7 @@ function BulkUpdateModal({
 }) {
   const { t } = useTranslation(['rates', 'common']);
   const queryClient = useQueryClient();
-  const { data: roomTypes } = useQuery({ queryKey: ['roomTypes'], queryFn: roomsApi.types });
+  const { data: roomTypes } = useQuery(roomTypesQuery);
   const [selected, setSelected] = useState<string[]>([]);
   const [from, setFrom] = useState(dayIso(0));
   const [to, setTo] = useState(dayIso(14));
@@ -139,8 +140,8 @@ export default function RatesPage() {
   const [planId, setPlanId] = useState('');
   const [bulkOpen, setBulkOpen] = useState(false);
 
-  const { data: plans } = useQuery({ queryKey: ['ratePlans'], queryFn: ratesApi.plans });
-  const { data: roomTypes } = useQuery({ queryKey: ['roomTypes'], queryFn: roomsApi.types });
+  const { data: plans } = useQuery(ratePlansQuery);
+  const { data: roomTypes } = useQuery(roomTypesQuery);
   const { data: policies } = useQuery({ queryKey: ['policies'], queryFn: ratesApi.policies });
 
   const activePlanId = planId || plans?.[0]?.id || '';

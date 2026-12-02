@@ -37,6 +37,7 @@
     "noResults": "Sonuç bulunamadı.",
     "empty": "Görüntülenecek kayıt yok.",
     "error": "Bir hata oluştu.",
+    "errorDescription": "Sayfa yüklenirken bir hata oluştu. Yenilemek genellikle sorunu çözer.",
     "notFound": "Sayfa bulunamadı",
     "notFoundDescription": "Aradığınız sayfa taşınmış veya adresi değişmiş olabilir.",
     "forbidden": "Bu sayfayı görüntüleme yetkiniz yok",

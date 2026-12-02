@@ -113,11 +113,11 @@ export default function HousekeepingPage() {
   const [assignTarget, setAssignTarget] = useState<HousekeepingTask | null>(null);
 
   const tasks = useQuery({
-    queryKey: ['hk', 'tasks', date, floor, search],
+    queryKey: ['housekeeping', 'tasks', date, floor, search],
     queryFn: () => housekeepingApi.tasks({ date, floor: floor ? Number(floor) : undefined, search }),
   });
-  const workload = useQuery({ queryKey: ['hk', 'workload', date], queryFn: () => housekeepingApi.workload(date) });
-  const lostFound = useQuery({ queryKey: ['hk', 'lostfound'], queryFn: () => housekeepingApi.lostAndFound() });
+  const workload = useQuery({ queryKey: ['housekeeping', 'workload', date], queryFn: () => housekeepingApi.workload(date) });
+  const lostFound = useQuery({ queryKey: ['housekeeping', 'lostfound'], queryFn: () => housekeepingApi.lostAndFound() });
   const employees = useQuery({
     queryKey: ['employees', 'hk'],
     queryFn: () => hrApi.employees({ pageSize: 100, status: 'active' }),
@@ -126,7 +126,7 @@ export default function HousekeepingPage() {
   const statusMutation = useMutation({
     mutationFn: ({ id, status }: { id: string; status: HousekeepingTaskStatus }) => housekeepingApi.updateStatus(id, status),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['hk'] });
+      void queryClient.invalidateQueries({ queryKey: ['housekeeping'] });
       void queryClient.invalidateQueries({ queryKey: ['rooms'] });
     },
   });
@@ -136,7 +136,7 @@ export default function HousekeepingPage() {
     onSuccess: () => {
       toast.success(t('taskAssigned'));
       setAssignTarget(null);
-      void queryClient.invalidateQueries({ queryKey: ['hk'] });
+      void queryClient.invalidateQueries({ queryKey: ['housekeeping'] });
     },
   });
 

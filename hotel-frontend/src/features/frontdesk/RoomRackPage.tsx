@@ -5,8 +5,8 @@ import { BedDouble, Cigarette, Accessibility, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Room, RoomStatus } from '@/types';
 import { ROOM_STATUSES } from '@/types';
-import { roomsApi } from '@/api/services/catalog.service';
 import { frontDeskApi } from '@/api/services/frontdesk.service';
+import { roomsQuery } from '@/api/queries';
 import { formatDate } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
@@ -32,7 +32,7 @@ export default function RoomRackPage() {
   const [filter, setFilter] = useState<'all' | 'vacant' | 'occupied' | 'attention'>('all');
   const [selected, setSelected] = useState<Room | null>(null);
 
-  const { data: rooms, isLoading } = useQuery({ queryKey: ['rooms', 'all'], queryFn: () => roomsApi.list() });
+  const { data: rooms, isLoading } = useQuery(roomsQuery);
 
   const statusMutation = useMutation({
     mutationFn: ({ roomId, status }: { roomId: string; status: RoomStatus }) => frontDeskApi.setRoomStatus(roomId, status),

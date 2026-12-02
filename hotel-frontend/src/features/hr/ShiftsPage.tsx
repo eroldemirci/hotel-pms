@@ -14,6 +14,7 @@ import { Modal } from '@/components/ui/overlay';
 import { Button } from '@/components/ui/Button';
 import { Field, Select } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
+import { departmentsQuery } from '@/api/queries';
 
 export default function ShiftsPage() {
   const { t } = useTranslation(['hr', 'common']);
@@ -23,7 +24,7 @@ export default function ShiftsPage() {
   const [departmentId, setDepartmentId] = useState('');
   const [editing, setEditing] = useState<{ id: string; employeeName: string; date: string } | null>(null);
 
-  const departments = useQuery({ queryKey: ['departments'], queryFn: hrApi.departments });
+  const departments = useQuery(departmentsQuery);
   const templates = useQuery({ queryKey: ['shiftTemplates'], queryFn: hrApi.shiftTemplates });
 
   const weekday = (new Date().getDay() + 6) % 7;

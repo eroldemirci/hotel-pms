@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
@@ -31,9 +31,12 @@ function SectionLink({
     : location.pathname === section.to;
 
   const [open, setOpen] = useState(isActive);
-  useEffect(() => {
+  // Expand when navigation lands inside this section; leave manual toggles alone otherwise.
+  const [wasActive, setWasActive] = useState(isActive);
+  if (isActive !== wasActive) {
+    setWasActive(isActive);
     if (isActive) setOpen(true);
-  }, [isActive]);
+  }
 
   const rowClass = cn(
     'group flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',

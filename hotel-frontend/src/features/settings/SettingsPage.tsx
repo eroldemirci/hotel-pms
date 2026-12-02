@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Building2, History, Save, ShieldCheck, UserCog } from 'lucide-react';
 import { toast } from 'sonner';
-import type { AuditLogEntry, Permission, Role, User } from '@/types';
+import { CURRENCIES, type AuditLogEntry, type Currency, type Permission, type Property, type Role, type User } from '@/types';
 import { settingsApi } from '@/api/services/auth.service';
 import { propertyApi } from '@/api/services/catalog.service';
 import { formatDateTime } from '@/lib/format';
@@ -12,12 +12,18 @@ import { Avatar, Badge, Card, CardHeader, PageHeader, Skeleton } from '@/compone
 import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Drawer, Tabs } from '@/components/ui/overlay';
 import { Button } from '@/components/ui/Button';
-import { Checkbox, Field, Input, SearchInput, Switch } from '@/components/ui/form';
+import { Checkbox, Field, Input, SearchInput, Select, Switch } from '@/components/ui/form';
+import { propertyQuery } from '@/api/queries';
 
 const PERMISSION_GROUPS = [
   'dashboard', 'reservation', 'frontdesk', 'room', 'rate', 'guest', 'housekeeping', 'maintenance',
   'pos', 'billing', 'accounting', 'hr', 'inventory', 'channel', 'report', 'settings', 'user',
 ] as const;
+
+type EditableField = keyof Pick<
+  Property,
+  'name' | 'legalName' | 'taxNumber' | 'phone' | 'email' | 'city' | 'address' | 'checkInTime' | 'checkOutTime' | 'nightAuditTime' | 'currency'
+>;
 
 export default function SettingsPage() {
   const { t } = useTranslation(['settings', 'common']);
@@ -28,7 +34,7 @@ export default function SettingsPage() {
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [draftPermissions, setDraftPermissions] = useState<Permission[]>([]);
 
-  const property = useQuery({ queryKey: ['property'], queryFn: propertyApi.current });
+  const property = useQuery(propertyQuery);
   const users = useQuery({
     queryKey: ['users', page, search],
     queryFn: () => settingsApi.users({ page, pageSize: 20, search }),
@@ -41,12 +47,12 @@ export default function SettingsPage() {
     enabled: tab === 'audit',
   });
 
-  const [form, setForm] = useState<Record<string, string>>({});
+  const [form, setForm] = useState<Partial<Pick<Property, EditableField>>>({});
   const propertyMutation = useMutation({
     mutationFn: () => propertyApi.update(form),
     onSuccess: () => {
       toast.success(t('property.saved'));
-      void queryClient.invalidateQueries({ queryKey: ['property'] });
+      void queryClient.invalidateQueries({ queryKey: propertyQuery.queryKey });
     },
   });
 
@@ -67,8 +73,8 @@ export default function SettingsPage() {
     },
   });
 
-  const value = (key: keyof typeof form) => form[key] ?? (property.data as unknown as Record<string, string>)?.[key] ?? '';
-  const setValue = (key: string, next: string) => setForm((current) => ({ ...current, [key]: next }));
+  const value = (key: EditableField) => form[key] ?? property.data?.[key] ?? '';
+  const setValue = <K extends EditableField>(key: K, next: Property[K]) => setForm((current) => ({ ...current, [key]: next }));
 
   const userColumns: Column<User>[] = [
     {
@@ -202,7 +208,11 @@ export default function SettingsPage() {
                     <Input type="time" value={value('nightAuditTime')} onChange={(event) => setValue('nightAuditTime', event.target.value)} />
                   </Field>
                   <Field label={t('common:fields.currency')}>
-                    <Input value={value('currency')} onChange={(event) => setValue('currency', event.target.value)} />
+                    <Select
+                      value={value('currency')}
+                      options={CURRENCIES.map((code) => ({ value: code, label: code }))}
+                      onChange={(event) => setValue('currency', event.target.value as Currency)}
+                    />
                   </Field>
                 </div>
                 <div className="flex justify-end border-t border-line px-5 py-4">

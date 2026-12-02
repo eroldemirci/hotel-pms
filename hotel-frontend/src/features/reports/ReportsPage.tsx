@@ -113,7 +113,7 @@ export default function ReportsPage() {
   ];
 
   const exportPace = () => {
-    downloadBlob(`${t('pace.exportFileName')}.csv`, toCsv((pace.data ?? []) as unknown as Record<string, unknown>[]));
+    downloadBlob(`${t('pace.exportFileName')}.csv`, toCsv((pace.data ?? [])));
     toast.success(t('downloaded'));
   };
 

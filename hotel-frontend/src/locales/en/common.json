@@ -37,6 +37,7 @@
     "noResults": "No results found.",
     "empty": "Nothing to display.",
     "error": "Something went wrong.",
+    "errorDescription": "This page failed to load. Refreshing usually fixes it.",
     "notFound": "Page not found",
     "notFoundDescription": "The page you are looking for may have been moved or renamed.",
     "forbidden": "You are not allowed to view this page",

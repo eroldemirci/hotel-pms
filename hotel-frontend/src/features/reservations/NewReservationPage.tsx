@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { differenceInCalendarDays, parseISO } from 'date-fns';
@@ -10,8 +11,9 @@ import { ArrowLeft, ArrowRight, BedDouble, Check, UserRound, Wallet } from 'luci
 import { toast } from 'sonner';
 import { BOOKING_SOURCES, PAYMENT_TYPES } from '@/types';
 import { reservationsApi } from '@/api/services/reservations.service';
-import { guestsApi, ratesApi, roomsApi } from '@/api/services/catalog.service';
+import { guestsApi, ratesApi } from '@/api/services/catalog.service';
 import { dayIso } from '@/api/mock/context';
+import { invalidateBookingData, ratePlansQuery, roomTypesQuery } from '@/api/queries';
 import { formatDate, formatMoney } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
@@ -20,7 +22,7 @@ import { Button } from '@/components/ui/Button';
 import { Field, Input, Select, Textarea } from '@/components/ui/form';
 
 /** Built per render so validation messages follow the active language. */
-function buildSchema(t: (key: string, options?: Record<string, unknown>) => string) {
+function buildSchema(t: TFunction<['reservations', 'common']>) {
   return z.object({
     checkIn: z.string().min(1, t('validation.checkInRequired')),
     checkOut: z.string().min(1, t('validation.checkOutRequired')),
@@ -52,11 +54,11 @@ export default function NewReservationPage() {
   const queryClient = useQueryClient();
   const [step, setStep] = useState(0);
 
-  const schema = useMemo(() => buildSchema(t as never), [t]);
+  const schema = useMemo(() => buildSchema(t), [t]);
   const steps = STEP_KEYS.map((key, index) => ({ key, label: t(`wizard.steps.${key}`), icon: STEP_ICONS[index] }));
 
-  const { data: roomTypes } = useQuery({ queryKey: ['roomTypes'], queryFn: roomsApi.types });
-  const { data: ratePlans } = useQuery({ queryKey: ['ratePlans'], queryFn: ratesApi.plans });
+  const { data: roomTypes } = useQuery(roomTypesQuery);
+  const { data: ratePlans } = useQuery(ratePlansQuery);
   const { data: companies } = useQuery({ queryKey: ['companies', 'all'], queryFn: () => guestsApi.companies({ pageSize: 100 }) });
   const { data: calendar } = useQuery({ queryKey: ['rateCalendar'], queryFn: () => ratesApi.calendar({ from: dayIso(0), days: 120 }) });
   const { data: availability } = useQuery({ queryKey: ['availability', 'new'], queryFn: () => reservationsApi.availability(dayIso(0), 90) });
@@ -81,36 +83,37 @@ export default function NewReservationPage() {
     },
   });
 
-  const values = form.watch();
+  const values = useWatch({ control: form.control });
+  const { checkIn, checkOut, roomTypeId, ratePlanId } = values;
   const nights = useMemo(() => {
-    if (!values.checkIn || !values.checkOut) return 0;
-    return Math.max(0, differenceInCalendarDays(parseISO(values.checkOut), parseISO(values.checkIn)));
-  }, [values.checkIn, values.checkOut]);
+    if (!checkIn || !checkOut) return 0;
+    return Math.max(0, differenceInCalendarDays(parseISO(checkOut), parseISO(checkIn)));
+  }, [checkIn, checkOut]);
 
   const quote = useMemo(() => {
-    if (!calendar || !values.roomTypeId || !values.ratePlanId || nights <= 0) return null;
+    if (!calendar || !checkIn || !roomTypeId || !ratePlanId || nights <= 0) return null;
     const rows = Array.from({ length: nights }, (_, index) => {
-      const date = new Date(Date.parse(values.checkIn) + index * 86_400_000).toISOString().slice(0, 10);
-      const row = calendar.find((c) => c.date === date && c.roomTypeId === values.roomTypeId && c.ratePlanId === values.ratePlanId);
+      const date = new Date(Date.parse(checkIn) + index * 86_400_000).toISOString().slice(0, 10);
+      const row = calendar.find((c) => c.date === date && c.roomTypeId === roomTypeId && c.ratePlanId === ratePlanId);
       return { date, price: row?.price ?? 0, closed: row?.closed ?? false };
     });
     const roomsTotal = rows.reduce((acc, row) => acc + row.price, 0);
     const tax = Math.round(roomsTotal * 0.12 * 100) / 100;
     return { rows, roomsTotal, tax, grandTotal: roomsTotal + tax, hasClosed: rows.some((row) => row.closed) };
-  }, [calendar, values.roomTypeId, values.ratePlanId, values.checkIn, nights]);
+  }, [calendar, roomTypeId, ratePlanId, checkIn, nights]);
 
   /** Tightest night in the range decides how many rooms can be sold. */
   const minAvailable = useMemo(() => {
-    if (!availability || !values.roomTypeId || nights <= 0) return null;
+    if (!availability || !checkIn || !checkOut || !roomTypeId || nights <= 0) return null;
     const relevant = availability.filter(
-      (row) => row.roomTypeId === values.roomTypeId && row.date >= values.checkIn && row.date < values.checkOut,
+      (row) => row.roomTypeId === roomTypeId && row.date >= checkIn && row.date < checkOut,
     );
     if (!relevant.length) return null;
     return Math.min(...relevant.map((row) => row.available));
-  }, [availability, values.roomTypeId, values.checkIn, values.checkOut, nights]);
+  }, [availability, roomTypeId, checkIn, checkOut, nights]);
 
-  const selectedRoomType = roomTypes?.find((type) => type.id === values.roomTypeId);
-  const selectedPlan = ratePlans?.find((plan) => plan.id === values.ratePlanId);
+  const selectedRoomType = roomTypes?.find((type) => type.id === roomTypeId);
+  const selectedPlan = ratePlans?.find((plan) => plan.id === ratePlanId);
 
   const mutation = useMutation({
     mutationFn: (data: FormValues) =>
@@ -139,7 +142,7 @@ export default function NewReservationPage() {
       }),
     onSuccess: (reservation) => {
       toast.success(t('wizard.created', { code: reservation.code }));
-      void queryClient.invalidateQueries();
+      void invalidateBookingData(queryClient);
       navigate(`/reservations/${reservation.id}`);
     },
     onError: () => toast.error(t('wizard.createFailed')),

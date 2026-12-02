@@ -13,6 +13,7 @@ import { DataTable, type Column } from '@/components/ui/DataTable';
 import { Button } from '@/components/ui/Button';
 import { Field, SearchInput, Select } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
+import { departmentsQuery } from '@/api/queries';
 
 interface SummaryRow {
   employeeId: string;
@@ -35,7 +36,7 @@ export default function AttendancePage() {
   const [department, setDepartment] = useState('');
   const [search, setSearch] = useState('');
 
-  const departments = useQuery({ queryKey: ['departments'], queryFn: hrApi.departments });
+  const departments = useQuery(departmentsQuery);
   const { data, isLoading } = useQuery({
     queryKey: ['attendance', from, to, department],
     queryFn: () => hrApi.attendance({ from, to, departmentName: department || undefined }),

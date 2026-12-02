@@ -6,7 +6,7 @@ import { ArrowLeftRight, DoorOpen, LogIn, LogOut, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Reservation } from '@/types';
 import { frontDeskApi } from '@/api/services/frontdesk.service';
-import { roomsApi } from '@/api/services/catalog.service';
+import { invalidateBookingData, roomsQuery } from '@/api/queries';
 import { formatDate, formatMoney, lower } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { translateError } from '@/lib/errors';
@@ -51,7 +51,7 @@ function CheckInModal({
   const queryClient = useQueryClient();
   const [selectedRoomId, setSelectedRoomId] = useState<string>('');
   const [note, setNote] = useState('');
-  const { data: rooms } = useQuery({ queryKey: ['rooms', 'all'], queryFn: () => roomsApi.list() });
+  const { data: rooms } = useQuery(roomsQuery);
 
   const stay = reservation?.roomStays[0];
 
@@ -66,12 +66,12 @@ function CheckInModal({
     mutationFn: () => frontDeskApi.checkIn(stay!.id, { roomId: selectedRoomId, note }),
     onSuccess: () => {
       toast.success(t('checkIn.success'));
-      void queryClient.invalidateQueries();
+      void invalidateBookingData(queryClient);
       onClose();
       setSelectedRoomId('');
       setNote('');
     },
-    onError: (error) => toast.error(translateError(t as never, error, t('checkIn.failed'))),
+    onError: (error) => toast.error(translateError(error, t('checkIn.failed'))),
   });
 
   if (!reservation || !stay) return null;
@@ -164,10 +164,10 @@ function CheckOutModal({ reservation, onClose }: { reservation: Reservation | nu
     mutationFn: (settle: boolean) => frontDeskApi.checkOut(stay!.id, { settleBalance: settle }),
     onSuccess: () => {
       toast.success(t('checkOut.success'));
-      void queryClient.invalidateQueries();
+      void invalidateBookingData(queryClient);
       onClose();
     },
-    onError: (error) => toast.error(translateError(t as never, error, t('checkOut.failed'))),
+    onError: (error) => toast.error(translateError(error, t('checkOut.failed'))),
   });
 
   if (!reservation || !stay) return null;

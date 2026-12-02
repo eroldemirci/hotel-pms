@@ -13,6 +13,7 @@ import { Drawer } from '@/components/ui/overlay';
 import { Field, SearchInput, Select } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
 import { useAuth } from '@/store/auth';
+import { departmentsQuery } from '@/api/queries';
 
 export default function EmployeesPage() {
   const { t } = useTranslation(['hr', 'common', 'guests']);
@@ -24,7 +25,7 @@ export default function EmployeesPage() {
   const [status, setStatus] = useState('');
   const [selected, setSelected] = useState<Employee | null>(null);
 
-  const departments = useQuery({ queryKey: ['departments'], queryFn: hrApi.departments });
+  const departments = useQuery(departmentsQuery);
   const { data, isLoading } = useQuery({
     queryKey: ['employees', page, search, departmentId, status],
     queryFn: () =>

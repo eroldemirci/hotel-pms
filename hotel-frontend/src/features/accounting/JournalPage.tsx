@@ -41,7 +41,7 @@ export default function JournalPage() {
       setSelected(entry);
       void queryClient.invalidateQueries({ queryKey: ['journal'] });
     },
-    onError: (error) => toast.error(translateError(t as never, error, t('journal.postFailed'))),
+    onError: (error) => toast.error(translateError(error, t('journal.postFailed'))),
   });
 
   const drafts = db.journalEntries.filter((entry) => entry.status === 'draft').length;

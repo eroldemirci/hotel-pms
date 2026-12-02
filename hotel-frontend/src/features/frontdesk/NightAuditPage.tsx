@@ -5,7 +5,7 @@ import { CheckCircle2, CircleAlert, Circle, Loader2, MoonStar, PlayCircle } from
 import { toast } from 'sonner';
 import type { NightAuditRun } from '@/types';
 import { frontDeskApi } from '@/api/services/frontdesk.service';
-import { propertyApi } from '@/api/services/catalog.service';
+import { propertyQuery } from '@/api/queries';
 import { formatDate, formatMoney } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { Card, CardHeader, PageHeader, Skeleton } from '@/components/ui/primitives';
@@ -35,7 +35,7 @@ export default function NightAuditPage() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [result, setResult] = useState<NightAuditRun | null>(null);
 
-  const { data: property } = useQuery({ queryKey: ['property'], queryFn: propertyApi.current });
+  const { data: property } = useQuery(propertyQuery);
   const preview = useQuery({ queryKey: ['nightAudit', 'preview'], queryFn: frontDeskApi.nightAuditPreview });
 
   const run = useMutation({
@@ -44,6 +44,7 @@ export default function NightAuditPage() {
       setResult(data);
       setConfirmOpen(false);
       toast.success(t('nightAudit.completed'));
+      // Night audit rolls the business date, so every cached view is stale.
       void queryClient.invalidateQueries();
     },
     onError: () => toast.error(t('nightAudit.failed')),
