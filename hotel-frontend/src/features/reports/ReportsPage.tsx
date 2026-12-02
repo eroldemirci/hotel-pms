@@ -14,7 +14,8 @@ import { Tabs } from '@/components/ui/overlay';
 import { Button } from '@/components/ui/Button';
 import { SegmentedControl } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
-import { ChartCard, SeriesBarChart, TrendLineChart, withColors } from '@/components/charts';
+import { ChartCard, SeriesBarChart, TrendLineChart } from '@/components/charts';
+import { withColors } from '@/components/charts/series';
 import type { PaceRow, ForecastRow, SegmentBreakdown } from '@/types';
 
 const CATEGORIES = ['front_office', 'revenue', 'housekeeping', 'finance', 'hr', 'inventory'] as const;

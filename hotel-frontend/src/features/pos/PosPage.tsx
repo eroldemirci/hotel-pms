@@ -12,7 +12,8 @@ import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Drawer, Tabs } from '@/components/ui/overlay';
 import { Field, SearchInput, Select } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
-import { ChartCard, SeriesBarChart, withColors } from '@/components/charts';
+import { ChartCard, SeriesBarChart } from '@/components/charts';
+import { withColors } from '@/components/charts/series';
 
 export default function PosPage() {
   const { t } = useTranslation(['pos', 'common', 'reservations']);

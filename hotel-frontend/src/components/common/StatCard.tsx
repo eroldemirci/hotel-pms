@@ -1,22 +1,8 @@
 import type { ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { formatMoney, formatNumber, formatPercent } from '@/lib/format';
-import type { KpiComparison } from '@/types';
+import { formatPercent } from '@/lib/format';
 import { Card, Skeleton } from '@/components/ui/primitives';
-
-export function formatMetric(value: number, format: KpiComparison['format']) {
-  switch (format) {
-    case 'currency':
-      return formatMoney(value);
-    case 'percent':
-      return formatPercent(value);
-    case 'decimal':
-      return formatNumber(value, 1);
-    default:
-      return formatNumber(value);
-  }
-}
 
 export function StatCard({
   label,

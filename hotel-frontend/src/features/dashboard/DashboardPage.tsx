@@ -25,14 +25,8 @@ import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import { Badge, Card, CardHeader, EmptyState, PageHeader, ProgressBar, Skeleton } from '@/components/ui/primitives';
 import { StatCard } from '@/components/common/StatCard';
-import {
-  ChartCard,
-  SERIES_COLORS,
-  SharePieChart,
-  TrendAreaChart,
-  TrendLineChart,
-  withColors,
-} from '@/components/charts';
+import { ChartCard, SharePieChart, TrendAreaChart, TrendLineChart } from '@/components/charts';
+import { SERIES_COLORS, withColors } from '@/components/charts/series';
 
 const SEVERITY = {
   info: { icon: Info, tone: 'info' as const },

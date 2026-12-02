@@ -12,7 +12,8 @@ import { Badge, Card, CardHeader, PageHeader, ProgressBar, Skeleton } from '@/co
 import { DataTable, type Column } from '@/components/ui/DataTable';
 import { Button } from '@/components/ui/Button';
 import { MiniStat } from '@/components/common/StatCard';
-import { ChartCard, SeriesBarChart, withColors } from '@/components/charts';
+import { ChartCard, SeriesBarChart } from '@/components/charts';
+import { withColors } from '@/components/charts/series';
 
 export default function ChannelsPage() {
   const { t } = useTranslation(['channels', 'common']);

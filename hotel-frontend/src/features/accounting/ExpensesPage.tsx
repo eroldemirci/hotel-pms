@@ -14,7 +14,8 @@ import { DataTable, Pagination, type Column } from '@/components/ui/DataTable';
 import { Button } from '@/components/ui/Button';
 import { Field, SearchInput, Select } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
-import { ChartCard, SeriesBarChart, withColors } from '@/components/charts';
+import { ChartCard, SeriesBarChart } from '@/components/charts';
+import { withColors } from '@/components/charts/series';
 
 export default function ExpensesPage() {
   const { t } = useTranslation(['accounting', 'common']);

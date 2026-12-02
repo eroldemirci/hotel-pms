@@ -9,6 +9,8 @@ real server, so switching over is a config change, not a rewrite.
 
 ## Running it
 
+Needs Node 22.12 or newer.
+
 ```bash
 cd hotel-frontend
 npm install
@@ -33,8 +35,13 @@ Open http://localhost:5173 and pick any demo account on the login screen
 |---|---|
 | `npm run dev` | Dev server |
 | `npm run build` | Type-check and production build |
+| `npm test` | Vitest, once (`npm run test:watch` to keep it running) |
 | `npm run lint` | oxlint |
+| `npm run typecheck` | `tsc -b` without building |
+| `npm run format` | Prettier |
 | `npm run i18n:check` | Fails if locale files drift apart |
+
+CI runs all of the above on every push and pull request.
 
 ## Stack
 
@@ -78,9 +85,29 @@ splits every language/namespace pair into its own chunk, so a page downloads
 only the strings it uses. `npm run i18n:check` compares every locale against
 Turkish and exits non-zero on missing or extra keys.
 
+**Pages never touch the mock directly.** Stat cards, nav badges, search and
+notifications all come from service calls (`/…/summary`, `/search`), so the same
+components work unchanged against a real API.
+
+**Shared reference data is defined once.** Rooms, room types, rate plans and
+the like are `queryOptions` in `api/queries.ts`. Mutations invalidate the
+query roots they affect rather than the whole cache; night audit is the one
+exception because it rolls the business date.
+
 **Permissions are enforced at the route level.** Each route group sits behind a
 `RequirePermission` guard, and the sidebar hides entries the current role
 can't open, so a user never sees a link that leads to a 403.
+
+## Testing
+
+Vitest with Testing Library on happy-dom. Tests run against the same mock
+layer the app uses, with English strings loaded eagerly so components render
+without Suspense. The http client is tested with MSW, including the case of
+several requests hitting a 401 at once and sharing a single token refresh.
+
+```bash
+npm test
+```
 
 ## Known trade-offs
 
@@ -88,6 +115,8 @@ can't open, so a user never sees a link that leads to a 403.
   move the refresh token to an httpOnly cookie set by the backend.
 - The mock database is regenerated from a fixed seed on every page load, so
   changes don't survive a refresh.
+- Seed data (guest names, notifications, room type names) is Turkish on
+  purpose: it's data, not UI copy, and the backend owns it.
 
 ## Pointing at a real backend
 
