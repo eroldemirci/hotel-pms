@@ -1,6 +1,6 @@
 import { sleep } from '@/lib/utils';
 
-/** Mock cevaplarina kucuk bir gecikme eklenir, yukleniyor durumlari gercekci gorunur. */
+/** Small artificial latency so loading states actually show up. */
 export async function mock<T>(factory: () => T, ms = 220): Promise<T> {
   await sleep(ms);
   return factory();

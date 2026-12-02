@@ -7,12 +7,12 @@ interface AuthState {
   user: User | null;
   permissions: Permission[];
   status: 'idle' | 'loading' | 'authenticated' | 'anonymous';
-  /** Hata kodu (ceviri anahtari); metin gosterim katmaninda cevrilir. */
+  /** Error code, translated at render time. */
   errorCode: string | null;
   login: (payload: LoginPayload) => Promise<void>;
   logout: () => Promise<void>;
   bootstrap: () => Promise<void>;
-  /** Yetki kontrolu. Tek izin veya izin listesinden herhangi biri sorgulanabilir. */
+  /** True if the user has the permission, or any of them when given a list. */
   can: (permission: Permission | Permission[]) => boolean;
 }
 

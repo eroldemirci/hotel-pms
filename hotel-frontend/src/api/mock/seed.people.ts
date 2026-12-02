@@ -18,10 +18,6 @@ const slug = (value: string) =>
     .replace(/[^a-z0-9]+/g, '.')
     .replace(/^\.|\.$/g, '');
 
-/* -------------------------------------------------------------------------- */
-/* Roller ve izinler                                                          */
-/* -------------------------------------------------------------------------- */
-
 const ROLE_SEED: [string, string, string, string[]][] = [
   ['owner', 'Isletme Sahibi', 'Tum modullere sinirsiz erisim.', ['*']],
   ['general_manager', 'Genel Mudur', 'Operasyon ve finans raporlarinin tamamini gorur.', ['*']],
@@ -65,10 +61,6 @@ export const roles: Role[] = ROLE_SEED.map(([key, name, description, patterns], 
   ...audit,
 }));
 
-/* -------------------------------------------------------------------------- */
-/* Departmanlar ve pozisyonlar                                                */
-/* -------------------------------------------------------------------------- */
-
 export const departments: Department[] = DEPARTMENTS.map(([code, name], index) => ({
   id: makeId('dept', index + 1),
   code,
@@ -92,10 +84,6 @@ export const positions: Position[] = departments.flatMap((department) =>
     ...audit,
   })),
 );
-
-/* -------------------------------------------------------------------------- */
-/* Personel                                                                    */
-/* -------------------------------------------------------------------------- */
 
 const EMPLOYEE_COUNT = 96;
 
@@ -160,7 +148,6 @@ export const employees: Employee[] = Array.from({ length: EMPLOYEE_COUNT }, (_, 
   } satisfies Employee;
 });
 
-// Departman ve pozisyon sayaclarini gercek kayitlardan hesapla.
 departments.forEach((department) => {
   department.employeeCount = employees.filter((e) => e.departmentId === department.id && e.status !== 'terminated').length;
   const manager = employees.find((e) => e.departmentId === department.id && e.positionTitle.includes('Mudur'));
@@ -186,10 +173,6 @@ export const shiftTemplates: ShiftTemplate[] = [
   { id: makeId('sht', 4), name: 'Bolunmus (10-14 / 18-22)', type: 'split', startTime: '10:00', endTime: '22:00', breakMinutes: 240, color: '#f97316' },
   { id: makeId('sht', 5), name: 'Haftalik Izin', type: 'off', startTime: '-', endTime: '-', breakMinutes: 0, color: '#94a3b8' },
 ];
-
-/* -------------------------------------------------------------------------- */
-/* Sistem kullanicilari                                                        */
-/* -------------------------------------------------------------------------- */
 
 const roleByKey = (key: string) => roles.find((r) => r.key === key)!;
 
@@ -231,12 +214,7 @@ roles.forEach((role) => {
   role.userCount = users.filter((u) => u.roleId === role.id).length;
 });
 
-/** Giris ekraninda kullanilan demo hesap. */
 export const demoUser = users[0];
-
-/* -------------------------------------------------------------------------- */
-/* Firmalar ve acentalar                                                       */
-/* -------------------------------------------------------------------------- */
 
 export const companies: Company[] = COMPANY_NAMES.map(([name, type], index) => {
   const commission = type === 'ota' ? rng.int(15, 18) : type === 'corporate' ? 0 : rng.int(8, 14);
@@ -259,10 +237,6 @@ export const companies: Company[] = COMPANY_NAMES.map(([name, type], index) => {
     ...audit,
   } satisfies Company;
 });
-
-/* -------------------------------------------------------------------------- */
-/* Misafirler                                                                  */
-/* -------------------------------------------------------------------------- */
 
 const GUEST_COUNT = 420;
 

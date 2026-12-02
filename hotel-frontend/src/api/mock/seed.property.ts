@@ -27,7 +27,7 @@ export const property: Property = {
 };
 
 const ROOM_TYPE_SEED: [string, string, number, number, number, number, RoomType['bedType'], number][] = [
-  // kod, ad, adet, baz fiyat, m2, maxKisi, yatak tipi, yatak sayisi
+  // code, name, count, base rate, m2, max occupancy, bed type, beds
   ['STD', 'Standart Oda', 42, 2400, 24, 2, 'double', 1],
   ['SUP', 'Superior Oda', 30, 3200, 30, 3, 'queen', 1],
   ['DLX', 'Deluxe Deniz Manzarali', 24, 4100, 36, 3, 'king', 1],
@@ -60,7 +60,7 @@ export const roomTypes: RoomType[] = ROOM_TYPE_SEED.map(
 
 export const rooms: Room[] = (() => {
   const list: Room[] = [];
-  // Oda tipleri kat bazinda dagitilir: alt katlar standart, ust katlar suit.
+  // Lower floors get standard rooms, suites go on top.
   const queue: string[] = [];
   roomTypes.forEach((type) => {
     for (let i = 0; i < type.roomCount; i += 1) queue.push(type.id);
@@ -100,7 +100,6 @@ export const rooms: Room[] = (() => {
     }
   }
 
-  // Yan yana odalarin bir kismi baglantili oda olarak isaretlenir.
   for (let i = 0; i < list.length - 1; i += 1) {
     if (list[i].floor === list[i + 1].floor && rng.bool(0.18)) {
       list[i].connectingRoomIds = [list[i + 1].id];

@@ -1,20 +1,16 @@
-/** Tum kayitlarda kullanilan teknik kimlik. Backend tarafinda UUID v4 bekleniyor. */
+/** UUID v4 on the backend. */
 export type ID = string;
 
-/** ISO-8601 tarih (YYYY-MM-DD) — saat bilgisi tasimaz. */
+/** YYYY-MM-DD, no time component. */
 export type DateOnly = string;
 
-/** ISO-8601 tarih-saat (UTC). */
+/** ISO-8601 timestamp, UTC. */
 export type DateTime = string;
 
-/** Para birimi kodlari (ISO 4217). */
 export const CURRENCIES = ['TRY', 'EUR', 'USD', 'GBP'] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
-/**
- * Parasal deger. Kurus/cent cinsinden tam sayi TUTULMAZ; frontend'de okunabilirlik
- * icin ondalik sayi kullanilir, backend'de DECIMAL(12,2) karsiligi vardir.
- */
+/** Decimal amount, DECIMAL(12,2) on the backend. Not stored in minor units. */
 export interface Money {
   amount: number;
   currency: Currency;

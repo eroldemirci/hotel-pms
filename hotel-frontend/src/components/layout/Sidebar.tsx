@@ -25,8 +25,9 @@ function SectionLink({
   const label = t(section.labelKey);
 
   const visibleItems = section.items?.filter((item) => !item.permission || can(item.permission)) ?? [];
-  const isActive = section.match
-    ? location.pathname === section.match || location.pathname.startsWith(`${section.match}/`)
+  const prefixes = section.match === undefined ? [] : [section.match].flat();
+  const isActive = prefixes.length
+    ? prefixes.some((prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`))
     : location.pathname === section.to;
 
   const [open, setOpen] = useState(isActive);
@@ -72,7 +73,7 @@ function SectionLink({
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === section.match}
+              end={prefixes.includes(item.to)}
               onClick={onNavigate}
               className={({ isActive: active }) =>
                 cn(

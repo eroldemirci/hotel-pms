@@ -144,6 +144,7 @@
   },
   "errors": {
     "generic": "Bir hata oluştu. Lütfen tekrar deneyin.",
+    "network_error": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     "room_out_of_order": "Bu oda arızalı olarak işaretli, giriş yapılamaz.",
     "room_occupied": "Bu odada halen konaklayan bir misafir var.",
     "target_room_occupied": "Hedef oda dolu.",

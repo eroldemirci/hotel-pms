@@ -45,15 +45,13 @@ function nightlyPrice(basePrice: number, date: Date, adjustmentPercent: number) 
 }
 
 function statusFor(checkInOffset: number, checkOutOffset: number): ReservationStatus {
-  // Gecmiste kalan konaklamalar kapanmistir.
   if (checkOutOffset < 0) {
     return rng.weighted([['checked_out', 92], ['no_show', 5], ['cancelled', 3]] as const);
   }
-  // Bugun cikis yapacaklarin bir kismi henuz resepsiyona inmemistir.
+  // Leave some of today's departures still in-house so the front desk has work.
   if (checkOutOffset === 0) {
     return rng.weighted([['checked_in', 58], ['checked_out', 42]] as const);
   }
-  // Bugun giris yapacaklarin bir kismi henuz otele ulasmamistir.
   if (checkInOffset === 0) {
     return rng.weighted([['confirmed', 52], ['checked_in', 48]] as const);
   }
@@ -61,10 +59,6 @@ function statusFor(checkInOffset: number, checkOutOffset: number): ReservationSt
   if (checkInOffset === 1) return rng.weighted([['confirmed', 94], ['option', 6]] as const);
   return rng.weighted([['confirmed', 83], ['option', 12], ['inquiry', 5]] as const);
 }
-
-/* -------------------------------------------------------------------------- */
-/* Uretim                                                                      */
-/* -------------------------------------------------------------------------- */
 
 const reservations: Reservation[] = [];
 const folios: Folio[] = [];
@@ -131,7 +125,6 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
     checkedOutAt: status === 'checked_out' ? at(checkOutOffset, rng.int(7, 12), rng.int(0, 59)) : undefined,
   };
 
-  /* --- Folyo kalemleri --------------------------------------------------- */
   const detailed = checkInOffset <= 3 && checkOutOffset >= -18;
   const items: FolioItem[] = [];
   const elapsedNights = Math.max(0, Math.min(nights, -checkInOffset + (status === 'checked_out' ? nights : 0)));
@@ -189,7 +182,7 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
       );
     }
   } else if (postedNights > 0) {
-    // Ozet kayit: eski rezervasyonlarda kalem kalem doku tutulmaz.
+    // Old stays get a single summary line instead of per-night charges.
     pushItem(dayIso(checkInOffset), 'room', `Oda ucreti — ${postedNights} gece`, postedNights, nightlyRates[0].price, VAT_ACCOMMODATION, 'room_charge');
   }
 
@@ -199,7 +192,6 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
     items.filter((i) => i.category !== 'room' && i.category !== 'city_tax').reduce((acc, i) => acc + i.quantity * i.unitPrice, 0),
   );
 
-  /* --- Tahsilat ----------------------------------------------------------- */
   const grossDue = money(chargesTotal + taxTotal);
   const paymentType = company
     ? 'city_ledger'
@@ -345,7 +337,7 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
   return { checkOutOffset, status, stay, room };
 }
 
-/* Odalarin zaman cizelgesi doldurularak cakismasiz rezervasyon uretilir. */
+/* Fill each room's timeline so stays never overlap. */
 rooms.forEach((room, roomIndex) => {
   if (room.status === 'out_of_order') return;
   let cursor = WINDOW_START;
@@ -359,7 +351,7 @@ rooms.forEach((room, roomIndex) => {
   }
 });
 
-/* Oda atanmamis, iptal olmus veya bekleme listesindeki ek rezervasyonlar. */
+/* Bookings that never got a room: unassigned, cancelled, waitlisted. */
 for (let i = 0; i < 90; i += 1) {
   const roomIndex = rng.int(0, rooms.length - 1);
   const start = rng.int(2, WINDOW_END);
@@ -381,8 +373,8 @@ for (let i = 0; i < 90; i += 1) {
 }
 
 /*
- * Ayni odada bugun hem cikis hem giris varsa ikisi birden konaklamada olamaz.
- * Bu durumda giris yapacak rezervasyon resepsiyonda bekliyor kabul edilir.
+ * A room can't hold today's departure and today's arrival at the same time.
+ * When both exist, the arrival waits at the desk.
  */
 const checkedInByRoom = new Map<string, Reservation[]>();
 reservations
@@ -402,7 +394,6 @@ checkedInByRoom.forEach((list) => {
   });
 });
 
-/* Odalarin guncel durumu rezervasyonlardan turetilir. */
 const inHouseByRoom = new Map<string, Reservation>();
 reservations.forEach((reservation) => {
   const stay = reservation.roomStays[0];
@@ -428,10 +419,6 @@ rooms.forEach((room) => {
     room.lastCleanedAt = at(-rng.int(0, 3), rng.int(9, 16));
   }
 });
-
-/* -------------------------------------------------------------------------- */
-/* Faturalar                                                                   */
-/* -------------------------------------------------------------------------- */
 
 const closedFolios = folios.filter((f) => f.status === 'closed' && f.chargesTotal > 0);
 closedFolios.slice(0, 180).forEach((folio, index) => {
@@ -493,10 +480,6 @@ closedFolios.slice(0, 180).forEach((folio, index) => {
     ...audit,
   });
 });
-
-/* -------------------------------------------------------------------------- */
-/* Kasa vardiyalari                                                            */
-/* -------------------------------------------------------------------------- */
 
 export const cashierShifts: CashierShift[] = Array.from({ length: 14 }, (_, index) => {
   const offset = -index;

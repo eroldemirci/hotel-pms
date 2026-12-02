@@ -126,7 +126,7 @@ export default function GuestListPage() {
           rows={data?.items ?? []}
           loading={isLoading}
           rowKey={(row) => row.id}
-          onRowClick={(row) => navigate(`/misafirler/${row.id}`)}
+          onRowClick={(row) => navigate(`/guests/${row.id}`)}
           emptyTitle={t('list.empty')}
         />
 

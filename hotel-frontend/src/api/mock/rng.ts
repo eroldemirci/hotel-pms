@@ -1,7 +1,4 @@
-/**
- * Tohumlu rastgele sayi ureteci. Mock verinin her sayfa yenilemesinde
- * ayni kalmasini saglar, boylece ekranlar arasi tutarlilik bozulmaz.
- */
+/** Seeded LCG so the mock data is identical on every reload. */
 export function createRng(seed = 20260919) {
   let state = seed >>> 0;
   const next = () => {
@@ -26,7 +23,7 @@ export function createRng(seed = 20260919) {
       }
       return out;
     },
-    /** Agirlikli secim: [[deger, agirlik], ...] */
+    /** Pick from [[value, weight], ...] */
     weighted: <T>(entries: readonly (readonly [T, number])[]): T => {
       const total = entries.reduce((acc, [, w]) => acc + w, 0);
       let roll = next() * total;

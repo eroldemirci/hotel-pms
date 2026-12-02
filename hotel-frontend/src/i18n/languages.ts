@@ -1,6 +1,6 @@
 import { enUS, ru, tr, type Locale } from 'date-fns/locale';
 
-/** Desteklenen diller. Yeni dil eklemek icin bu liste ve src/locales altindaki klasor yeterlidir. */
+/** Adding a language = an entry here plus a folder under src/locales. */
 export const LANGUAGES = [
   { code: 'tr', name: 'Türkçe', intlLocale: 'tr-TR', dateLocale: tr },
   { code: 'en', name: 'English', intlLocale: 'en-US', dateLocale: enUS },

@@ -24,7 +24,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     void bootstrap();
   }, [bootstrap]);
 
-  // Token yenilenemediginde http katmani bu olayi yayinlar.
+  // Fired by the http layer when the refresh token is rejected.
   useEffect(() => {
     const handler = () => void logout();
     window.addEventListener('hpms:unauthorized', handler);

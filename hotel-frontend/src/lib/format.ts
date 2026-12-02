@@ -2,12 +2,10 @@ import { differenceInCalendarDays, format, formatDistanceToNow, parseISO } from 
 import i18n from '@/i18n';
 import { getLanguage } from '@/i18n/languages';
 
-/** Aktif dile ait date-fns locale nesnesi. */
 function dateLocale() {
   return getLanguage(i18n.resolvedLanguage ?? i18n.language).dateLocale;
 }
 
-/** Aktif dile ait Intl etiketi (tr-TR, en-US, ru-RU). */
 export function intlLocale() {
   return getLanguage(i18n.resolvedLanguage ?? i18n.language).intlLocale;
 }
@@ -52,7 +50,7 @@ export function nightsBetween(checkIn: string, checkOut: string) {
   return Math.max(0, differenceInCalendarDays(toDate(checkOut), toDate(checkIn)));
 }
 
-/** Formatter nesneleri dil + para birimi kombinasyonu basina onbelleklenir. */
+/** Intl formatters are expensive to build; cache one per locale + currency. */
 const currencyFormatters = new Map<string, Intl.NumberFormat>();
 
 export function formatMoney(amount: number, currency = 'TRY', compact = false) {
@@ -88,7 +86,7 @@ export function formatCompact(value: number) {
   return new Intl.NumberFormat(intlLocale(), { notation: 'compact', maximumFractionDigits: 1 }).format(value);
 }
 
-/** Kimlik ve kart numaralarini KVKK uyumlu sekilde maskeler. */
+/** Masks national ID and card numbers (KVKK/GDPR). */
 export function maskIdentity(value: string, visible = 4) {
   if (!value) return '-';
   if (value.length <= visible) return value;
@@ -99,7 +97,7 @@ export function formatIban(iban: string) {
   return iban.replace(/(.{4})/g, '$1 ').trim();
 }
 
-/** Sureyi aktif dildeki kisa birimlerle yazar: 90 -> "1 sa 30 dk". */
+/** 90 -> "1 h 30 min", in the active language. */
 export function formatDuration(minutes: number) {
   const hourUnit = i18n.t('units.hourShort', { ns: 'common' });
   const minuteUnit = i18n.t('units.minuteShort', { ns: 'common' });
@@ -109,7 +107,7 @@ export function formatDuration(minutes: number) {
   return rest ? `${hours} ${hourUnit} ${rest} ${minuteUnit}` : `${hours} ${hourUnit}`;
 }
 
-/** Aktif dile gore kucuk harfe cevirir; Turkce'de I/i ozel durumu icin gereklidir. */
+/** Locale-aware lowercase. Needed for Turkish dotted/dotless I. */
 export function lower(value: string) {
   return value.toLocaleLowerCase(intlLocale());
 }

@@ -7,10 +7,10 @@ import {
 import type { Permission } from '@/types';
 
 export interface NavItem {
-  /** nav namespace'indeki ceviri anahtari. */
+  /** Key in the `nav` namespace. */
   labelKey: string;
   to: string;
-  /** Alt yollarin da aktif sayilmasi icin kullanilir. */
+  /** Also highlight the item on nested routes. */
   match?: string;
   permission?: Permission;
   badge?: 'openWorkOrders' | 'pendingLeaves' | 'lowStock' | 'channelErrors';
@@ -20,7 +20,8 @@ export interface NavSection {
   labelKey: string;
   icon: LucideIcon;
   to?: string;
-  match?: string;
+  /** Path prefix(es) that mark the section active. */
+  match?: string | string[];
   permission?: Permission;
   badge?: NavItem['badge'];
   items?: NavItem[];
@@ -34,46 +35,46 @@ export const NAVIGATION: { groupKey: string; sections: NavSection[] }[] = [
       {
         labelKey: 'sections.frontDesk',
         icon: ConciergeBell,
-        match: '/on-buro',
+        match: '/front-desk',
         permission: 'frontdesk:checkin',
         items: [
-          { labelKey: 'items.frontDeskDaily', to: '/on-buro' },
-          { labelKey: 'items.roomRack', to: '/on-buro/oda-plani' },
-          { labelKey: 'items.nightAudit', to: '/on-buro/gece-denetimi' },
+          { labelKey: 'items.frontDeskDaily', to: '/front-desk' },
+          { labelKey: 'items.roomRack', to: '/front-desk/room-rack' },
+          { labelKey: 'items.nightAudit', to: '/front-desk/night-audit' },
         ],
       },
       {
         labelKey: 'sections.reservations',
         icon: CalendarRange,
-        match: '/rezervasyonlar',
+        match: '/reservations',
         permission: 'reservation:view',
         items: [
-          { labelKey: 'items.reservationList', to: '/rezervasyonlar' },
-          { labelKey: 'items.tapeChart', to: '/rezervasyonlar/takvim' },
-          { labelKey: 'items.newReservation', to: '/rezervasyonlar/yeni', permission: 'reservation:create' },
+          { labelKey: 'items.reservationList', to: '/reservations' },
+          { labelKey: 'items.tapeChart', to: '/reservations/tape-chart' },
+          { labelKey: 'items.newReservation', to: '/reservations/new', permission: 'reservation:create' },
         ],
       },
-      { labelKey: 'sections.rooms', icon: BedDouble, to: '/odalar', match: '/odalar', permission: 'room:view' },
-      { labelKey: 'sections.housekeeping', icon: Sparkles, to: '/kat-hizmetleri', match: '/kat-hizmetleri', permission: 'housekeeping:view' },
-      { labelKey: 'sections.maintenance', icon: Wrench, to: '/teknik-servis', match: '/teknik-servis', permission: 'maintenance:view', badge: 'openWorkOrders' },
+      { labelKey: 'sections.rooms', icon: BedDouble, to: '/rooms', match: '/rooms', permission: 'room:view' },
+      { labelKey: 'sections.housekeeping', icon: Sparkles, to: '/housekeeping', match: '/housekeeping', permission: 'housekeeping:view' },
+      { labelKey: 'sections.maintenance', icon: Wrench, to: '/maintenance', match: '/maintenance', permission: 'maintenance:view', badge: 'openWorkOrders' },
     ],
   },
   {
     groupKey: 'groups.commercial',
     sections: [
-      { labelKey: 'sections.rates', icon: Coins, to: '/fiyatlar', match: '/fiyatlar', permission: 'rate:view' },
-      { labelKey: 'sections.channels', icon: Share2, to: '/kanallar', match: '/kanallar', permission: 'channel:view', badge: 'channelErrors' },
+      { labelKey: 'sections.rates', icon: Coins, to: '/rates', match: '/rates', permission: 'rate:view' },
+      { labelKey: 'sections.channels', icon: Share2, to: '/channels', match: '/channels', permission: 'channel:view', badge: 'channelErrors' },
       {
         labelKey: 'sections.guestsAndCompanies',
         icon: Contact,
-        match: '/misafirler',
+        match: '/guests',
         permission: 'guest:view',
         items: [
-          { labelKey: 'items.guests', to: '/misafirler' },
-          { labelKey: 'items.companies', to: '/firmalar' },
+          { labelKey: 'items.guests', to: '/guests' },
+          { labelKey: 'items.companies', to: '/companies' },
         ],
       },
-      { labelKey: 'sections.pos', icon: Blocks, to: '/satis-noktalari', match: '/satis-noktalari', permission: 'pos:view' },
+      { labelKey: 'sections.pos', icon: Blocks, to: '/pos', match: '/pos', permission: 'pos:view' },
     ],
   },
   {
@@ -82,20 +83,20 @@ export const NAVIGATION: { groupKey: string; sections: NavSection[] }[] = [
       {
         labelKey: 'sections.accounting',
         icon: FileSpreadsheet,
-        match: '/muhasebe',
+        match: ['/billing', '/accounting'],
         permission: 'billing:view',
         items: [
-          { labelKey: 'items.folios', to: '/muhasebe/folyolar' },
-          { labelKey: 'items.payments', to: '/muhasebe/tahsilatlar' },
-          { labelKey: 'items.invoices', to: '/muhasebe/faturalar' },
-          { labelKey: 'items.cashier', to: '/muhasebe/kasa' },
-          { labelKey: 'items.journal', to: '/muhasebe/yevmiye', permission: 'accounting:view' },
-          { labelKey: 'items.expenses', to: '/muhasebe/giderler', permission: 'accounting:view' },
-          { labelKey: 'items.chartOfAccounts', to: '/muhasebe/hesap-plani', permission: 'accounting:view' },
-          { labelKey: 'items.financialStatements', to: '/muhasebe/mali-tablolar', permission: 'accounting:view' },
+          { labelKey: 'items.folios', to: '/billing/folios' },
+          { labelKey: 'items.payments', to: '/billing/payments' },
+          { labelKey: 'items.invoices', to: '/billing/invoices' },
+          { labelKey: 'items.cashier', to: '/billing/cashier' },
+          { labelKey: 'items.journal', to: '/accounting/journal', permission: 'accounting:view' },
+          { labelKey: 'items.expenses', to: '/accounting/expenses', permission: 'accounting:view' },
+          { labelKey: 'items.chartOfAccounts', to: '/accounting/chart-of-accounts', permission: 'accounting:view' },
+          { labelKey: 'items.financialStatements', to: '/accounting/statements', permission: 'accounting:view' },
         ],
       },
-      { labelKey: 'sections.inventory', icon: Package, to: '/stok', match: '/stok', permission: 'inventory:view', badge: 'lowStock' },
+      { labelKey: 'sections.inventory', icon: Package, to: '/inventory', match: '/inventory', permission: 'inventory:view', badge: 'lowStock' },
     ],
   },
   {
@@ -104,19 +105,19 @@ export const NAVIGATION: { groupKey: string; sections: NavSection[] }[] = [
       {
         labelKey: 'sections.hr',
         icon: UsersRound,
-        match: '/personel',
+        match: '/staff',
         permission: 'hr:view',
         items: [
-          { labelKey: 'items.employees', to: '/personel' },
-          { labelKey: 'items.shifts', to: '/personel/vardiyalar' },
-          { labelKey: 'items.attendance', to: '/personel/puantaj' },
-          { labelKey: 'items.leaves', to: '/personel/izinler', badge: 'pendingLeaves' },
-          { labelKey: 'items.payroll', to: '/personel/bordro', permission: 'hr:payroll' },
-          { labelKey: 'items.development', to: '/personel/gelisim' },
+          { labelKey: 'items.employees', to: '/staff' },
+          { labelKey: 'items.shifts', to: '/staff/shifts' },
+          { labelKey: 'items.attendance', to: '/staff/attendance' },
+          { labelKey: 'items.leaves', to: '/staff/leave', badge: 'pendingLeaves' },
+          { labelKey: 'items.payroll', to: '/staff/payroll', permission: 'hr:payroll' },
+          { labelKey: 'items.development', to: '/staff/development' },
         ],
       },
-      { labelKey: 'sections.reports', icon: ChartColumnBig, to: '/raporlar', match: '/raporlar', permission: 'report:view' },
-      { labelKey: 'sections.settings', icon: Settings, to: '/ayarlar', match: '/ayarlar', permission: 'settings:view' },
+      { labelKey: 'sections.reports', icon: ChartColumnBig, to: '/reports', match: '/reports', permission: 'report:view' },
+      { labelKey: 'sections.settings', icon: Settings, to: '/settings', match: '/settings', permission: 'settings:view' },
     ],
   },
 ];

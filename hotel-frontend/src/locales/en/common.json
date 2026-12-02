@@ -144,6 +144,7 @@
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
+    "network_error": "Can't reach the server. Check your connection and try again.",
     "room_out_of_order": "This room is marked out of order and cannot be checked into.",
     "room_occupied": "There is still a guest staying in this room.",
     "target_room_occupied": "The target room is occupied.",

@@ -6,10 +6,6 @@ import { at, money, rng } from './context';
 import { roomTypes } from './seed.property';
 import { users } from './seed.people';
 
-/* -------------------------------------------------------------------------- */
-/* Satis kanallari                                                             */
-/* -------------------------------------------------------------------------- */
-
 const CHANNEL_SEED: [string, string, SalesChannel['type'], number][] = [
   ['BKG', 'Booking.com', 'ota', 17],
   ['EXP', 'Expedia', 'ota', 16],
@@ -69,10 +65,6 @@ export const channelSyncLogs: ChannelSyncLog[] = Array.from({ length: 90 }, (_, 
   } satisfies ChannelSyncLog;
 });
 
-/* -------------------------------------------------------------------------- */
-/* Misafir memnuniyeti                                                         */
-/* -------------------------------------------------------------------------- */
-
 export const guestSatisfaction: GuestSatisfaction[] = [
   {
     source: 'Booking.com', score: 8.9, maxScore: 10, reviewCount: 1847, change: 0.2,
@@ -105,10 +97,6 @@ export const guestSatisfaction: GuestSatisfaction[] = [
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/* Rapor tanimlari                                                             */
-/* -------------------------------------------------------------------------- */
-
 export const reportDefinitions: ReportDefinition[] = [
   { key: 'daily-flash', category: 'front_office', permission: 'report:view', parameters: [{ key: 'date', type: 'date' }], formats: ['pdf', 'xlsx'] },
   { key: 'arrivals', category: 'front_office', permission: 'reservation:view', parameters: [{ key: 'date', type: 'date' }], formats: ['pdf', 'csv'] },
@@ -130,19 +118,15 @@ export const reportDefinitions: ReportDefinition[] = [
   { key: 'consumption', category: 'inventory', permission: 'inventory:view', parameters: [{ key: 'range', type: 'date_range' }], formats: ['xlsx', 'csv'] },
 ];
 
-/* -------------------------------------------------------------------------- */
-/* Bildirimler ve denetim kaydi                                                */
-/* -------------------------------------------------------------------------- */
-
 const NOTIFICATION_SEED: [AppNotification['type'], string, string, string][] = [
-  ['reservation', 'Yeni rezervasyon', 'Booking.com uzerinden 3 gecelik yeni rezervasyon geldi.', '/rezervasyonlar'],
-  ['reservation', 'Iptal bildirimi', 'RSV-2026-00412 numarali rezervasyon iptal edildi.', '/rezervasyonlar'],
-  ['housekeeping', 'Temizlik tamamlandi', '512 numarali oda kontrol icin hazir.', '/kat-hizmetleri'],
-  ['maintenance', 'Kritik ariza', '308 numarali odada klima arizasi bildirildi.', '/teknik-servis'],
-  ['billing', 'Yuksek bakiye uyarisi', '214 numarali odanin bakiyesi kredi limitini asti.', '/muhasebe/folyolar'],
-  ['hr', 'Izin talebi', 'Kat hizmetlerinden 3 yeni izin talebi onayinizi bekliyor.', '/personel/izinler'],
-  ['system', 'Gece denetimi tamamlandi', 'Is gunu basariyla ilerletildi, 84 oda ucreti islendi.', '/on-buro/gece-denetimi'],
-  ['billing', 'Kanal komisyon faturasi', 'Expedia komisyon faturasi muhasebeye dustu.', '/muhasebe/giderler'],
+  ['reservation', 'Yeni rezervasyon', 'Booking.com uzerinden 3 gecelik yeni rezervasyon geldi.', '/reservations'],
+  ['reservation', 'Iptal bildirimi', 'RSV-2026-00412 numarali rezervasyon iptal edildi.', '/reservations'],
+  ['housekeeping', 'Temizlik tamamlandi', '512 numarali oda kontrol icin hazir.', '/housekeeping'],
+  ['maintenance', 'Kritik ariza', '308 numarali odada klima arizasi bildirildi.', '/maintenance'],
+  ['billing', 'Yuksek bakiye uyarisi', '214 numarali odanin bakiyesi kredi limitini asti.', '/billing/folios'],
+  ['hr', 'Izin talebi', 'Kat hizmetlerinden 3 yeni izin talebi onayinizi bekliyor.', '/staff/leave'],
+  ['system', 'Gece denetimi tamamlandi', 'Is gunu basariyla ilerletildi, 84 oda ucreti islendi.', '/front-desk/night-audit'],
+  ['billing', 'Kanal komisyon faturasi', 'Expedia komisyon faturasi muhasebeye dustu.', '/accounting/expenses'],
 ];
 
 export const notifications: AppNotification[] = NOTIFICATION_SEED.map(([type, title, body, href], index) => ({

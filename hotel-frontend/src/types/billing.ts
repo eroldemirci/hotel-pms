@@ -15,11 +15,10 @@ export interface FolioItem {
   description: string;
   quantity: number;
   unitPrice: number;
-  /** KDV orani yuzde olarak. Konaklama 10, yiyecek icecek 10, bazi hizmetler 20. */
+  /** VAT %. Accommodation and F&B are 10, most services 20. */
   taxRate: number;
   taxAmount: number;
   total: number;
-  /** Harcamanin kaynagi: POS fisi, oda ucreti veya manuel girdi. */
   sourceType: 'room_charge' | 'pos' | 'manual' | 'payment' | 'adjustment';
   sourceId?: ID;
   roomNumber?: string;
@@ -47,7 +46,7 @@ export interface Folio extends AuditFields {
   taxTotal: number;
   paymentsTotal: number;
   balance: number;
-  /** Acenteye veya firmaya devredilen, sonradan tahsil edilecek tutar. */
+  /** Amount transferred to an agency/company account for later collection. */
   cityLedgerAmount: number;
   closedAt?: DateTime;
 }
@@ -68,7 +67,6 @@ export interface Payment extends AuditFields {
   method: PaymentMethod;
   amount: number;
   currency: Currency;
-  /** Doviz odemelerinde kullanilan kur. */
   exchangeRate: number;
   amountInBaseCurrency: number;
   receivedAt: DateTime;
@@ -88,7 +86,7 @@ export type InvoiceStatus = (typeof INVOICE_STATUSES)[number];
 
 export interface Invoice extends AuditFields {
   id: ID;
-  /** Resmi fatura numarasi, e-Fatura veya e-Arsiv entegrasyonuyla eslesir. */
+  /** Official number assigned by the e-Invoice / e-Archive integration. */
   number: string;
   type: 'e_invoice' | 'e_archive' | 'proforma';
   folioIds: ID[];
@@ -117,7 +115,7 @@ export interface Invoice extends AuditFields {
   balance: number;
   currency: Currency;
   status: InvoiceStatus;
-  /** Gelir Idaresine gonderim durumu. */
+  /** Submission status at the tax authority. */
   eInvoiceUuid?: string;
   eInvoiceStatus?: 'not_sent' | 'sent' | 'accepted' | 'rejected';
   note?: string;
@@ -132,14 +130,14 @@ export interface CashierShift extends AuditFields {
   openingFloat: number;
   expectedCash: number;
   countedCash?: number;
-  /** Sayim farki: kasa acigi veya fazlasi. */
+  /** Counted minus expected. Negative means the drawer is short. */
   variance?: number;
   totalsByMethod: Record<string, number>;
   status: 'open' | 'closed';
   note?: string;
 }
 
-/** Gece denetimi gunu kapatir, oda ucretlerini isler ve is gununu ilerletir. */
+/** Night audit posts room charges, closes the day and rolls the business date. */
 export interface NightAuditRun {
   id: ID;
   businessDate: DateOnly;
@@ -147,12 +145,11 @@ export interface NightAuditRun {
   completedAt?: DateTime;
   status: 'pending' | 'running' | 'completed' | 'failed';
   steps: {
-    /** Ceviri anahtari: frontdesk:nightAudit.steps.<key> */
+    /** frontdesk:nightAudit.steps.<key> */
     key: string;
     status: 'pending' | 'running' | 'done' | 'warning' | 'failed';
-    /** Ceviri anahtari: frontdesk:nightAudit.messages.<messageKey> */
+    /** frontdesk:nightAudit.messages.<messageKey> */
     messageKey?: string;
-    /** Mesaj icinde kullanilan sayi. */
     count?: number;
   }[];
   postedRoomCharges: number;

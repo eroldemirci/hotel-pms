@@ -11,8 +11,8 @@ import { formatCompact, formatMoney, formatNumber, formatPercent } from '@/lib/f
 import { Card, CardHeader } from '@/components/ui/primitives';
 
 /**
- * Grafik renkleri dogrulanmis kategorik paletten gelir ve tema degiskenleri
- * uzerinden okunur. Seri rengi her zaman seriye baglidir, siralamaya degil.
+ * Series colors come from CSS variables so they follow the theme. A series keeps
+ * its color regardless of its position in the data.
  */
 export const SERIES_COLORS = [
   'var(--c-chart-1)',
@@ -94,10 +94,6 @@ function ChartLegend({ series }: { series: SeriesDef[] }) {
     </div>
   );
 }
-
-/* -------------------------------------------------------------------------- */
-/* Grafik kabugu: baslik, gosterge ve tablo gorunumu                           */
-/* -------------------------------------------------------------------------- */
 
 export function ChartCard({
   title,
@@ -186,10 +182,6 @@ export function ChartCard({
     </Card>
   );
 }
-
-/* -------------------------------------------------------------------------- */
-/* Hazir grafik tipleri                                                        */
-/* -------------------------------------------------------------------------- */
 
 export function TrendAreaChart({
   data,
@@ -341,7 +333,7 @@ export function SharePieChart({
   nameKey: string;
   valueKey: string;
   format?: SeriesDef['format'];
-  /** Ozel renk sirasi. "Diger" gibi toplu dilimler icin notr renk vermekte kullanilir. */
+  /** Override the palette order, e.g. to give an "Other" slice a neutral color. */
   colors?: string[];
 }) {
   const palette = colors ?? SERIES_COLORS;

@@ -13,7 +13,7 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      // Gercek backend calisirken VITE_USE_MOCK=false yapip bu proxy uzerinden gidilir.
+      // Used when VITE_USE_MOCK=false.
       '/api': {
         target: process.env.VITE_PROXY_TARGET ?? 'http://localhost:4000',
         changeOrigin: true,

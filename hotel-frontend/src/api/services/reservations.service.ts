@@ -255,7 +255,7 @@ export const reservationsApi = {
         }, 300),
     ),
 
-  /** Oda tipi bazinda gunluk musaitlik. Asiri rezervasyon kontrolu bu veriye dayanir. */
+  /** Per-room-type daily availability; overbooking checks read from this. */
   availability: (from = dayIso(0), days = 30) =>
     request<AvailabilityDay[]>({ method: 'GET', url: endpoints.reservations.availability, params: { from, days } }, () =>
       mock(() => {

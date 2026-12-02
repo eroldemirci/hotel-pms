@@ -11,14 +11,13 @@ export interface Property extends AuditFields {
   timezone: string;
   currency: Currency;
   taxNumber: string;
-  checkInTime: string;  // "14:00"
-  checkOutTime: string; // "12:00"
+  checkInTime: string;
+  checkOutTime: string;
   totalRooms: number;
   phone: string;
   email: string;
-  /** Gece sonu (night audit) calistirilma saati. */
   nightAuditTime: string;
-  /** Sistemin uzerinde calistigi otel gunu — night audit ile ilerler. */
+  /** Hotel business date. Only night audit moves it forward. */
   businessDate: DateOnly;
 }
 
@@ -27,7 +26,7 @@ export type BedType = (typeof BED_TYPES)[number];
 
 export interface RoomType extends AuditFields {
   id: ID;
-  code: string;          // STD, DLX, SUP, SUIT
+  code: string;
   name: string;
   description: string;
   baseOccupancy: number;
@@ -38,7 +37,6 @@ export interface RoomType extends AuditFields {
   bedType: BedType;
   bedCount: number;
   amenities: string[];
-  /** Bu tipteki toplam oda sayisi — envanter hesabinin temeli. */
   roomCount: number;
   basePrice: number;
   imageUrl?: string;
@@ -61,7 +59,6 @@ export interface Room extends AuditFields {
   roomTypeName: string;
   status: RoomStatus;
   housekeepingStatus: HousekeepingStatus;
-  /** Su an odada konaklayan rezervasyon (varsa). */
   currentStayId?: ID;
   currentGuestName?: string;
   departureDate?: DateOnly;
@@ -77,7 +74,7 @@ export interface Room extends AuditFields {
 }
 
 export const BOARD_TYPES = ['RO', 'BB', 'HB', 'FB', 'AI', 'UAI'] as const;
-/** RO: Sadece oda · BB: Kahvalti · HB: Yarim pansiyon · FB: Tam pansiyon · AI: Her sey dahil · UAI: Ultra her sey dahil */
+/** RO room only, BB bed & breakfast, HB half board, FB full board, AI all inclusive, UAI ultra all inclusive */
 export type BoardType = (typeof BOARD_TYPES)[number];
 
 export interface RatePlan extends AuditFields {
@@ -86,11 +83,11 @@ export interface RatePlan extends AuditFields {
   name: string;
   description: string;
   boardType: BoardType;
-  /** Yuzde olarak baz fiyata uygulanan fark. Negatif deger indirim demek. */
+  /** Percent adjustment on the base rate; negative is a discount. */
   adjustmentPercent: number;
   minStay: number;
   maxStay?: number;
-  /** Rezervasyon ile giris arasinda olmasi gereken minimum gun. */
+  /** Minimum days between booking and arrival. */
   advanceBookingDays: number;
   cancellationPolicyId: ID;
   isRefundable: boolean;
@@ -102,21 +99,19 @@ export interface CancellationPolicy extends AuditFields {
   id: ID;
   name: string;
   description: string;
-  /** Girisden kac saat once ucretsiz iptal edilebilir. */
+  /** Free cancellation up to this many hours before arrival. */
   freeCancellationHours: number;
-  /** Sure gectikten sonra kesilecek ceza. */
   penaltyType: 'none' | 'first_night' | 'percent' | 'full';
   penaltyValue: number;
   isActive: boolean;
 }
 
-/** Tarih bazli fiyat ve envanter kaydi — takvim ekranini besleyen temel birim. */
+/** One cell of the rate calendar. */
 export interface RateCalendarDay {
   date: DateOnly;
   roomTypeId: ID;
   ratePlanId: ID;
   price: number;
-  /** Satisa acik oda sayisi. */
   allotment: number;
   booked: number;
   minStay: number;

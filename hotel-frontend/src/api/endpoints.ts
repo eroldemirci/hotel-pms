@@ -1,7 +1,4 @@
-/**
- * Backend ile frontend arasindaki sozlesmenin tek kaynagi.
- * Backend projesi bu dosyadaki yollari birebir karsilamalidir.
- */
+/** Every URL the backend has to serve. Keep in sync with the API. */
 export const endpoints = {
   auth: {
     login: '/auth/login',

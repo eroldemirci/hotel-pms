@@ -1,10 +1,8 @@
 /**
- * Durum kodlarinin rozet tonu burada, metin karsiliklari ise
- * src/locales/<dil>/enums.json dosyalarinda tutulur.
+ * Badge tone per status code. The text lives in locales/<lang>/enums.json.
  *
- * Kullanim:
  *   const L = useLabels();
- *   <Badge tone={L.reservationStatus.tone(row.status)}>{L.reservationStatus.label(row.status)}</Badge>
+ *   <Badge tone={L.reservationStatus.tone(s)}>{L.reservationStatus.label(s)}</Badge>
  */
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -326,10 +324,9 @@ const DICTS = {
 export type DictName = keyof typeof DICTS;
 
 export interface LabelDict<T extends string> {
-  /** Koda karsilik gelen cevrilmis metin. Bilinmeyen kod oldugu gibi dondurulur. */
+  /** Unknown codes are returned as-is rather than throwing. */
   label: (key?: string) => string;
   tone: (key?: string) => Tone;
-  /** Select ve filtre bilesenleri icin hazir secenek listesi. */
   options: { value: T; label: string }[];
   keys: T[];
 }
@@ -360,12 +357,11 @@ function bindAll(t: Translate): Labels {
   return result as Labels;
 }
 
-/** React bilesenlerinde kullanilir; dil degisiminde otomatik yeniden hesaplanir. */
 export function useLabels(): Labels {
   const { t, i18n: instance } = useTranslation('enums');
   // eslint-disable-next-line react-hooks/exhaustive-deps
   return useMemo(() => bindAll((key, options) => t(key, options) as string), [t, instance.language]);
 }
 
-/** React disinda (servis katmani, yardimci fonksiyonlar) kullanilir. */
+/** Non-React variant for services and helpers. */
 export const labels: Labels = bindAll((key, options) => i18n.t(key, { ns: 'enums', ...options }) as string);

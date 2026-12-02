@@ -39,7 +39,6 @@ export default function DashboardPage() {
   const rooms = useQuery({ queryKey: ['rooms', 'all'], queryFn: () => roomsApi.list() });
   const tasks = useQuery({ queryKey: ['hk', 'tasks', 'today'], queryFn: () => housekeepingApi.tasks() });
 
-  // Grafik serilerinin etiketleri dile bagli oldugu icin her render'da yeniden uretilir.
   const revenueSeries = useMemo(
     () =>
       withColors([
@@ -76,8 +75,8 @@ export default function DashboardPage() {
   const taskTotal = tasks.data?.length ?? 0;
 
   const panels = [
-    { key: 'arrivals', title: t('panels.todayArrivals'), icon: LogIn, data: arrivals, empty: t('panels.noArrivals'), href: '/on-buro' },
-    { key: 'departures', title: t('panels.todayDepartures'), icon: LogOut, data: departures, empty: t('panels.noDepartures'), href: '/on-buro' },
+    { key: 'arrivals', title: t('panels.todayArrivals'), icon: LogIn, data: arrivals, empty: t('panels.noArrivals'), href: '/front-desk' },
+    { key: 'departures', title: t('panels.todayDepartures'), icon: LogOut, data: departures, empty: t('panels.noDepartures'), href: '/front-desk' },
   ];
 
   return (
@@ -87,7 +86,7 @@ export default function DashboardPage() {
         description={t('description')}
         actions={
           <Link
-            to="/on-buro"
+            to="/front-desk"
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white hover:bg-brand-hover"
           >
             {t('goToDailyOperations')}
@@ -96,7 +95,6 @@ export default function DashboardPage() {
         }
       />
 
-      {/* Temel gostergeler */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard
           label={t('kpi.occupancy')}
@@ -152,7 +150,6 @@ export default function DashboardPage() {
         />
       </div>
 
-      {/* Uyarilar */}
       {alerts.data && alerts.data.length > 0 ? (
         <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {alerts.data.map((alert) => {
@@ -190,7 +187,6 @@ export default function DashboardPage() {
         </div>
       ) : null}
 
-      {/* Gelir ve doluluk grafikleri */}
       <div className="mt-5 grid gap-4 xl:grid-cols-3">
         <ChartCard
           className="xl:col-span-2"
@@ -214,7 +210,7 @@ export default function DashboardPage() {
               </div>
             ) : (
               <SharePieChart
-                // Ilk bes kanal ayri gosterilir, kalanlar tek dilimde toplanir.
+                // Top five channels, the rest folded into "Other".
                 data={[
                   ...(segments.data ?? []).slice(0, 5).map((item) => ({ name: L.bookingSource.label(item.key), value: item.revenue })),
                   ...((segments.data ?? []).length > 5
@@ -267,7 +263,6 @@ export default function DashboardPage() {
         </ChartCard>
       </div>
 
-      {/* Operasyon ozetleri */}
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card>
           <CardHeader
@@ -298,7 +293,7 @@ export default function DashboardPage() {
             icon={<Sparkles className="size-4.5" />}
             description={t('panels.todaysCleaningTasks')}
             action={
-              <Link to="/kat-hizmetleri" className="text-xs font-medium text-brand hover:underline">
+              <Link to="/housekeeping" className="text-xs font-medium text-brand hover:underline">
                 {t('common:actions.openPanel')}
               </Link>
             }
@@ -366,7 +361,6 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      {/* Bugunun giris ve cikislari */}
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {panels.map((panel) => (
           <Card key={panel.key} className="overflow-hidden">
@@ -392,7 +386,7 @@ export default function DashboardPage() {
               <ul className="divide-y divide-line">
                 {(panel.data.data ?? []).slice(0, 6).map((reservation) => (
                   <li key={reservation.id}>
-                    <Link to={`/rezervasyonlar/${reservation.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-surface-2">
+                    <Link to={`/reservations/${reservation.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-surface-2">
                       <span className="inline-flex h-9 min-w-12 items-center justify-center rounded-lg bg-surface-2 px-2 text-sm font-semibold text-ink tabular">
                         {reservation.roomStays[0].roomNumber ?? '—'}
                       </span>

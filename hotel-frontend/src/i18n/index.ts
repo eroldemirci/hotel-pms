@@ -7,10 +7,7 @@ import { DEFAULT_NAMESPACE, PRELOADED_NAMESPACES } from './namespaces';
 
 export const LANGUAGE_STORAGE_KEY = 'hpms.language';
 
-/**
- * Ceviri dosyalari Vite tarafindan ayri parcalara bolunur ve yalnizca
- * ihtiyac duyulan dil + namespace indirilir.
- */
+/** Each language/namespace pair becomes its own chunk and loads on demand. */
 const backend = resourcesToBackend(
   (language: string, namespace: string) => import(`../locales/${language}/${namespace}.json`),
 );
@@ -36,7 +33,6 @@ void i18n
     react: { useSuspense: true },
   });
 
-/** Secilen dil belge diline ve yon bilgisine yansitilir. */
 function syncDocumentLanguage(language: string) {
   document.documentElement.lang = getLanguage(language).code;
 }

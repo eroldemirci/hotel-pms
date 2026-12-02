@@ -8,7 +8,7 @@ import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* Ceviri paketleri tembel yuklendigi icin en ustte bir Suspense siniri gerekir. */}
+    {/* Translations load lazily, so the whole tree needs a Suspense boundary. */}
     <Suspense fallback={<div className="flex h-dvh items-center justify-center bg-canvas" />}>
       <AppProviders>
         <RouterProvider router={router} />

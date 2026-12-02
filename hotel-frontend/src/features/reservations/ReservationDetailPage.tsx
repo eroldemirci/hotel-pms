@@ -71,7 +71,7 @@ export default function ReservationDetailPage() {
       <PageHeader
         title={reservation.code}
         breadcrumb={
-          <Link to="/rezervasyonlar" className="inline-flex items-center gap-1 hover:text-ink">
+          <Link to="/reservations" className="inline-flex items-center gap-1 hover:text-ink">
             <ArrowLeft className="size-3.5" />
             {t('list.title')}
           </Link>
@@ -88,7 +88,7 @@ export default function ReservationDetailPage() {
               </Button>
             ) : null}
             {canCheckIn ? (
-              <Button icon={<LogIn className="size-4" />} onClick={() => navigate('/on-buro')}>
+              <Button icon={<LogIn className="size-4" />} onClick={() => navigate('/front-desk')}>
                 {t('detail.goToCheckIn')}
               </Button>
             ) : null}
@@ -207,7 +207,7 @@ export default function ReservationDetailPage() {
                 <div className="flex items-center gap-3">
                   <Avatar name={reservation.primaryGuest.fullName} size="lg" />
                   <div className="min-w-0">
-                    <Link to={`/misafirler/${reservation.primaryGuestId}`} className="font-medium text-ink hover:text-brand">
+                    <Link to={`/guests/${reservation.primaryGuestId}`} className="font-medium text-ink hover:text-brand">
                       {reservation.primaryGuest.fullName}
                     </Link>
                     <p className="text-sm text-ink-muted">{reservation.primaryGuest.nationality}</p>
@@ -265,7 +265,7 @@ export default function ReservationDetailPage() {
                   </span>
                 </div>
                 <Link
-                  to="/muhasebe/folyolar"
+                  to="/billing/folios"
                   className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line py-2 text-sm text-ink hover:bg-surface-2"
                 >
                   <Receipt className="size-4" />

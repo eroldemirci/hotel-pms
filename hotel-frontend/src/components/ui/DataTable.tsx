@@ -7,11 +7,10 @@ import { EmptyState, Skeleton } from './primitives';
 export interface Column<T> {
   key: string;
   header: ReactNode;
-  /** Hucre icerigi. Basit alanlar icin dogrudan deger dondurulur. */
   cell: (row: T, index: number) => ReactNode;
   align?: 'left' | 'right' | 'center';
   width?: string;
-  /** Dar ekranlarda gizlenecek kolonlar. */
+  /** Hide this column on narrow screens. */
   hideBelow?: 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
 }

@@ -2,10 +2,6 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn, initials, avatarTone } from '@/lib/utils';
 import type { Tone } from '@/lib/labels';
 
-/* -------------------------------------------------------------------------- */
-/* Kart                                                                        */
-/* -------------------------------------------------------------------------- */
-
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('bg-surface border border-line rounded-card shadow-soft', className)} {...props} />;
 }
@@ -40,10 +36,6 @@ export function CardHeader({
 export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('p-5', className)} {...props} />;
 }
-
-/* -------------------------------------------------------------------------- */
-/* Rozet                                                                       */
-/* -------------------------------------------------------------------------- */
 
 const TONE_CLASSES: Record<Tone, string> = {
   neutral: 'bg-surface-3 text-ink-muted',
@@ -97,10 +89,6 @@ export function StatusDot({ tone = 'neutral', className }: { tone?: Tone; classN
   return <span className={cn('inline-block size-2 rounded-full', TONE_DOTS[tone], className)} />;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Avatar                                                                      */
-/* -------------------------------------------------------------------------- */
-
 export function Avatar({ name, size = 'md', className }: { name: string; size?: 'xs' | 'sm' | 'md' | 'lg'; className?: string }) {
   const box = {
     xs: 'size-6 text-[10px]',
@@ -117,10 +105,6 @@ export function Avatar({ name, size = 'md', className }: { name: string; size?: 
     </span>
   );
 }
-
-/* -------------------------------------------------------------------------- */
-/* Ilerleme ve yukleniyor                                                      */
-/* -------------------------------------------------------------------------- */
 
 export function ProgressBar({
   value,
@@ -158,10 +142,6 @@ export function LoadingRows({ rows = 6, className }: { rows?: number; className?
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Bos durum                                                                   */
-/* -------------------------------------------------------------------------- */
-
 export function EmptyState({
   icon,
   title,
@@ -185,10 +165,6 @@ export function EmptyState({
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Bolum basligi                                                               */
-/* -------------------------------------------------------------------------- */
-
 export function PageHeader({
   title,
   description,
@@ -211,10 +187,6 @@ export function PageHeader({
     </div>
   );
 }
-
-/* -------------------------------------------------------------------------- */
-/* Etiket - deger ciftleri                                                     */
-/* -------------------------------------------------------------------------- */
 
 export function DataList({ items, columns = 2 }: { items: { label: string; value: ReactNode }[]; columns?: 1 | 2 | 3 }) {
   return (

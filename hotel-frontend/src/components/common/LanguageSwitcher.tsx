@@ -5,7 +5,6 @@ import { LANGUAGES } from '@/i18n/languages';
 import { Dropdown } from '@/components/ui/overlay';
 import { SegmentedControl } from '@/components/ui/form';
 
-/** Topbar icindeki acilir dil menusu. */
 export function LanguageSwitcher({ className }: { className?: string }) {
   const { t, i18n } = useTranslation();
   const active = LANGUAGES.find((language) => language.code === i18n.resolvedLanguage) ?? LANGUAGES[0];
@@ -54,7 +53,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   );
 }
 
-/** Giris ekrani ve ayarlar sayfasi icin yan yana dil secimi. */
+/** Inline variant for the login and settings pages. */
 export function LanguageSegmented({ className }: { className?: string }) {
   const { i18n } = useTranslation();
   const active = LANGUAGES.find((language) => language.code === i18n.resolvedLanguage)?.code ?? LANGUAGES[0].code;

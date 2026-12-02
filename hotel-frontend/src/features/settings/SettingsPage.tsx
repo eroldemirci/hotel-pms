@@ -14,7 +14,6 @@ import { Drawer, Tabs } from '@/components/ui/overlay';
 import { Button } from '@/components/ui/Button';
 import { Checkbox, Field, Input, SearchInput, Switch } from '@/components/ui/form';
 
-/** Yetki kodlarinin modul ve eylem bilesenleri; metinler settings namespace'inden gelir. */
 const PERMISSION_GROUPS = [
   'dashboard', 'reservation', 'frontdesk', 'room', 'rate', 'guest', 'housekeeping', 'maintenance',
   'pos', 'billing', 'accounting', 'hr', 'inventory', 'channel', 'report', 'settings', 'user',

@@ -11,7 +11,7 @@ export interface Guest extends AuditFields {
   email: string;
   phone: string;
   nationality: string;
-  /** TC kimlik / pasaport — KVKK geregi maskeli gosterilir, yetkiye bagli acilir. */
+  /** National ID or passport. Shown masked by default. */
   identityType: 'tc' | 'passport' | 'other';
   identityNumber: string;
   birthDate?: DateOnly;
@@ -22,7 +22,7 @@ export interface Guest extends AuditFields {
   companyId?: ID;
   loyaltyTier: LoyaltyTier;
   loyaltyPoints: number;
-  /** Misafirin tercihleri — check-in ekraninda operasyona hatirlatilir. */
+  /** Shown to the front desk at check-in. */
   preferences: string[];
   allergies?: string;
   vip: boolean;
@@ -33,7 +33,7 @@ export interface Guest extends AuditFields {
   totalNights: number;
   totalSpend: number;
   lastStayDate?: DateOnly;
-  /** KVKK acik riza kayitlari. */
+  /** KVKK (GDPR equivalent) consent records. */
   marketingConsent: boolean;
   consentUpdatedAt?: DateTime;
   avatarUrl?: string;
@@ -52,9 +52,7 @@ export interface Company extends AuditFields {
   email: string;
   phone: string;
   address: string;
-  /** Acentaya taninan komisyon orani (%). */
   commissionRate: number;
-  /** Kontratli fiyat listesi kimligi. */
   contractRatePlanId?: ID;
   creditLimit: number;
   currentBalance: number;

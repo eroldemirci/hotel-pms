@@ -14,15 +14,10 @@ const audit = { createdAt: nowIso(), updatedAt: nowIso() };
 const housekeepers = employees.filter((e) => e.departmentName === 'Kat Hizmetleri' && e.status === 'active');
 const technicians = employees.filter((e) => e.departmentName === 'Teknik Servis' && e.status === 'active');
 
-/* -------------------------------------------------------------------------- */
-/* Kat hizmetleri                                                              */
-/* -------------------------------------------------------------------------- */
-
 export const housekeepingTasks: HousekeepingTask[] = (() => {
   const list: HousekeepingTask[] = [];
   let counter = 0;
 
-  // Bugun ve dun icin gorev listesi uretilir.
   [-1, 0, 1].forEach((dayOffset) => {
     rooms.forEach((room) => {
       if (room.status === 'out_of_order') return;
@@ -93,10 +88,6 @@ export const lostAndFound: LostAndFoundItem[] = Array.from({ length: 34 }, (_, i
     ...audit,
   } satisfies LostAndFoundItem;
 });
-
-/* -------------------------------------------------------------------------- */
-/* Teknik servis                                                               */
-/* -------------------------------------------------------------------------- */
 
 export const maintenanceAssets: MaintenanceAsset[] = [
   ['Merkezi Klima Unitesi 1', 'HVAC', 'Teknik Kat', 180],
@@ -173,7 +164,7 @@ export const workOrders: WorkOrder[] = Array.from({ length: 78 }, (_, index) => 
   } satisfies WorkOrder;
 });
 
-// Odayi bloke eden acik is emirleri ilgili odanin durumunu da etkiler.
+// Open work orders that block a room take it out of order.
 workOrders
   .filter((wo) => wo.blocksRoom && !['resolved', 'closed'].includes(wo.status) && wo.roomId)
   .forEach((wo) => {
@@ -184,10 +175,6 @@ workOrders
       room.outOfOrderUntil = dayIso(rng.int(1, 7));
     }
   });
-
-/* -------------------------------------------------------------------------- */
-/* Satis noktalari                                                             */
-/* -------------------------------------------------------------------------- */
 
 export const posOutlets: PosOutlet[] = [
   { id: makeId('out', 1), code: 'REST', name: 'Akdeniz Restoran', type: 'restaurant', defaultTaxRate: 10, isActive: true, openTime: '07:00', closeTime: '23:00', ...audit },
@@ -262,10 +249,6 @@ export const posOrders: PosOrder[] = Array.from({ length: 140 }, (_, index) => {
     ...audit,
   } satisfies PosOrder;
 });
-
-/* -------------------------------------------------------------------------- */
-/* Stok ve satin alma                                                          */
-/* -------------------------------------------------------------------------- */
 
 export const warehouses: Warehouse[] = [
   { id: makeId('wh', 1), code: 'ANA', name: 'Ana Depo', responsibleName: users[10].fullName, isActive: true, ...audit },
@@ -388,7 +371,7 @@ export const purchaseOrders: PurchaseOrder[] = Array.from({ length: 46 }, (_, in
   } satisfies PurchaseOrder;
 });
 
-/* Acik adisyonlarin folyo bakiyelerine yansimasi icin kucuk bir tutarlilik adimi. */
+/* Post open POS checks to their folios so balances add up. */
 posOrders
   .filter((order) => order.chargeToFolioId && order.status === 'closed')
   .slice(0, 40)

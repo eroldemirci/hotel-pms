@@ -1,9 +1,5 @@
 import type { AuditFields, DateOnly, DateTime, ID } from './common';
 
-/* ==========================================================================
-   Kat hizmetleri (Housekeeping)
-   ========================================================================== */
-
 export const HK_TASK_TYPES = ['departure_clean', 'stayover_clean', 'deep_clean', 'turndown', 'inspection', 'linen_change'] as const;
 export type HousekeepingTaskType = (typeof HK_TASK_TYPES)[number];
 
@@ -21,7 +17,7 @@ export interface HousekeepingTask extends AuditFields {
   priority: 'low' | 'normal' | 'high' | 'urgent';
   assignedToId?: ID;
   assignedToName?: string;
-  /** Standart sure, personel yuk dengelemesi bu dakikalara gore yapilir. */
+  /** Standard minutes; used to balance workload across attendants. */
   estimatedMinutes: number;
   actualMinutes?: number;
   startedAt?: DateTime;
@@ -50,10 +46,6 @@ export interface LostAndFoundItem extends AuditFields {
   photoUrl?: string;
 }
 
-/* ==========================================================================
-   Teknik servis (Maintenance)
-   ========================================================================== */
-
 export const WORK_ORDER_STATUSES = ['open', 'assigned', 'in_progress', 'on_hold', 'resolved', 'closed'] as const;
 export type WorkOrderStatus = (typeof WORK_ORDER_STATUSES)[number];
 
@@ -68,7 +60,6 @@ export interface WorkOrder extends AuditFields {
   category: WorkOrderCategory;
   priority: 'low' | 'normal' | 'high' | 'critical';
   status: WorkOrderStatus;
-  /** Ariza odada ise oda satisa kapatilabilir. */
   roomId?: ID;
   roomNumber?: string;
   location?: string;
@@ -81,7 +72,7 @@ export interface WorkOrder extends AuditFields {
   assignedToName?: string;
   dueAt?: DateTime;
   resolvedAt?: DateTime;
-  /** Isin oda satisini engelleyip engellemedigi. */
+  /** Takes the room out of inventory while open. */
   blocksRoom: boolean;
   laborMinutes?: number;
   partsCost?: number;
@@ -99,23 +90,18 @@ export interface MaintenanceAsset extends AuditFields {
   vendor?: string;
   purchaseDate?: DateOnly;
   warrantyUntil?: DateOnly;
-  /** Periyodik bakim araligi, gun cinsinden. */
+  /** Interval in days. */
   maintenanceIntervalDays: number;
   lastMaintenanceAt?: DateOnly;
   nextMaintenanceAt?: DateOnly;
   status: 'operational' | 'needs_service' | 'under_repair' | 'retired';
 }
 
-/* ==========================================================================
-   Satis noktasi (POS) — restoran, bar, spa
-   ========================================================================== */
-
 export interface PosOutlet extends AuditFields {
   id: ID;
   code: string;
   name: string;
   type: 'restaurant' | 'bar' | 'spa' | 'minibar' | 'room_service' | 'shop';
-  /** Varsayilan KDV orani. */
   defaultTaxRate: number;
   isActive: boolean;
   openTime: string;
@@ -130,7 +116,7 @@ export interface PosProduct extends AuditFields {
   name: string;
   price: number;
   taxRate: number;
-  /** Bu urunun tuketimi hangi stok kalemini dusurur. */
+  /** Stock item consumed when this product is sold. */
   inventoryItemId?: ID;
   inventoryQtyPerUnit?: number;
   isActive: boolean;
@@ -162,7 +148,7 @@ export interface PosOrder extends AuditFields {
   taxTotal: number;
   discountTotal: number;
   grandTotal: number;
-  /** Odanin folyosuna aktarildiysa ilgili folyo. */
+  /** Set when the check was charged to a room. */
   chargeToFolioId?: ID;
   roomNumber?: string;
   guestName?: string;
@@ -170,10 +156,6 @@ export interface PosOrder extends AuditFields {
   waiterName: string;
   covers: number;
 }
-
-/* ==========================================================================
-   Stok ve satin alma
-   ========================================================================== */
 
 export interface Warehouse extends AuditFields {
   id: ID;
@@ -192,7 +174,7 @@ export interface InventoryItem extends AuditFields {
   warehouseId: ID;
   warehouseName: string;
   quantity: number;
-  /** Bu seviyenin altina dusunce otomatik satin alma talebi onerilir. */
+  /** Below this a purchase request is suggested. */
   minQuantity: number;
   maxQuantity: number;
   averageCost: number;
@@ -214,7 +196,6 @@ export interface StockMovement {
   quantity: number;
   unitCost: number;
   totalCost: number;
-  /** Cikisin nedeni: POS tuketimi, departman talebi, fire. */
   referenceType?: 'purchase_order' | 'pos_order' | 'department_request' | 'manual';
   referenceId?: ID;
   departmentName?: string;

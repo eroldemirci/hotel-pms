@@ -165,7 +165,7 @@ export default function ReservationListPage() {
               {t('common:actions.export')}
             </Button>
             <Link
-              to="/rezervasyonlar/yeni"
+              to="/reservations/new"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white hover:bg-brand-hover"
             >
               <Plus className="size-4" />
@@ -235,7 +235,7 @@ export default function ReservationListPage() {
           rows={data?.items ?? []}
           loading={isLoading}
           rowKey={(row) => row.id}
-          onRowClick={(row) => navigate(`/rezervasyonlar/${row.id}`)}
+          onRowClick={(row) => navigate(`/reservations/${row.id}`)}
           emptyTitle={t('list.emptyTitle')}
           emptyDescription={t('list.emptyDescription')}
         />

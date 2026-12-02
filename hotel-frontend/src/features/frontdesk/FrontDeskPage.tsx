@@ -26,7 +26,7 @@ function GuestCell({ reservation }: { reservation: Reservation }) {
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-2">
-        <Link to={`/rezervasyonlar/${reservation.id}`} className="truncate font-medium text-ink hover:text-brand">
+        <Link to={`/reservations/${reservation.id}`} className="truncate font-medium text-ink hover:text-brand">
           {reservation.primaryGuest.fullName}
         </Link>
         {reservation.primaryGuest.vip ? <Badge tone="gold" size="sm">VIP</Badge> : null}
@@ -39,7 +39,6 @@ function GuestCell({ reservation }: { reservation: Reservation }) {
   );
 }
 
-/** Oda atama ve giris islemi. Uygun odalar oda tipine ve durumuna gore filtrelenir. */
 function CheckInModal({
   reservation,
   onClose,
@@ -212,7 +211,7 @@ function CheckOutModal({ reservation, onClose }: { reservation: Reservation | nu
         </div>
       ) : null}
       <div className="mt-4">
-        <Link to={`/muhasebe/folyolar?folio=${reservation.folioId}`} className="inline-flex items-center gap-1.5 text-sm text-brand hover:underline">
+        <Link to={`/billing/folios?folio=${reservation.folioId}`} className="inline-flex items-center gap-1.5 text-sm text-brand hover:underline">
           <Wallet className="size-4" />
           {t('checkOut.openFolio')}
         </Link>
@@ -343,7 +342,7 @@ export default function FrontDeskPage() {
         description={t('daily.description')}
         actions={
           <Link
-            to="/rezervasyonlar/yeni"
+            to="/reservations/new"
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white hover:bg-brand-hover"
           >
             <DoorOpen className="size-4" />

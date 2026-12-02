@@ -1,7 +1,4 @@
-/**
- * Ceviri dosyalari modul bazinda ayrilir. Her namespace src/locales/<dil>/<namespace>.json
- * dosyasina karsilik gelir ve ilgili sayfa acildiginda tembel yuklenir.
- */
+/** One namespace per module, mapped to src/locales/<lang>/<namespace>.json. */
 export const NAMESPACES = [
   'common',
   'nav',
@@ -27,6 +24,6 @@ export const NAMESPACES = [
 
 export type Namespace = (typeof NAMESPACES)[number];
 
-/** Uygulama acilisinda hazir bulunmasi gereken namespace'ler. */
+/** Loaded up front; everything else is fetched when a page needs it. */
 export const DEFAULT_NAMESPACE = 'common';
 export const PRELOADED_NAMESPACES: Namespace[] = ['common', 'nav', 'enums'];

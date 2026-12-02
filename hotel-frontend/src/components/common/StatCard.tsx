@@ -33,9 +33,9 @@ export function StatCard({
   value: ReactNode;
   hint?: ReactNode;
   icon?: ReactNode;
-  /** Yuzde olarak degisim. Gecen doneme gore farki gosterir. */
+  /** Percent change vs. the previous period. */
   delta?: number;
-  /** Artisin iyi mi kotu mu oldugunu belirler. Iptal sayisinda artis kotudur. */
+  /** Whether an increase is good news. Not true for cancellations. */
   deltaGood?: boolean;
   loading?: boolean;
   accent?: 'brand' | 'gold' | 'info' | 'success' | 'warning' | 'danger';

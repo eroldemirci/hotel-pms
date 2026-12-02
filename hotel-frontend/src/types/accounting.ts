@@ -3,7 +3,7 @@ import type { AuditFields, Currency, DateOnly, DateTime, ID } from './common';
 export const ACCOUNT_TYPES = ['asset', 'liability', 'equity', 'revenue', 'expense'] as const;
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
 
-/** Tek duzen hesap planina uyumlu hesap kaydi. */
+/** Account in the Turkish uniform chart of accounts. */
 export interface Account extends AuditFields {
   id: ID;
   code: string;
@@ -11,7 +11,7 @@ export interface Account extends AuditFields {
   type: AccountType;
   parentId?: ID;
   level: number;
-  /** Bu hesaba dogrudan fis kesilebilir mi, yoksa sadece gruplama amacli mi. */
+  /** False for grouping accounts that can't be posted to directly. */
   isPostable: boolean;
   currency: Currency;
   debitTotal: number;
@@ -34,18 +34,16 @@ export interface JournalLine {
 
 export interface JournalEntry extends AuditFields {
   id: ID;
-  /** Yevmiye fis numarasi. */
   number: string;
   date: DateOnly;
   period: string;
   description: string;
-  /** Fisin kaynagi: gece denetimi, tahsilat, satin alma veya elle girilmis. */
   sourceType: 'night_audit' | 'payment' | 'invoice' | 'purchase' | 'payroll' | 'manual' | 'expense';
   sourceId?: ID;
   lines: JournalLine[];
   debitTotal: number;
   creditTotal: number;
-  /** Dengede olmayan fis muhasebelesemez. */
+  /** An unbalanced entry can't be posted. */
   isBalanced: boolean;
   status: 'draft' | 'posted' | 'reversed';
   postedAt?: DateTime;
@@ -100,7 +98,7 @@ export interface BankAccount extends AuditFields {
   isActive: boolean;
 }
 
-/** Muhasebe donemi. Kapali donemde geriye donuk fis kesilemez. */
+/** Closed periods reject back-dated entries. */
 export interface AccountingPeriod {
   id: ID;
   year: number;
@@ -125,13 +123,12 @@ export interface TrialBalanceRow {
   closingBalance: number;
 }
 
-/** Gelir tablosu satiri, departman kirilimli. */
 export interface IncomeStatementRow {
   section: 'revenue' | 'cost_of_sales' | 'operating_expense' | 'other';
-  /** Sabit departmanlar icin ceviri anahtari (accounting:departments.<key>). */
+  /** accounting:departments.<key> */
   departmentKey?: string;
   departmentName: string;
-  /** Sabit satirlar icin ceviri anahtari (accounting:incomeLines.<key>). Dinamik kategorilerde bos kalir. */
+  /** accounting:incomeLines.<key>; empty for user-defined categories. */
   labelKey?: string;
   label: string;
   currentPeriod: number;

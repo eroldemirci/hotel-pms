@@ -1,8 +1,6 @@
 /**
- * Ceviri dosyalari arasindaki anahtar farklarini raporlar.
- * Kaynak dil Turkce'dir; diger diller ona gore karsilastirilir.
- *
- * Kullanim: npm run i18n:check
+ * Compares every locale against the source language and exits 1 on drift.
+ * Usage: npm run i18n:check
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -12,7 +10,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const localesDir = join(root, 'src', 'locales');
 const SOURCE = 'tr';
 
-/** Ic ice nesneyi "a.b.c" duz anahtar listesine cevirir. */
 function flatten(value, prefix = '', out = new Set()) {
   for (const [key, child] of Object.entries(value)) {
     const path = prefix ? `${prefix}.${key}` : key;
@@ -22,7 +19,7 @@ function flatten(value, prefix = '', out = new Set()) {
   return out;
 }
 
-/** i18next cogul son ekleri (key_one, key_other) tek anahtara indirgenir. */
+/** Treat key_one / key_other as one key; languages differ in plural forms. */
 function normalize(keys) {
   return new Set([...keys].map((key) => key.replace(/_(zero|one|two|few|many|other)$/, '')));
 }
@@ -40,7 +37,7 @@ for (const namespace of namespaces) {
     try {
       target = normalize(flatten(JSON.parse(readFileSync(join(localesDir, language, namespace), 'utf8'))));
     } catch {
-      console.error(`[EKSIK DOSYA] ${language}/${namespace}`);
+      console.error(`[missing file] ${language}/${namespace}`);
       problems += 1;
       continue;
     }
@@ -48,15 +45,15 @@ for (const namespace of namespaces) {
     const missing = [...source].filter((key) => !target.has(key));
     const extra = [...target].filter((key) => !source.has(key));
 
-    for (const key of missing) console.error(`[EKSIK] ${language}/${namespace}: ${key}`);
-    for (const key of extra) console.error(`[FAZLA] ${language}/${namespace}: ${key}`);
+    for (const key of missing) console.error(`[missing] ${language}/${namespace}: ${key}`);
+    for (const key of extra) console.error(`[extra] ${language}/${namespace}: ${key}`);
     problems += missing.length + extra.length;
   }
 }
 
 if (problems > 0) {
-  console.error(`\n${problems} ceviri sorunu bulundu.`);
+  console.error(`\n${problems} locale issue(s) found.`);
   process.exit(1);
 }
 
-console.log(`Tum ceviri dosyalari tutarli (${namespaces.length} namespace x ${languages.length + 1} dil).`);
+console.log(`Locales in sync (${namespaces.length} namespaces x ${languages.length + 1} languages).`);

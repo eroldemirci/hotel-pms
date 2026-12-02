@@ -8,10 +8,7 @@ import * as financeSeed from './seed.finance';
 import * as hrSeed from './seed.hr';
 import * as miscSeed from './seed.misc';
 
-/**
- * Fiyat ve musaitlik takvimi. Bugunden itibaren 120 gun icin,
- * her oda tipi ve her fiyat plani kombinasyonu uretilir.
- */
+/** Rate/availability grid: every room type x rate plan for the next 120 days. */
 function buildRateCalendar(): RateCalendarDay[] {
   const list: RateCalendarDay[] = [];
   for (let offset = -7; offset <= 120; offset += 1) {

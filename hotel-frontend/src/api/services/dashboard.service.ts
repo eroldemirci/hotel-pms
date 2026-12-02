@@ -11,7 +11,6 @@ import { mock } from './core';
 const ACTIVE_STATUSES = ['confirmed', 'checked_in', 'checked_out', 'option'];
 const round = (value: number) => Math.round(value * 100) / 100;
 
-/** Belirli bir gun icin temel otel gostergelerini rezervasyonlardan hesaplar. */
 export function computeKpi(date: string): KpiSnapshot {
   const outOfOrder = db.rooms.filter((room) => room.status === 'out_of_order').length;
   const roomsAvailable = db.rooms.length - outOfOrder;
@@ -139,7 +138,7 @@ export const dashboardApi = {
         for (let offset = 0; offset < days; offset += 1) {
           const date = dayIso(offset);
           const kpi = computeKpi(date);
-          // Tahmin, mevcut rezervasyonlara tarihsel pickup oranindaki artis eklenerek olusur.
+          // Forecast = on-the-books + historical pickup for the remaining lead time.
           const pickupFactor = 1 + Math.min(0.42, offset * 0.012);
           const forecastRooms = Math.min(kpi.roomsAvailable, Math.round(kpi.roomsSold * pickupFactor));
           rows.push({
@@ -225,7 +224,7 @@ export const dashboardApi = {
             count: unassignedArrivals,
             moduleKey: 'sections.frontDesk',
             createdAt: now,
-            actionHref: '/on-buro',
+            actionHref: '/front-desk',
           });
         }
 
@@ -238,7 +237,7 @@ export const dashboardApi = {
             count: dirtyRooms,
             moduleKey: 'sections.housekeeping',
             createdAt: now,
-            actionHref: '/kat-hizmetleri',
+            actionHref: '/housekeeping',
           });
         }
 
@@ -253,7 +252,7 @@ export const dashboardApi = {
             count: criticalWorkOrders,
             moduleKey: 'sections.maintenance',
             createdAt: now,
-            actionHref: '/teknik-servis',
+            actionHref: '/maintenance',
           });
         }
 
@@ -266,7 +265,7 @@ export const dashboardApi = {
             count: highBalance,
             moduleKey: 'sections.accounting',
             createdAt: now,
-            actionHref: '/muhasebe/folyolar',
+            actionHref: '/billing/folios',
           });
         }
 
@@ -279,7 +278,7 @@ export const dashboardApi = {
             count: pendingLeaves,
             moduleKey: 'sections.hr',
             createdAt: now,
-            actionHref: '/personel/izinler',
+            actionHref: '/staff/leave',
           });
         }
 
@@ -292,7 +291,7 @@ export const dashboardApi = {
             count: lowStock,
             moduleKey: 'sections.inventory',
             createdAt: now,
-            actionHref: '/stok',
+            actionHref: '/inventory',
           });
         }
 
@@ -305,7 +304,7 @@ export const dashboardApi = {
             count: channelErrors,
             moduleKey: 'sections.channels',
             createdAt: now,
-            actionHref: '/kanallar',
+            actionHref: '/channels',
           });
         }
 

@@ -6,7 +6,6 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
 export function AppShell() {
-  // Menu rozetleri operasyonun anlik durumunu yansitir.
   const badges = useMemo(
     () => ({
       openWorkOrders: db.workOrders.filter((wo) => ['open', 'assigned', 'in_progress'].includes(wo.status)).length,

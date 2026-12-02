@@ -56,11 +56,10 @@ function RequireAuth() {
       </div>
     );
   }
-  if (status === 'anonymous') return <Navigate to="/giris" replace />;
+  if (status === 'anonymous') return <Navigate to="/login" replace />;
   return <AppShell />;
 }
 
-/** Izin kontrolu. Yetkisi olmayan kullaniciya bos ekran yerine aciklayici mesaj gosterilir. */
 function RequirePermission({ permission }: { permission: Permission }) {
   const { t } = useTranslation('common');
   const can = useAuth((state) => state.can);
@@ -76,14 +75,13 @@ function RequirePermission({ permission }: { permission: Permission }) {
   return <Outlet />;
 }
 
-/** Bulunamayan adresler icin ceviri destekli bos durum. */
 function NotFound() {
   const { t } = useTranslation('common');
   return <EmptyState title={t('states.notFound')} description={t('states.notFoundDescription')} />;
 }
 
 export const router = createBrowserRouter([
-  { path: '/giris', element: <LoginPage /> },
+  { path: '/login', element: <LoginPage /> },
   {
     path: '/',
     element: <RequireAuth />,
@@ -93,74 +91,74 @@ export const router = createBrowserRouter([
       {
         element: <RequirePermission permission="frontdesk:checkin" />,
         children: [
-          { path: 'on-buro', element: <FrontDeskPage /> },
-          { path: 'on-buro/oda-plani', element: <RoomRackPage /> },
-          { path: 'on-buro/gece-denetimi', element: <NightAuditPage /> },
+          { path: 'front-desk', element: <FrontDeskPage /> },
+          { path: 'front-desk/room-rack', element: <RoomRackPage /> },
+          { path: 'front-desk/night-audit', element: <NightAuditPage /> },
         ],
       },
 
       {
         element: <RequirePermission permission="reservation:view" />,
         children: [
-          { path: 'rezervasyonlar', element: <ReservationListPage /> },
-          { path: 'rezervasyonlar/takvim', element: <TapeChartPage /> },
-          { path: 'rezervasyonlar/yeni', element: <NewReservationPage /> },
-          { path: 'rezervasyonlar/:id', element: <ReservationDetailPage /> },
+          { path: 'reservations', element: <ReservationListPage /> },
+          { path: 'reservations/tape-chart', element: <TapeChartPage /> },
+          { path: 'reservations/new', element: <NewReservationPage /> },
+          { path: 'reservations/:id', element: <ReservationDetailPage /> },
         ],
       },
 
-      { element: <RequirePermission permission="room:view" />, children: [{ path: 'odalar', element: <RoomsPage /> }] },
-      { element: <RequirePermission permission="rate:view" />, children: [{ path: 'fiyatlar', element: <RatesPage /> }] },
+      { element: <RequirePermission permission="room:view" />, children: [{ path: 'rooms', element: <RoomsPage /> }] },
+      { element: <RequirePermission permission="rate:view" />, children: [{ path: 'rates', element: <RatesPage /> }] },
 
       {
         element: <RequirePermission permission="guest:view" />,
         children: [
-          { path: 'misafirler', element: <GuestListPage /> },
-          { path: 'misafirler/:id', element: <GuestDetailPage /> },
-          { path: 'firmalar', element: <CompaniesPage /> },
+          { path: 'guests', element: <GuestListPage /> },
+          { path: 'guests/:id', element: <GuestDetailPage /> },
+          { path: 'companies', element: <CompaniesPage /> },
         ],
       },
 
-      { element: <RequirePermission permission="housekeeping:view" />, children: [{ path: 'kat-hizmetleri', element: <HousekeepingPage /> }] },
-      { element: <RequirePermission permission="maintenance:view" />, children: [{ path: 'teknik-servis', element: <MaintenancePage /> }] },
-      { element: <RequirePermission permission="pos:view" />, children: [{ path: 'satis-noktalari', element: <PosPage /> }] },
+      { element: <RequirePermission permission="housekeeping:view" />, children: [{ path: 'housekeeping', element: <HousekeepingPage /> }] },
+      { element: <RequirePermission permission="maintenance:view" />, children: [{ path: 'maintenance', element: <MaintenancePage /> }] },
+      { element: <RequirePermission permission="pos:view" />, children: [{ path: 'pos', element: <PosPage /> }] },
 
       {
         element: <RequirePermission permission="billing:view" />,
         children: [
-          { path: 'muhasebe/folyolar', element: <FoliosPage /> },
-          { path: 'muhasebe/tahsilatlar', element: <PaymentsPage /> },
-          { path: 'muhasebe/faturalar', element: <InvoicesPage /> },
-          { path: 'muhasebe/kasa', element: <CashierPage /> },
+          { path: 'billing/folios', element: <FoliosPage /> },
+          { path: 'billing/payments', element: <PaymentsPage /> },
+          { path: 'billing/invoices', element: <InvoicesPage /> },
+          { path: 'billing/cashier', element: <CashierPage /> },
         ],
       },
 
       {
         element: <RequirePermission permission="accounting:view" />,
         children: [
-          { path: 'muhasebe/yevmiye', element: <JournalPage /> },
-          { path: 'muhasebe/giderler', element: <ExpensesPage /> },
-          { path: 'muhasebe/hesap-plani', element: <ChartOfAccountsPage /> },
-          { path: 'muhasebe/mali-tablolar', element: <FinancialStatementsPage /> },
+          { path: 'accounting/journal', element: <JournalPage /> },
+          { path: 'accounting/expenses', element: <ExpensesPage /> },
+          { path: 'accounting/chart-of-accounts', element: <ChartOfAccountsPage /> },
+          { path: 'accounting/statements', element: <FinancialStatementsPage /> },
         ],
       },
 
       {
         element: <RequirePermission permission="hr:view" />,
         children: [
-          { path: 'personel', element: <EmployeesPage /> },
-          { path: 'personel/vardiyalar', element: <ShiftsPage /> },
-          { path: 'personel/puantaj', element: <AttendancePage /> },
-          { path: 'personel/izinler', element: <LeavesPage /> },
-          { path: 'personel/bordro', element: <PayrollPage /> },
-          { path: 'personel/gelisim', element: <DevelopmentPage /> },
+          { path: 'staff', element: <EmployeesPage /> },
+          { path: 'staff/shifts', element: <ShiftsPage /> },
+          { path: 'staff/attendance', element: <AttendancePage /> },
+          { path: 'staff/leave', element: <LeavesPage /> },
+          { path: 'staff/payroll', element: <PayrollPage /> },
+          { path: 'staff/development', element: <DevelopmentPage /> },
         ],
       },
 
-      { element: <RequirePermission permission="inventory:view" />, children: [{ path: 'stok', element: <InventoryPage /> }] },
-      { element: <RequirePermission permission="channel:view" />, children: [{ path: 'kanallar', element: <ChannelsPage /> }] },
-      { element: <RequirePermission permission="report:view" />, children: [{ path: 'raporlar', element: <ReportsPage /> }] },
-      { element: <RequirePermission permission="settings:view" />, children: [{ path: 'ayarlar', element: <SettingsPage /> }] },
+      { element: <RequirePermission permission="inventory:view" />, children: [{ path: 'inventory', element: <InventoryPage /> }] },
+      { element: <RequirePermission permission="channel:view" />, children: [{ path: 'channels', element: <ChannelsPage /> }] },
+      { element: <RequirePermission permission="report:view" />, children: [{ path: 'reports', element: <ReportsPage /> }] },
+      { element: <RequirePermission permission="settings:view" />, children: [{ path: 'settings', element: <SettingsPage /> }] },
 
       { path: '*', element: <NotFound /> },
     ],

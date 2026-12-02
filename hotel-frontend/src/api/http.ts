@@ -3,10 +3,7 @@ import type { ApiError } from '@/types';
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
 
-/**
- * Mock modu. `.env` icinde VITE_USE_MOCK=false yapildiginda tum servisler
- * gercek HTTP istegine duser. Backend hazir oldugunda tek degisiklik budur.
- */
+/** Set VITE_USE_MOCK=false to hit the real API. */
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false';
 
 const TOKEN_KEY = 'hpms.access_token';
@@ -34,7 +31,7 @@ export const http = axios.create({
 http.interceptors.request.use((config) => {
   const token = tokenStore.get();
   if (token) config.headers.Authorization = `Bearer ${token}`;
-  // Cok otelli kurulumda aktif otel kimligi her istekte tasinir.
+  // Multi-property setups scope every request to the active hotel.
   const propertyId = localStorage.getItem('hpms.property_id');
   if (propertyId) config.headers['X-Property-Id'] = propertyId;
   return config;
@@ -58,7 +55,7 @@ http.interceptors.response.use(
   async (error: AxiosError<{ code?: string; message?: string; details?: Record<string, string[]> }>) => {
     const original = error.config as (AxiosRequestConfig & { _retried?: boolean }) | undefined;
 
-    // 401 alindiginda bir kez token yenilenip istek tekrarlanir.
+    // Refresh once on 401, then replay. Concurrent 401s share one refresh.
     if (error.response?.status === 401 && original && !original._retried) {
       original._retried = true;
       try {
@@ -77,7 +74,7 @@ http.interceptors.response.use(
     const normalized: ApiError = {
       status: error.response?.status ?? 0,
       code: error.response?.data?.code ?? 'network_error',
-      message: error.response?.data?.message ?? 'Sunucuya ulasilamadi. Lutfen tekrar deneyin.',
+      message: error.response?.data?.message ?? error.message,
       details: error.response?.data?.details,
     };
     return Promise.reject(normalized);
@@ -85,8 +82,8 @@ http.interceptors.response.use(
 );
 
 /**
- * Servis katmaninin tek giris noktasi. Mock modda `mockFn` calisir,
- * gercek modda ayni imza ile HTTP istegi yapilir.
+ * All service calls go through here. In mock mode `mockFn` runs instead of the
+ * request, which keeps the mock and the real call on the same signature.
  */
 export async function request<T>(config: AxiosRequestConfig, mockFn?: () => Promise<T> | T): Promise<T> {
   if (USE_MOCK && mockFn) {

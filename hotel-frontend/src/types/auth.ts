@@ -1,8 +1,8 @@
 import type { AuditFields, DateTime, ID } from './common';
 
 /**
- * Izinler "modul:eylem" formatinda. Backend'de ayni string listesi kullanilir,
- * JWT icinde degil; /auth/me cevabinda doner (token boyutunu sisirmemek icin).
+ * "module:action" strings. Returned by /auth/me rather than embedded in the JWT
+ * to keep the token small.
  */
 export const PERMISSIONS = [
   'dashboard:view',

@@ -24,7 +24,7 @@ interface SearchHit {
   to: string;
 }
 
-/** Tum modullerde ortak arama. Rezervasyon, misafir, oda ve personel kayitlarini tarar. */
+/** Global search across reservations, guests, rooms and staff. */
 function useGlobalSearch(term: string): SearchHit[] {
   const { t, i18n } = useTranslation();
 
@@ -42,7 +42,7 @@ function useGlobalSearch(term: string): SearchHit[] {
           group: t('topbar.groups.reservation'),
           title: `${r.code} — ${r.primaryGuest.fullName}`,
           subtitle: `${formatDate(r.checkIn)} - ${formatDate(r.checkOut)}`,
-          to: `/rezervasyonlar/${r.id}`,
+          to: `/reservations/${r.id}`,
         }),
       );
 
@@ -50,7 +50,7 @@ function useGlobalSearch(term: string): SearchHit[] {
       .filter((g) => lower(`${g.fullName} ${g.email} ${g.phone}`).includes(query))
       .slice(0, 5)
       .forEach((g) =>
-        hits.push({ id: g.id, group: t('topbar.groups.guest'), title: g.fullName, subtitle: g.email, to: `/misafirler/${g.id}` }),
+        hits.push({ id: g.id, group: t('topbar.groups.guest'), title: g.fullName, subtitle: g.email, to: `/guests/${g.id}` }),
       );
 
     db.rooms
@@ -62,7 +62,7 @@ function useGlobalSearch(term: string): SearchHit[] {
           group: t('topbar.groups.room'),
           title: `${t('fields.room')} ${r.number}`,
           subtitle: r.roomTypeName,
-          to: '/odalar',
+          to: '/rooms',
         }),
       );
 
@@ -70,7 +70,7 @@ function useGlobalSearch(term: string): SearchHit[] {
       .filter((e) => lower(`${e.fullName} ${e.code} ${e.positionTitle}`).includes(query))
       .slice(0, 4)
       .forEach((e) =>
-        hits.push({ id: e.id, group: t('topbar.groups.employee'), title: e.fullName, subtitle: e.positionTitle, to: '/personel' }),
+        hits.push({ id: e.id, group: t('topbar.groups.employee'), title: e.fullName, subtitle: e.positionTitle, to: '/staff' }),
       );
 
     return hits;
@@ -257,7 +257,7 @@ export function Topbar() {
               <DropdownItem
                 icon={<UserCog className="size-4" />}
                 onClick={() => {
-                  navigate('/ayarlar');
+                  navigate('/settings');
                   close();
                 }}
               >

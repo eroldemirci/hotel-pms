@@ -9,7 +9,7 @@ function readTheme(): Theme {
     const stored = localStorage.getItem(THEME_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
   } catch {
-    /* gizli sekmede erisim engellenebilir */
+    /* storage can throw in private mode */
   }
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
@@ -19,7 +19,7 @@ function applyTheme(theme: Theme) {
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
-    /* yoksayilir */
+    /* ignore */
   }
 }
 
@@ -51,7 +51,6 @@ export const useUi = create<UiState>((set, get) => ({
   setCommandOpen: (value) => set({ commandOpen: value }),
 }));
 
-/** Uygulama acilisinda tema tercihi uygulanir. */
 export function initTheme() {
   const theme = readTheme();
   applyTheme(theme);

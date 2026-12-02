@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/Button';
 import { Checkbox, Field, Input } from '@/components/ui/form';
 import { LanguageSegmented } from '@/components/common/LanguageSwitcher';
 
-/** Demo rolleri; e-posta adresleri sabit veri, rol adlari ceviriden gelir. */
 const DEMO_ACCOUNTS = [
   { key: 'generalManager', email: 'selin.aydin@kestrelbay.example' },
   { key: 'frontOfficeManager', email: 'kerem.dogan@kestrelbay.example' },
@@ -35,7 +34,7 @@ export default function LoginPage() {
       await login({ email, password, remember });
       toast.success(t('loginSuccess'));
     } catch {
-      /* hata mesaji store uzerinden gosteriliyor */
+      /* error is surfaced through the auth store */
     }
   };
 
@@ -47,7 +46,6 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-2">
-      {/* Tanitim paneli */}
       <div className="relative hidden overflow-hidden bg-sidebar p-12 lg:flex lg:flex-col lg:justify-between">
         <div
           className="absolute inset-0 opacity-25"
@@ -75,7 +73,6 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Giris formu */}
       <div className="flex min-h-dvh items-center justify-center bg-canvas px-4 py-10">
         <div className="w-full max-w-sm">
           <div className="mb-6 flex items-center justify-between">

@@ -10,7 +10,7 @@ export function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** Deterministik kimlik uretimi, mock veriyi her acilista ayni tutar. */
+/** Deterministic so ids stay stable across reloads. */
 export function makeId(prefix: string, index: number) {
   return `${prefix}-${String(index).padStart(4, '0')}`;
 }
@@ -46,7 +46,6 @@ export function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
 
-/** Sayfalama ve arama icin ortak yardimci, mock servislerde tekrar yazmamak icin. */
 export function paginate<T>(items: T[], page = 1, pageSize = 20) {
   const total = items.length;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
@@ -60,7 +59,6 @@ export function paginate<T>(items: T[], page = 1, pageSize = 20) {
   };
 }
 
-/** Aktif dile gore kucuk harf karsilastirmasi yapar (Turkce I/i ozel durumu dahil). */
 export function matchesSearch(haystack: (string | undefined)[], needle?: string) {
   if (!needle?.trim()) return true;
   const q = lower(needle.trim());
@@ -76,7 +74,6 @@ export function initials(name: string) {
     .join('');
 }
 
-/** Ad soyaddan sabit bir avatar rengi uretir. */
 export function avatarTone(name: string) {
   const tones = [
     'bg-brand-soft text-brand-ink',

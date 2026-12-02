@@ -16,13 +16,13 @@ export type BookingSource = (typeof BOOKING_SOURCES)[number];
 export const PAYMENT_TYPES = ['prepaid', 'pay_at_hotel', 'city_ledger', 'deposit'] as const;
 export type PaymentType = (typeof PAYMENT_TYPES)[number];
 
-/** Rezervasyona bagli tek bir oda konaklamasi. Bir rezervasyonda birden fazla olabilir. */
+/** One room within a reservation. Group bookings have several. */
 export interface RoomStay {
   id: ID;
   reservationId: ID;
   roomTypeId: ID;
   roomTypeName: string;
-  /** Oda atamasi check-in oncesine kadar bos kalabilir. */
+  /** Usually unassigned until check-in. */
   roomId?: ID;
   roomNumber?: string;
   ratePlanId: ID;
@@ -34,7 +34,7 @@ export interface RoomStay {
   adults: number;
   children: number;
   childAges: number[];
-  /** Gece bazinda fiyat dokumu, fiyat degisikliklerinin izini tutar. */
+  /** Nightly breakdown, so a mid-stay rate change stays traceable. */
   nightlyRates: { date: DateOnly; price: number }[];
   roomTotal: number;
   primaryGuestId: ID;
@@ -48,11 +48,11 @@ export interface RoomStay {
 
 export interface Reservation extends AuditFields {
   id: ID;
-  /** Insan tarafindan okunan rezervasyon numarasi: RSV-2026-00123 */
+  /** Human-facing number, e.g. RSV-2026-00123 */
   code: string;
   status: ReservationStatus;
   source: BookingSource;
-  /** OTA kanalindan gelen rezervasyonun kanaldaki numarasi. */
+  /** Booking reference on the OTA's side. */
   externalRef?: string;
   companyId?: ID;
   companyName?: string;
@@ -81,10 +81,9 @@ export interface Reservation extends AuditFields {
   balance: number;
   currency: string;
   paymentType: PaymentType;
-  /** Garanti icin alinan kart bilgisi tokenize saklanir, ham kart numarasi asla tutulmaz. */
+  /** Tokenized guarantee card. The PAN is never stored. */
   guaranteeCardToken?: string;
   cancellationPolicyId: ID;
-  /** Iptal edilirse kesilecek tutar, politikadan hesaplanir. */
   cancellationFee?: number;
   cancelledAt?: DateTime;
   cancellationReason?: string;
@@ -97,7 +96,7 @@ export interface Reservation extends AuditFields {
   groupName?: string;
 }
 
-/** Takvim (tape chart) ekraninda tek bir cubugu temsil eder. */
+/** One bar on the tape chart. */
 export interface TapeChartBar {
   stayId: ID;
   reservationId: ID;

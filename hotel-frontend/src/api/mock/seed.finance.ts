@@ -9,10 +9,6 @@ import { suppliers } from './seed.operations';
 
 const audit = { createdAt: nowIso(), updatedAt: nowIso() };
 
-/* -------------------------------------------------------------------------- */
-/* Hesap plani                                                                 */
-/* -------------------------------------------------------------------------- */
-
 const ACCOUNT_SEED: [string, string, Account['type'], number, boolean][] = [
   ['100', 'Kasa', 'asset', 1, false],
   ['100.01', 'TL Kasasi', 'asset', 2, true],
@@ -81,10 +77,6 @@ export const accounts: Account[] = ACCOUNT_SEED.map(([code, name, type, level, i
 const postable = accounts.filter((a) => a.isPostable);
 const accountByCode = (code: string) => accounts.find((a) => a.code === code)!;
 
-/* -------------------------------------------------------------------------- */
-/* Masraf merkezleri ve banka hesaplari                                        */
-/* -------------------------------------------------------------------------- */
-
 export const costCenters: CostCenter[] = departments.map((department, index) => {
   const budget = money(rng.int(200, 1400) * 1000);
   return {
@@ -105,10 +97,6 @@ export const bankAccounts: BankAccount[] = [
   { id: makeId('bank', 2), name: 'Doviz Hesabi', bankName: 'Garanti BBVA', iban: 'TR120006200119000006672315', currency: 'EUR', balance: money(186_400), accountId: accountByCode('102.02').id, isActive: true, ...audit },
   { id: makeId('bank', 3), name: 'POS Tahsilat Hesabi', bankName: 'Yapi Kredi', iban: 'TR980006701000000012345678', currency: 'TRY', balance: money(1_245_000), accountId: accountByCode('108').id, isActive: true, ...audit },
 ];
-
-/* -------------------------------------------------------------------------- */
-/* Giderler                                                                    */
-/* -------------------------------------------------------------------------- */
 
 export const expenses: Expense[] = Array.from({ length: 128 }, (_, index) => {
   const supplier = rng.bool(0.82) ? rng.pick(suppliers) : undefined;
@@ -144,10 +132,6 @@ export const expenses: Expense[] = Array.from({ length: 128 }, (_, index) => {
     ...audit,
   } satisfies Expense;
 });
-
-/* -------------------------------------------------------------------------- */
-/* Yevmiye fisleri                                                             */
-/* -------------------------------------------------------------------------- */
 
 const JOURNAL_TEMPLATES: [JournalEntry['sourceType'], string, [string, string][]][] = [
   ['night_audit', 'Gunluk oda geliri tahakkuku', [['120.01', 'debit'], ['600.01', 'credit'], ['360.01', 'credit']]],
@@ -222,10 +206,6 @@ export const journalEntries: JournalEntry[] = Array.from({ length: 160 }, (_, in
     ...audit,
   } satisfies JournalEntry;
 });
-
-/* -------------------------------------------------------------------------- */
-/* Muhasebe donemleri                                                          */
-/* -------------------------------------------------------------------------- */
 
 export const accountingPeriods: AccountingPeriod[] = Array.from({ length: 12 }, (_, index) => {
   const date = new Date(TODAY.getFullYear(), TODAY.getMonth() - (11 - index), 1);

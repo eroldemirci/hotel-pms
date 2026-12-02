@@ -31,7 +31,7 @@ export default function GuestDetailPage() {
       key: 'code',
       header: t('reservations:columns.reservation'),
       cell: (row) => (
-        <Link to={`/rezervasyonlar/${row.id}`} className="font-medium text-ink hover:text-brand">
+        <Link to={`/reservations/${row.id}`} className="font-medium text-ink hover:text-brand">
           {row.code}
         </Link>
       ),
@@ -61,7 +61,7 @@ export default function GuestDetailPage() {
       <PageHeader
         title={guest.fullName}
         breadcrumb={
-          <Link to="/misafirler" className="inline-flex items-center gap-1 hover:text-ink">
+          <Link to="/guests" className="inline-flex items-center gap-1 hover:text-ink">
             <ArrowLeft className="size-3.5" />
             {t('list.title')}
           </Link>

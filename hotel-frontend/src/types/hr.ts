@@ -30,12 +30,10 @@ export type EmployeeStatus = (typeof EMPLOYEE_STATUSES)[number];
 
 export interface Employee extends AuditFields {
   id: ID;
-  /** Sicil numarasi. */
   code: string;
   firstName: string;
   lastName: string;
   fullName: string;
-  /** TC kimlik numarasi, yetkiye bagli maskelenerek gosterilir. */
   identityNumber: string;
   birthDate: DateOnly;
   gender: 'female' | 'male' | 'other';
@@ -55,11 +53,10 @@ export interface Employee extends AuditFields {
   status: EmployeeStatus;
   hireDate: DateOnly;
   terminationDate?: DateOnly;
-  /** Brut aylik ucret. */
+  /** Gross monthly salary. */
   grossSalary: number;
   netSalary: number;
   iban: string;
-  /** Sosyal guvenlik sicil numarasi. */
   sgkNumber: string;
   annualLeaveEntitlement: number;
   annualLeaveUsed: number;
@@ -130,7 +127,7 @@ export interface LeaveRequest extends AuditFields {
   approverName?: string;
   decidedAt?: DateTime;
   decisionNote?: string;
-  /** Yerine bakacak personel, operasyonun aksamamasi icin. */
+  /** Who covers the shifts while this person is away. */
   coveringEmployeeName?: string;
 }
 
@@ -142,7 +139,6 @@ export interface PayrollRun extends AuditFields {
   status: 'draft' | 'calculated' | 'approved' | 'paid';
   employeeCount: number;
   grossTotal: number;
-  /** Sosyal guvenlik isci ve isveren paylari. */
   sgkEmployeeTotal: number;
   sgkEmployerTotal: number;
   incomeTaxTotal: number;
@@ -163,7 +159,7 @@ export interface Payslip {
   grossSalary: number;
   overtimePay: number;
   bonus: number;
-  /** Servis ucreti paylasimi, otelcilikte yaygin bir kalem. */
+  /** Share of the service charge pool. */
   serviceCharge: number;
   mealAllowance: number;
   totalEarnings: number;
@@ -183,7 +179,7 @@ export interface PerformanceReview extends AuditFields {
   employeeName: string;
   period: string;
   reviewerName: string;
-  /** 1-5 arasi puanlar. */
+  /** 1 to 5. */
   scores: { criterion: string; score: number; weight: number }[];
   overallScore: number;
   strengths: string;

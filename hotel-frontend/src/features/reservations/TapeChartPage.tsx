@@ -133,7 +133,6 @@ export default function TapeChartPage() {
         ) : (
           <div className="overflow-x-auto">
             <div style={{ minWidth: ROOM_COL + totalWidth }}>
-              {/* Tarih basligi */}
               <div className="sticky top-0 z-20 flex border-b border-line bg-surface">
                 <div
                   className="sticky left-0 z-30 shrink-0 border-r border-line bg-surface px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle"
@@ -171,7 +170,6 @@ export default function TapeChartPage() {
                 })}
               </div>
 
-              {/* Oda satirlari */}
               {grouped.map(([typeName, typeRooms]) => (
                 <div key={typeName}>
                   <div className="sticky left-0 flex items-center gap-2 border-b border-line bg-surface-2 px-3 py-1.5">
@@ -197,7 +195,6 @@ export default function TapeChartPage() {
                         </div>
 
                         <div className="relative shrink-0" style={{ width: totalWidth, height: 40 }}>
-                          {/* Gun izgarasi */}
                           <div className="absolute inset-0 flex">
                             {dayList.map((date) => (
                               <div
@@ -208,7 +205,6 @@ export default function TapeChartPage() {
                             ))}
                           </div>
 
-                          {/* Rezervasyon cubuklari */}
                           {bars.map((bar) => {
                             const startIndex = differenceInCalendarDays(parseISO(bar.checkIn), parseISO(from));
                             const endIndex = differenceInCalendarDays(parseISO(bar.checkOut), parseISO(from));
@@ -222,7 +218,7 @@ export default function TapeChartPage() {
                               <button
                                 key={bar.stayId}
                                 type="button"
-                                onClick={() => navigate(`/rezervasyonlar/${bar.reservationId}`)}
+                                onClick={() => navigate(`/reservations/${bar.reservationId}`)}
                                 title={`${bar.guestName} · ${bar.reservationCode} · ${t('balanceDue', { amount: formatMoney(bar.balance) })}`}
                                 className={cn(
                                   'absolute top-1.5 flex h-7 items-center gap-1 overflow-hidden rounded-md px-2 text-xs font-medium shadow-soft transition-transform hover:z-10 hover:scale-[1.02]',

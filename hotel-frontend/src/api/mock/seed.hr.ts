@@ -8,11 +8,6 @@ import { employees, shiftTemplates, users } from './seed.people';
 const audit = { createdAt: nowIso(), updatedAt: nowIso() };
 const activeEmployees = employees.filter((e) => e.status !== 'terminated');
 
-/* -------------------------------------------------------------------------- */
-/* Vardiya planlama                                                            */
-/* -------------------------------------------------------------------------- */
-
-/** Bu haftanin pazartesisinden baslayarak 14 gunluk vardiya plani. */
 export const shiftAssignments: ShiftAssignment[] = (() => {
   const list: ShiftAssignment[] = [];
   const weekday = (TODAY.getDay() + 6) % 7;
@@ -43,10 +38,6 @@ export const shiftAssignments: ShiftAssignment[] = (() => {
   return list;
 })();
 
-/* -------------------------------------------------------------------------- */
-/* Puantaj                                                                     */
-/* -------------------------------------------------------------------------- */
-
 export const attendance: Attendance[] = (() => {
   const list: Attendance[] = [];
   let counter = 0;
@@ -75,10 +66,6 @@ export const attendance: Attendance[] = (() => {
   }
   return list;
 })();
-
-/* -------------------------------------------------------------------------- */
-/* Izin talepleri                                                              */
-/* -------------------------------------------------------------------------- */
 
 export const leaveRequests: LeaveRequest[] = Array.from({ length: 74 }, (_, index) => {
   const employee = rng.pick(activeEmployees);
@@ -111,10 +98,6 @@ export const leaveRequests: LeaveRequest[] = Array.from({ length: 74 }, (_, inde
     ...audit,
   } satisfies LeaveRequest;
 });
-
-/* -------------------------------------------------------------------------- */
-/* Bordro                                                                      */
-/* -------------------------------------------------------------------------- */
 
 const MONTH_NAMES = ['Ocak', 'Subat', 'Mart', 'Nisan', 'Mayis', 'Haziran', 'Temmuz', 'Agustos', 'Eylul', 'Ekim', 'Kasim', 'Aralik'];
 
@@ -184,10 +167,6 @@ export const payslips: Payslip[] = activeEmployees.map((employee, index) => {
     netPay: money(totalEarnings - deductions),
   } satisfies Payslip;
 });
-
-/* -------------------------------------------------------------------------- */
-/* Performans ve egitim                                                        */
-/* -------------------------------------------------------------------------- */
 
 const REVIEW_CRITERIA = [
   ['Misafir memnuniyeti', 30],

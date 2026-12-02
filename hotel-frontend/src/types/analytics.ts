@@ -1,11 +1,8 @@
 import type { DateOnly, DateTime, ID } from './common';
 
 /**
- * Otelciligin uc temel gostergesi:
- * - Occupancy: doluluk orani
- * - ADR (Average Daily Rate): satilan oda basina ortalama oda geliri
- * - RevPAR (Revenue Per Available Room): mevcut oda basina oda geliri
- * Ek olarak TRevPAR tum gelirleri, GOPPAR ise brut isletme karini oda basina olcer.
+ * Occupancy, ADR (room revenue / rooms sold) and RevPAR (room revenue / rooms
+ * available). TRevPAR uses total revenue, GOPPAR gross operating profit.
  */
 export interface KpiSnapshot {
   date: DateOnly;
@@ -30,14 +27,13 @@ export interface KpiSnapshot {
 }
 
 export interface KpiComparison {
-  /** Ceviri anahtari: dashboard:kpi.<key> */
+  /** dashboard:kpi.<key> */
   key: string;
   value: number;
   previousValue: number;
   changePercent: number;
   format: 'currency' | 'percent' | 'number' | 'decimal';
   trend: 'up' | 'down' | 'flat';
-  /** Bu gosterge icin artis iyi mi kotu mu. Iptal oraninda artis kotudur. */
   higherIsBetter: boolean;
 }
 
@@ -47,7 +43,6 @@ export interface TimeSeriesPoint {
 }
 
 export interface SegmentBreakdown {
-  /** bookingSource enum kodu; metin ceviri katmanindan gelir. */
   key: string;
   roomNights: number;
   revenue: number;
@@ -55,7 +50,7 @@ export interface SegmentBreakdown {
   share: number;
 }
 
-/** Pace raporu: gelecek tarihler icin bugune kadar toplanan rezervasyon hizini olcer. */
+/** Booking pace: on-the-books for future dates vs. the same point last year. */
 export interface PaceRow {
   date: DateOnly;
   onTheBooksRooms: number;
@@ -87,7 +82,7 @@ export interface ChannelPerformance {
   netRevenue: number;
   adr: number;
   cancellationRate: number;
-  /** Kanalin net getirisi: komisyon sonrasi oda basina gelir. */
+  /** Net ADR after commission. */
   netAdr: number;
 }
 
@@ -103,29 +98,23 @@ export interface GuestSatisfaction {
 export interface DashboardAlert {
   id: ID;
   severity: 'info' | 'warning' | 'critical';
-  /** Ceviri anahtari: dashboard:alerts.<code>.{title,description,action} */
+  /** dashboard:alerts.<code>.{title,description,action} */
   code: string;
-  /** Baslik icinde kullanilan sayi (ornek: "3 girise oda atanmadi"). */
+  /** Interpolated into the title, e.g. "3 arrivals without a room". */
   count: number;
-  /** nav namespace'indeki modul adi anahtari. */
   moduleKey: string;
   createdAt: DateTime;
   actionHref?: string;
 }
 
 export interface ReportDefinition {
-  /** Ceviri anahtari: reports:catalog.<key>.{name,description} */
+  /** reports:catalog.<key>.{name,description} */
   key: string;
   category: 'front_office' | 'revenue' | 'housekeeping' | 'finance' | 'hr' | 'inventory';
-  /** Bu raporu gorebilmek icin gereken izin. */
   permission: string;
   parameters: { key: string; type: 'date' | 'date_range' | 'select' | 'text' }[];
   formats: ('pdf' | 'xlsx' | 'csv')[];
 }
-
-/* ==========================================================================
-   Kanal yonetimi (Channel Manager)
-   ========================================================================== */
 
 export interface SalesChannel {
   id: ID;
@@ -135,7 +124,6 @@ export interface SalesChannel {
   logoUrl?: string;
   isConnected: boolean;
   commissionRate: number;
-  /** Fiyat ve musaitlik gonderiminin son durumu. */
   lastSyncAt?: DateTime;
   syncStatus: 'ok' | 'pending' | 'error' | 'disabled';
   syncError?: string;
@@ -156,10 +144,6 @@ export interface ChannelSyncLog {
   affectedDates: number;
   message: string;
 }
-
-/* ==========================================================================
-   Bildirimler
-   ========================================================================== */
 
 export interface AppNotification {
   id: ID;

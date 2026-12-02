@@ -19,7 +19,7 @@ import { Badge, Card, CardHeader, PageHeader } from '@/components/ui/primitives'
 import { Button } from '@/components/ui/Button';
 import { Field, Input, Select, Textarea } from '@/components/ui/form';
 
-/** Dogrulama mesajlari da cevrilebilir olmali; sema aktif dile gore kurulur. */
+/** Built per render so validation messages follow the active language. */
 function buildSchema(t: (key: string, options?: Record<string, unknown>) => string) {
   return z.object({
     checkIn: z.string().min(1, t('validation.checkInRequired')),
@@ -87,7 +87,6 @@ export default function NewReservationPage() {
     return Math.max(0, differenceInCalendarDays(parseISO(values.checkOut), parseISO(values.checkIn)));
   }, [values.checkIn, values.checkOut]);
 
-  /** Secilen tarih araligindaki gunluk fiyatlar takvimden okunur. */
   const quote = useMemo(() => {
     if (!calendar || !values.roomTypeId || !values.ratePlanId || nights <= 0) return null;
     const rows = Array.from({ length: nights }, (_, index) => {
@@ -100,7 +99,7 @@ export default function NewReservationPage() {
     return { rows, roomsTotal, tax, grandTotal: roomsTotal + tax, hasClosed: rows.some((row) => row.closed) };
   }, [calendar, values.roomTypeId, values.ratePlanId, values.checkIn, nights]);
 
-  /** Secilen aralikta oda tipinin en dusuk musaitligi. Asiri rezervasyonu engeller. */
+  /** Tightest night in the range decides how many rooms can be sold. */
   const minAvailable = useMemo(() => {
     if (!availability || !values.roomTypeId || nights <= 0) return null;
     const relevant = availability.filter(
@@ -141,7 +140,7 @@ export default function NewReservationPage() {
     onSuccess: (reservation) => {
       toast.success(t('wizard.created', { code: reservation.code }));
       void queryClient.invalidateQueries();
-      navigate(`/rezervasyonlar/${reservation.id}`);
+      navigate(`/reservations/${reservation.id}`);
     },
     onError: () => toast.error(t('wizard.createFailed')),
   });
@@ -168,7 +167,6 @@ export default function NewReservationPage() {
         breadcrumb={`${t('list.title')} / ${t('common:actions.new')}`}
       />
 
-      {/* Adim gostergesi */}
       <div className="mb-5 flex items-center gap-2">
         {steps.map((item, index) => (
           <div key={item.key} className="flex flex-1 items-center gap-2">
@@ -356,7 +354,6 @@ export default function NewReservationPage() {
           </div>
         </Card>
 
-        {/* Fiyat ozeti */}
         <Card className="h-fit lg:sticky lg:top-20">
           <CardHeader title={t('wizard.priceSummary')} />
           <div className="space-y-3 p-5">
