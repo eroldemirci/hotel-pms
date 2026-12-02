@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import {
-  Bell, CalendarDays, LogOut, Menu, Moon, Search, Sun, UserCog,
-} from 'lucide-react';
+import { Bell, CalendarDays, LogOut, Menu, Moon, Search, Sun, UserCog } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDate, formatRelative } from '@/lib/format';
 import { useDebouncedValue } from '@/lib/hooks';
@@ -58,7 +56,11 @@ function SearchPanel({ onSelect }: { onSelect: (to: string) => void }) {
       case 'guest':
         return { group: t('topbar.groups.guest'), title: hit.title, subtitle: hit.meta.email ?? '' };
       case 'room':
-        return { group: t('topbar.groups.room'), title: `${t('fields.room')} ${hit.title}`, subtitle: hit.meta.roomType ?? '' };
+        return {
+          group: t('topbar.groups.room'),
+          title: `${t('fields.room')} ${hit.title}`,
+          subtitle: hit.meta.roomType ?? '',
+        };
       case 'employee':
         return { group: t('topbar.groups.employee'), title: hit.title, subtitle: hit.meta.position ?? '' };
     }
@@ -78,7 +80,11 @@ function SearchPanel({ onSelect }: { onSelect: (to: string) => void }) {
       <div className={cn('mt-3 max-h-80 overflow-y-auto transition-opacity', isFetching && 'opacity-60')}>
         {visible.length === 0 ? (
           <p className="py-8 text-center text-sm text-ink-subtle">
-            {term.trim().length < MIN_SEARCH_LENGTH ? t('topbar.quickSearchHint') : isFetching ? t('states.loading') : t('states.noResults')}
+            {term.trim().length < MIN_SEARCH_LENGTH
+              ? t('topbar.quickSearchHint')
+              : isFetching
+                ? t('states.loading')
+                : t('states.noResults')}
           </p>
         ) : (
           <div className="space-y-1">
@@ -201,7 +207,9 @@ export function Topbar() {
         >
           {(close) => (
             <div>
-              <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('topbar.notifications')}</p>
+              <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                {t('topbar.notifications')}
+              </p>
               <div className="max-h-80 overflow-y-auto">
                 {notifications.length === 0 ? (
                   <p className="px-3 py-6 text-center text-sm text-ink-subtle">{t('topbar.noNotifications')}</p>
@@ -238,7 +246,11 @@ export function Topbar() {
 
         <Dropdown
           trigger={({ toggle }) => (
-            <button type="button" onClick={toggle} className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-surface-2">
+            <button
+              type="button"
+              onClick={toggle}
+              className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-surface-2"
+            >
               <Avatar name={user?.fullName ?? t('topbar.user')} size="sm" />
               <span className="hidden text-left sm:block">
                 <span className="block text-sm font-medium leading-tight text-ink">{user?.fullName}</span>

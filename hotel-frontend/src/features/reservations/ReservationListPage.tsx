@@ -69,7 +69,11 @@ export default function ReservationListPage() {
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span className="truncate font-medium text-ink">{row.primaryGuest.fullName}</span>
-            {row.primaryGuest.vip ? <Badge tone="gold" size="sm">VIP</Badge> : null}
+            {row.primaryGuest.vip ? (
+              <Badge tone="gold" size="sm">
+                VIP
+              </Badge>
+            ) : null}
           </div>
           <p className="truncate text-xs text-ink-subtle">{row.companyName ?? row.primaryGuest.email}</p>
         </div>
@@ -118,7 +122,9 @@ export default function ReservationListPage() {
       cell: (row) => (
         <div>
           <p className="font-medium text-ink">{formatMoney(row.grandTotal)}</p>
-          {row.balance > 0 ? <p className="text-xs text-danger">{t('balanceDue', { amount: formatMoney(row.balance) })}</p> : null}
+          {row.balance > 0 ? (
+            <p className="text-xs text-danger">{t('balanceDue', { amount: formatMoney(row.balance) })}</p>
+          ) : null}
         </div>
       ),
     },
@@ -158,7 +164,11 @@ export default function ReservationListPage() {
         description={t('list.description')}
         actions={
           <>
-            <Button variant="outline" icon={<SlidersHorizontal className="size-4" />} onClick={() => setShowFilters((value) => !value)}>
+            <Button
+              variant="outline"
+              icon={<SlidersHorizontal className="size-4" />}
+              onClick={() => setShowFilters((value) => !value)}
+            >
               {t('common:actions.filter')}
             </Button>
             <Button variant="outline" icon={<Download className="size-4" />} onClick={exportCsv}>
@@ -191,21 +201,30 @@ export default function ReservationListPage() {
               <Field label={t('common:fields.status')}>
                 <Select
                   value={status}
-                  onChange={(event) => { setStatus(event.target.value as ReservationStatus | 'all'); setPage(1); }}
+                  onChange={(event) => {
+                    setStatus(event.target.value as ReservationStatus | 'all');
+                    setPage(1);
+                  }}
                   options={statusFilters}
                 />
               </Field>
               <Field label={t('columns.channel')}>
                 <Select
                   value={source}
-                  onChange={(event) => { setSource(event.target.value as BookingSource | 'all'); setPage(1); }}
+                  onChange={(event) => {
+                    setSource(event.target.value as BookingSource | 'all');
+                    setPage(1);
+                  }}
                   options={sourceFilters}
                 />
               </Field>
               <Field label={t('columns.roomType')}>
                 <Select
                   value={roomTypeId}
-                  onChange={(event) => { setRoomTypeId(event.target.value); setPage(1); }}
+                  onChange={(event) => {
+                    setRoomTypeId(event.target.value);
+                    setPage(1);
+                  }}
                   placeholder={t('filters.allRoomTypes')}
                   options={(roomTypes ?? []).map((type) => ({ value: type.id, label: type.name }))}
                 />
@@ -214,7 +233,10 @@ export default function ReservationListPage() {
                 <input
                   type="date"
                   value={dateFrom}
-                  onChange={(event) => { setDateFrom(event.target.value); setPage(1); }}
+                  onChange={(event) => {
+                    setDateFrom(event.target.value);
+                    setPage(1);
+                  }}
                   className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
                 />
               </Field>
@@ -222,7 +244,10 @@ export default function ReservationListPage() {
                 <input
                   type="date"
                   value={dateTo}
-                  onChange={(event) => { setDateTo(event.target.value); setPage(1); }}
+                  onChange={(event) => {
+                    setDateTo(event.target.value);
+                    setPage(1);
+                  }}
                   className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
                 />
               </Field>
@@ -241,7 +266,13 @@ export default function ReservationListPage() {
         />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
     </>

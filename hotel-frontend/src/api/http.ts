@@ -42,10 +42,9 @@ let refreshPromise: Promise<string> | null = null;
 async function refreshAccessToken() {
   const refreshToken = tokenStore.getRefresh();
   if (!refreshToken) throw new Error('refresh_token_missing');
-  const { data } = await axios.post<{ accessToken: string; refreshToken: string }>(
-    `${API_BASE_URL}/auth/refresh`,
-    { refreshToken },
-  );
+  const { data } = await axios.post<{ accessToken: string; refreshToken: string }>(`${API_BASE_URL}/auth/refresh`, {
+    refreshToken,
+  });
   tokenStore.set(data.accessToken, data.refreshToken);
   return data.accessToken;
 }

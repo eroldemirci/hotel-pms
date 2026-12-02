@@ -76,7 +76,10 @@ export function DataTable<T>({
             ? Array.from({ length: 8 }, (_, index) => (
                 <tr key={index} className="border-b border-line last:border-0">
                   {columns.map((column) => (
-                    <td key={column.key} className={cn(padding, column.hideBelow ? HIDE_CLASSES[column.hideBelow] : '')}>
+                    <td
+                      key={column.key}
+                      className={cn(padding, column.hideBelow ? HIDE_CLASSES[column.hideBelow] : '')}
+                    >
                       <Skeleton className="h-4 w-full" />
                     </td>
                   ))}
@@ -97,7 +100,11 @@ export function DataTable<T>({
                       className={cn(
                         'text-ink align-middle',
                         padding,
-                        column.align === 'right' ? 'text-right tabular' : column.align === 'center' ? 'text-center' : 'text-left',
+                        column.align === 'right'
+                          ? 'text-right tabular'
+                          : column.align === 'center'
+                            ? 'text-center'
+                            : 'text-left',
                         column.hideBelow ? HIDE_CLASSES[column.hideBelow] : '',
                         column.className,
                       )}
@@ -112,7 +119,12 @@ export function DataTable<T>({
       </table>
 
       {!loading && rows.length === 0 ? (
-        <EmptyState icon={<Inbox className="size-9" />} title={emptyTitle ?? t('table.empty')} description={emptyDescription} action={emptyAction} />
+        <EmptyState
+          icon={<Inbox className="size-9" />}
+          title={emptyTitle ?? t('table.empty')}
+          description={emptyDescription}
+          action={emptyAction}
+        />
       ) : null}
     </div>
   );

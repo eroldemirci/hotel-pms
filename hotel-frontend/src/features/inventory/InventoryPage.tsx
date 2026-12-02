@@ -17,7 +17,13 @@ import { Button } from '@/components/ui/Button';
 import { Checkbox, Field, Input, SearchInput, Select } from '@/components/ui/form';
 import { MiniStat } from '@/components/common/StatCard';
 
-const MOVEMENT_TONE = { in: 'success', out: 'info', transfer: 'neutral', waste: 'danger', count_adjustment: 'warning' } as const;
+const MOVEMENT_TONE = {
+  in: 'success',
+  out: 'info',
+  transfer: 'neutral',
+  waste: 'danger',
+  count_adjustment: 'warning',
+} as const;
 
 function AdjustModal({ item, onClose }: { item: InventoryItem | null; onClose: () => void }) {
   const { t } = useTranslation(['inventory', 'common']);
@@ -43,7 +49,9 @@ function AdjustModal({ item, onClose }: { item: InventoryItem | null; onClose: (
       open={Boolean(item)}
       onClose={onClose}
       title={t('adjust.title')}
-      description={item ? `${item.name} · ${t('adjust.current', { quantity: formatNumber(item.quantity), unit: item.unit })}` : ''}
+      description={
+        item ? `${item.name} · ${t('adjust.current', { quantity: formatNumber(item.quantity), unit: item.unit })}` : ''
+      }
       size="sm"
       footer={
         <>
@@ -120,11 +128,18 @@ export default function InventoryPage() {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-ink">{row.name}</p>
-          <p className="truncate text-xs text-ink-subtle">{row.code} · {row.category}</p>
+          <p className="truncate text-xs text-ink-subtle">
+            {row.code} · {row.category}
+          </p>
         </div>
       ),
     },
-    { key: 'warehouse', header: t('columns.warehouse'), hideBelow: 'lg', cell: (row) => <span className="text-sm text-ink-muted">{row.warehouseName}</span> },
+    {
+      key: 'warehouse',
+      header: t('columns.warehouse'),
+      hideBelow: 'lg',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.warehouseName}</span>,
+    },
     {
       key: 'quantity',
       header: t('columns.onHand'),
@@ -137,14 +152,33 @@ export default function InventoryPage() {
           <ProgressBar
             className="mt-1 w-24"
             value={(row.quantity / Math.max(1, row.maxQuantity)) * 100}
-            tone={row.quantity < row.minQuantity ? 'danger' : row.quantity < row.minQuantity * 1.5 ? 'warning' : 'success'}
+            tone={
+              row.quantity < row.minQuantity ? 'danger' : row.quantity < row.minQuantity * 1.5 ? 'warning' : 'success'
+            }
           />
         </div>
       ),
     },
-    { key: 'min', header: t('columns.minLevel'), align: 'right', hideBelow: 'md', cell: (row) => formatNumber(row.minQuantity) },
-    { key: 'cost', header: t('columns.averageCost'), align: 'right', hideBelow: 'xl', cell: (row) => formatMoney(row.averageCost) },
-    { key: 'value', header: t('columns.totalValue'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.totalValue, 'TRY', true)}</span> },
+    {
+      key: 'min',
+      header: t('columns.minLevel'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatNumber(row.minQuantity),
+    },
+    {
+      key: 'cost',
+      header: t('columns.averageCost'),
+      align: 'right',
+      hideBelow: 'xl',
+      cell: (row) => formatMoney(row.averageCost),
+    },
+    {
+      key: 'value',
+      header: t('columns.totalValue'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.totalValue, 'TRY', true)}</span>,
+    },
     {
       key: 'expiry',
       header: t('columns.expiry'),
@@ -187,9 +221,25 @@ export default function InventoryPage() {
         </span>
       ),
     },
-    { key: 'cost', header: t('common:fields.amount'), align: 'right', hideBelow: 'md', cell: (row) => formatMoney(row.totalCost) },
-    { key: 'department', header: t('common:fields.department'), hideBelow: 'lg', cell: (row) => <span className="text-sm text-ink-muted">{row.departmentName ?? '—'}</span> },
-    { key: 'by', header: t('columns.createdBy'), hideBelow: 'xl', cell: (row) => <span className="text-sm text-ink-muted">{row.createdByName}</span> },
+    {
+      key: 'cost',
+      header: t('common:fields.amount'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatMoney(row.totalCost),
+    },
+    {
+      key: 'department',
+      header: t('common:fields.department'),
+      hideBelow: 'lg',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.departmentName ?? '—'}</span>,
+    },
+    {
+      key: 'by',
+      header: t('columns.createdBy'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.createdByName}</span>,
+    },
   ];
 
   const orderColumns: Column<PurchaseOrder>[] = [
@@ -203,14 +253,31 @@ export default function InventoryPage() {
         </div>
       ),
     },
-    { key: 'supplier', header: t('columns.supplier'), cell: (row) => <span className="text-sm text-ink">{row.supplierName}</span> },
+    {
+      key: 'supplier',
+      header: t('columns.supplier'),
+      cell: (row) => <span className="text-sm text-ink">{row.supplierName}</span>,
+    },
     { key: 'lines', header: t('columns.lines'), align: 'center', hideBelow: 'md', cell: (row) => row.lines.length },
-    { key: 'expected', header: t('columns.expectedDelivery'), align: 'right', hideBelow: 'lg', cell: (row) => formatDate(row.expectedDate) },
-    { key: 'total', header: t('common:fields.amount'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal, 'TRY', true)}</span> },
+    {
+      key: 'expected',
+      header: t('columns.expectedDelivery'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatDate(row.expectedDate),
+    },
+    {
+      key: 'total',
+      header: t('common:fields.amount'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal, 'TRY', true)}</span>,
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
-      cell: (row) => <Badge tone={L.purchaseOrderStatus.tone(row.status)}>{L.purchaseOrderStatus.label(row.status)}</Badge>,
+      cell: (row) => (
+        <Badge tone={L.purchaseOrderStatus.tone(row.status)}>{L.purchaseOrderStatus.label(row.status)}</Badge>
+      ),
     },
   ];
 
@@ -221,12 +288,24 @@ export default function InventoryPage() {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-ink">{row.name}</p>
-          <p className="truncate text-xs text-ink-subtle">{row.code} · {row.category}</p>
+          <p className="truncate text-xs text-ink-subtle">
+            {row.code} · {row.category}
+          </p>
         </div>
       ),
     },
-    { key: 'contact', header: t('columns.contact'), hideBelow: 'md', cell: (row) => <span className="text-sm text-ink-muted">{row.contactName}</span> },
-    { key: 'phone', header: t('common:fields.phone'), hideBelow: 'xl', cell: (row) => <span className="text-sm text-ink-muted">{row.phone}</span> },
+    {
+      key: 'contact',
+      header: t('columns.contact'),
+      hideBelow: 'md',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.contactName}</span>,
+    },
+    {
+      key: 'phone',
+      header: t('common:fields.phone'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.phone}</span>,
+    },
     {
       key: 'term',
       header: t('guests:companies.paymentTerm'),
@@ -234,8 +313,19 @@ export default function InventoryPage() {
       hideBelow: 'lg',
       cell: (row) => `${row.paymentTermDays} ${t('common:units.day', { count: row.paymentTermDays })}`,
     },
-    { key: 'rating', header: t('columns.rating'), align: 'right', hideBelow: 'md', cell: (row) => `${row.rating.toFixed(1)} / 5` },
-    { key: 'balance', header: t('guests:companies.currentBalance'), align: 'right', cell: (row) => formatMoney(row.currentBalance, 'TRY', true) },
+    {
+      key: 'rating',
+      header: t('columns.rating'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => `${row.rating.toFixed(1)} / 5`,
+    },
+    {
+      key: 'balance',
+      header: t('guests:companies.currentBalance'),
+      align: 'right',
+      cell: (row) => formatMoney(row.currentBalance, 'TRY', true),
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
@@ -251,16 +341,33 @@ export default function InventoryPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.stockValue')} value={formatMoney(summary?.totalValue ?? 0, 'TRY', true)} icon={<Boxes className="size-4" />} tone="brand" />
-        <MiniStat label={t('stats.lowStock')} value={lowStockCount} tone={lowStockCount ? 'danger' : 'success'} icon={<TriangleAlert className="size-4" />} />
-        <MiniStat label={t('stats.openOrders')} value={openOrders} tone="info" icon={<ArrowDownToLine className="size-4" />} />
-        <MiniStat label={t('stats.expiringSoon')} value={expiring} tone={expiring ? 'warning' : 'success'} icon={<PackageX className="size-4" />} />
+        <MiniStat
+          label={t('stats.stockValue')}
+          value={formatMoney(summary?.totalValue ?? 0, 'TRY', true)}
+          icon={<Boxes className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('stats.lowStock')}
+          value={lowStockCount}
+          tone={lowStockCount ? 'danger' : 'success'}
+          icon={<TriangleAlert className="size-4" />}
+        />
+        <MiniStat
+          label={t('stats.openOrders')}
+          value={openOrders}
+          tone="info"
+          icon={<ArrowDownToLine className="size-4" />}
+        />
+        <MiniStat
+          label={t('stats.expiringSoon')}
+          value={expiring}
+          tone={expiring ? 'warning' : 'success'}
+          icon={<PackageX className="size-4" />}
+        />
       </div>
 
       <Tabs
@@ -318,16 +425,38 @@ export default function InventoryPage() {
         </div>
 
         {tab === 'items' ? (
-          <DataTable columns={itemColumns} rows={items.data?.items ?? []} loading={items.isLoading} rowKey={(row) => row.id} dense />
+          <DataTable
+            columns={itemColumns}
+            rows={items.data?.items ?? []}
+            loading={items.isLoading}
+            rowKey={(row) => row.id}
+            dense
+          />
         ) : null}
         {tab === 'movements' ? (
-          <DataTable columns={movementColumns} rows={movements.data?.items ?? []} loading={movements.isLoading} rowKey={(row) => row.id} dense />
+          <DataTable
+            columns={movementColumns}
+            rows={movements.data?.items ?? []}
+            loading={movements.isLoading}
+            rowKey={(row) => row.id}
+            dense
+          />
         ) : null}
         {tab === 'orders' ? (
-          <DataTable columns={orderColumns} rows={orders.data?.items ?? []} loading={orders.isLoading} rowKey={(row) => row.id} />
+          <DataTable
+            columns={orderColumns}
+            rows={orders.data?.items ?? []}
+            loading={orders.isLoading}
+            rowKey={(row) => row.id}
+          />
         ) : null}
         {tab === 'suppliers' ? (
-          <DataTable columns={supplierColumns} rows={suppliers.data?.items ?? []} loading={suppliers.isLoading} rowKey={(row) => row.id} />
+          <DataTable
+            columns={supplierColumns}
+            rows={suppliers.data?.items ?? []}
+            loading={suppliers.isLoading}
+            rowKey={(row) => row.id}
+          />
         ) : null}
 
         {active.data ? (

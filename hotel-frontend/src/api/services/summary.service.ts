@@ -1,7 +1,21 @@
 import type {
-  AppNotification, CompanySummary, DevelopmentSummary, EmployeeSummary, ExpenseSummary, FolioSummary,
-  GuestSummary, InventorySummary, InvoiceSummary, JournalSummary, LeaveSummary, MaintenanceSummary,
-  NavBadges, PaymentSummary, PosSummary, PropertyHighlights, SearchHit,
+  AppNotification,
+  CompanySummary,
+  DevelopmentSummary,
+  EmployeeSummary,
+  ExpenseSummary,
+  FolioSummary,
+  GuestSummary,
+  InventorySummary,
+  InvoiceSummary,
+  JournalSummary,
+  LeaveSummary,
+  MaintenanceSummary,
+  NavBadges,
+  PaymentSummary,
+  PosSummary,
+  PropertyHighlights,
+  SearchHit,
 } from '@/types';
 import { lower } from '@/lib/format';
 import { dayIso } from '../mock/context';
@@ -48,7 +62,10 @@ export const summaryApi = {
         }
         return {
           total: sum(db.expenses, (expense) => expense.grandTotal),
-          paid: sum(db.expenses.filter((expense) => expense.status === 'paid'), (expense) => expense.grandTotal),
+          paid: sum(
+            db.expenses.filter((expense) => expense.status === 'paid'),
+            (expense) => expense.grandTotal,
+          ),
           pendingCount: pending.length,
           pendingAmount: sum(pending, (expense) => expense.grandTotal),
           byCategory: [...byCategory]
@@ -169,7 +186,8 @@ export const summaryApi = {
     request<DevelopmentSummary>({ method: 'GET', url: endpoints.summary.development }, () =>
       mock(() => ({
         reviewCount: db.performanceReviews.length,
-        averageScore: sum(db.performanceReviews, (review) => review.overallScore) / Math.max(1, db.performanceReviews.length),
+        averageScore:
+          sum(db.performanceReviews, (review) => review.overallScore) / Math.max(1, db.performanceReviews.length),
         topPerformers: count(db.performanceReviews, (review) => review.overallScore >= TOP_PERFORMER_SCORE),
         trainingCount: db.trainings.length,
         completedTrainings: count(db.trainings, (training) => training.status === 'completed'),
@@ -198,7 +216,8 @@ export const summaryApi = {
         const closed = db.posOrders.filter((order) => order.status === 'closed');
         const revenue = sum(closed, (order) => order.subtotal);
         const revenueByOutlet: Record<string, number> = {};
-        for (const order of closed) revenueByOutlet[order.outletId] = (revenueByOutlet[order.outletId] ?? 0) + order.subtotal;
+        for (const order of closed)
+          revenueByOutlet[order.outletId] = (revenueByOutlet[order.outletId] ?? 0) + order.subtotal;
         return {
           orderCount: db.posOrders.length,
           productCount: db.posProducts.length,
@@ -275,5 +294,7 @@ export const searchApi = {
 
 export const notificationsApi = {
   list: () =>
-    request<AppNotification[]>({ method: 'GET', url: endpoints.notifications.list }, () => mock(() => db.notifications)),
+    request<AppNotification[]>({ method: 'GET', url: endpoints.notifications.list }, () =>
+      mock(() => db.notifications),
+    ),
 };

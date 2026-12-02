@@ -26,8 +26,12 @@ export default function FinancialStatementsPage() {
 
   const rows = income.data ?? [];
   const revenueTotal = rows.filter((row) => row.section === 'revenue').reduce((acc, row) => acc + row.currentPeriod, 0);
-  const costTotal = rows.filter((row) => row.section === 'cost_of_sales').reduce((acc, row) => acc + row.currentPeriod, 0);
-  const opexTotal = rows.filter((row) => row.section === 'operating_expense').reduce((acc, row) => acc + row.currentPeriod, 0);
+  const costTotal = rows
+    .filter((row) => row.section === 'cost_of_sales')
+    .reduce((acc, row) => acc + row.currentPeriod, 0);
+  const opexTotal = rows
+    .filter((row) => row.section === 'operating_expense')
+    .reduce((acc, row) => acc + row.currentPeriod, 0);
   const grossProfit = revenueTotal - costTotal;
   const operatingProfit = grossProfit - opexTotal;
 
@@ -47,9 +51,26 @@ export default function FinancialStatementsPage() {
         </span>
       ),
     },
-    { key: 'current', header: t('statements.currentPeriod'), align: 'right', cell: (row) => formatMoney(row.currentPeriod, 'TRY', true) },
-    { key: 'previous', header: t('statements.previousPeriod'), align: 'right', hideBelow: 'lg', cell: (row) => formatMoney(row.previousPeriod, 'TRY', true) },
-    { key: 'budget', header: t('chart.budget'), align: 'right', hideBelow: 'xl', cell: (row) => formatMoney(row.budget, 'TRY', true) },
+    {
+      key: 'current',
+      header: t('statements.currentPeriod'),
+      align: 'right',
+      cell: (row) => formatMoney(row.currentPeriod, 'TRY', true),
+    },
+    {
+      key: 'previous',
+      header: t('statements.previousPeriod'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatMoney(row.previousPeriod, 'TRY', true),
+    },
+    {
+      key: 'budget',
+      header: t('chart.budget'),
+      align: 'right',
+      hideBelow: 'xl',
+      cell: (row) => formatMoney(row.budget, 'TRY', true),
+    },
     {
       key: 'variance',
       header: t('statements.budgetVariance'),
@@ -85,10 +106,21 @@ export default function FinancialStatementsPage() {
         </Badge>
       ),
     },
-    { key: 'opening', header: t('statements.opening'), align: 'right', hideBelow: 'lg', cell: (row) => formatMoney(row.openingBalance, 'TRY', true) },
+    {
+      key: 'opening',
+      header: t('statements.opening'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatMoney(row.openingBalance, 'TRY', true),
+    },
     { key: 'debit', header: t('journal.debit'), align: 'right', cell: (row) => formatMoney(row.debit, 'TRY', true) },
     { key: 'credit', header: t('journal.credit'), align: 'right', cell: (row) => formatMoney(row.credit, 'TRY', true) },
-    { key: 'closing', header: t('statements.closing'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.closingBalance, 'TRY', true)}</span> },
+    {
+      key: 'closing',
+      header: t('statements.closing'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.closingBalance, 'TRY', true)}</span>,
+    },
   ];
 
   const agingColumns: Column<AgingBucketRow>[] = [
@@ -98,23 +130,53 @@ export default function FinancialStatementsPage() {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-ink">{row.partyName}</p>
-          <p className="text-xs text-ink-subtle">
-            {t(`statements.partyTypes.${row.partyType}`)}
-          </p>
+          <p className="text-xs text-ink-subtle">{t(`statements.partyTypes.${row.partyType}`)}</p>
         </div>
       ),
     },
-    { key: 'current', header: t('statements.notDue'), align: 'right', cell: (row) => formatMoney(row.current, 'TRY', true) },
-    { key: 'd30', header: t('statements.days', { range: '1-30' }), align: 'right', hideBelow: 'md', cell: (row) => formatMoney(row.days30, 'TRY', true) },
-    { key: 'd60', header: t('statements.days', { range: '31-60' }), align: 'right', hideBelow: 'lg', cell: (row) => formatMoney(row.days60, 'TRY', true) },
-    { key: 'd90', header: t('statements.days', { range: '61-90' }), align: 'right', hideBelow: 'xl', cell: (row) => formatMoney(row.days90, 'TRY', true) },
+    {
+      key: 'current',
+      header: t('statements.notDue'),
+      align: 'right',
+      cell: (row) => formatMoney(row.current, 'TRY', true),
+    },
+    {
+      key: 'd30',
+      header: t('statements.days', { range: '1-30' }),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatMoney(row.days30, 'TRY', true),
+    },
+    {
+      key: 'd60',
+      header: t('statements.days', { range: '31-60' }),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatMoney(row.days60, 'TRY', true),
+    },
+    {
+      key: 'd90',
+      header: t('statements.days', { range: '61-90' }),
+      align: 'right',
+      hideBelow: 'xl',
+      cell: (row) => formatMoney(row.days90, 'TRY', true),
+    },
     {
       key: 'd90p',
       header: t('statements.days', { range: '90+' }),
       align: 'right',
-      cell: (row) => <span className={row.days90plus > 0 ? 'font-medium text-danger' : 'text-ink'}>{formatMoney(row.days90plus, 'TRY', true)}</span>,
+      cell: (row) => (
+        <span className={row.days90plus > 0 ? 'font-medium text-danger' : 'text-ink'}>
+          {formatMoney(row.days90plus, 'TRY', true)}
+        </span>
+      ),
     },
-    { key: 'total', header: t('common:fields.total'), align: 'right', cell: (row) => <span className="font-semibold text-ink">{formatMoney(row.total, 'TRY', true)}</span> },
+    {
+      key: 'total',
+      header: t('common:fields.total'),
+      align: 'right',
+      cell: (row) => <span className="font-semibold text-ink">{formatMoney(row.total, 'TRY', true)}</span>,
+    },
   ];
 
   const exportCurrent = () => {
@@ -142,8 +204,16 @@ export default function FinancialStatementsPage() {
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MiniStat label={t('statements.stats.revenue')} value={formatMoney(revenueTotal, 'TRY', true)} tone="success" />
-        <MiniStat label={t('statements.stats.grossProfit')} value={formatMoney(grossProfit, 'TRY', true)} tone="brand" />
-        <MiniStat label={t('statements.sections.operating_expense')} value={formatMoney(opexTotal, 'TRY', true)} tone="warning" />
+        <MiniStat
+          label={t('statements.stats.grossProfit')}
+          value={formatMoney(grossProfit, 'TRY', true)}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('statements.sections.operating_expense')}
+          value={formatMoney(opexTotal, 'TRY', true)}
+          tone="warning"
+        />
         <MiniStat
           label={t('statements.stats.operatingProfit')}
           value={formatMoney(operatingProfit, 'TRY', true)}
@@ -176,7 +246,13 @@ export default function FinancialStatementsPage() {
                   title={t(`statements.sections.${section}`)}
                   description={t('statements.periodTotal', { amount: formatMoney(total, 'TRY', true) })}
                 />
-                <DataTable columns={incomeColumns} rows={sectionRows} loading={income.isLoading} rowKey={(row, index) => `${row.label}-${index}`} dense />
+                <DataTable
+                  columns={incomeColumns}
+                  rows={sectionRows}
+                  loading={income.isLoading}
+                  rowKey={(row, index) => `${row.label}-${index}`}
+                  dense
+                />
               </Card>
             );
           })}
@@ -186,14 +262,26 @@ export default function FinancialStatementsPage() {
       {tab === 'trial' ? (
         <Card className="overflow-hidden">
           <CardHeader title={t('statements.tabs.trial')} description={t('statements.trialDescription')} />
-          <DataTable columns={trialColumns} rows={trial.data ?? []} loading={trial.isLoading} rowKey={(row) => row.accountId} dense />
+          <DataTable
+            columns={trialColumns}
+            rows={trial.data ?? []}
+            loading={trial.isLoading}
+            rowKey={(row) => row.accountId}
+            dense
+          />
         </Card>
       ) : null}
 
       {tab === 'aging' ? (
         <Card className="overflow-hidden">
           <CardHeader title={t('statements.agingTitle')} description={t('statements.agingDescription')} />
-          <DataTable columns={agingColumns} rows={aging.data ?? []} loading={aging.isLoading} rowKey={(row) => `${row.partyType}-${row.partyId}`} dense />
+          <DataTable
+            columns={agingColumns}
+            rows={aging.data ?? []}
+            loading={aging.isLoading}
+            rowKey={(row) => `${row.partyType}-${row.partyId}`}
+            dense
+          />
         </Card>
       ) : null}
 
@@ -204,9 +292,7 @@ export default function FinancialStatementsPage() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="font-medium text-ink">{period.label}</p>
-                  <p className="text-xs text-ink-subtle">
-                    {t(`statements.periodStatuses.${period.status}`)}
-                  </p>
+                  <p className="text-xs text-ink-subtle">{t(`statements.periodStatuses.${period.status}`)}</p>
                 </div>
                 <span
                   className={cn(

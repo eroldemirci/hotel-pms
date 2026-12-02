@@ -21,7 +21,10 @@ describe('summaryApi (mock)', () => {
   });
 
   it('open folio count matches the filtered folio list', async () => {
-    const [summary, list] = await Promise.all([summaryApi.folios(), billingApi.folios({ status: 'open', pageSize: 1 })]);
+    const [summary, list] = await Promise.all([
+      summaryApi.folios(),
+      billingApi.folios({ status: 'open', pageSize: 1 }),
+    ]);
     expect(summary.openCount).toBe(list.total);
     expect(summary.highBalanceCount).toBeLessThanOrEqual(summary.openCount);
   });

@@ -1,11 +1,16 @@
-import type {
-  Company, Department, Employee, Guest, Position, Role, ShiftTemplate, User,
-} from '@/types';
+import type { Company, Department, Employee, Guest, Position, Role, ShiftTemplate, User } from '@/types';
 import { PERMISSIONS } from '@/types';
 import { makeId } from '@/lib/utils';
 import {
-  CITIES, COMPANY_NAMES, COUNTRY_NAMES, DEPARTMENTS, GUEST_PREFERENCES,
-  INTL_GUESTS, POSITIONS, TR_FIRST_NAMES, TR_LAST_NAMES,
+  CITIES,
+  COMPANY_NAMES,
+  COUNTRY_NAMES,
+  DEPARTMENTS,
+  GUEST_PREFERENCES,
+  INTL_GUESTS,
+  POSITIONS,
+  TR_FIRST_NAMES,
+  TR_LAST_NAMES,
 } from './pools';
 import { dayIso, nowIso, rng } from './context';
 
@@ -21,25 +26,91 @@ const slug = (value: string) =>
 const ROLE_SEED: [string, string, string, string[]][] = [
   ['owner', 'Isletme Sahibi', 'Tum modullere sinirsiz erisim.', ['*']],
   ['general_manager', 'Genel Mudur', 'Operasyon ve finans raporlarinin tamamini gorur.', ['*']],
-  ['front_office_manager', 'On Buro Muduru', 'Rezervasyon, on buro, fiyat ve misafir yonetimi.', [
-    'dashboard:view', 'reservation:', 'frontdesk:', 'room:', 'rate:', 'guest:', 'billing:view', 'billing:post', 'report:view', 'housekeeping:view',
-  ]],
-  ['receptionist', 'Resepsiyonist', 'Gunluk giris cikis ve rezervasyon islemleri.', [
-    'dashboard:view', 'reservation:view', 'reservation:create', 'reservation:update', 'frontdesk:', 'room:view', 'guest:view', 'guest:update', 'billing:view', 'billing:post', 'housekeeping:view',
-  ]],
-  ['housekeeping_supervisor', 'Kat Hizmetleri Sefi', 'Temizlik gorevlerini planlar ve denetler.', [
-    'dashboard:view', 'housekeeping:', 'room:', 'maintenance:view', 'maintenance:update', 'inventory:view', 'report:view',
-  ]],
-  ['housekeeper', 'Oda Gorevlisi', 'Kendisine atanan temizlik gorevlerini yonetir.', ['housekeeping:view', 'housekeeping:update', 'room:view']],
-  ['technician', 'Teknisyen', 'Ariza kayitlarini gorur ve gunceller.', ['maintenance:', 'room:view', 'housekeeping:view']],
-  ['accountant', 'Muhasebe Uzmani', 'Muhasebe, fatura ve tahsilat islemleri.', [
-    'dashboard:view', 'accounting:', 'billing:', 'report:', 'inventory:view', 'guest:view',
-  ]],
-  ['hr_manager', 'Insan Kaynaklari Muduru', 'Personel, izin ve bordro yonetimi.', ['dashboard:view', 'hr:', 'report:view', 'user:view']],
-  ['pos_cashier', 'Satis Noktasi Kasiyeri', 'Adisyon acar, odaya aktarir, tahsilat yapar.', ['pos:', 'billing:view', 'billing:post', 'guest:view']],
-  ['revenue_manager', 'Gelir Yonetim Uzmani', 'Fiyat, kanal ve talep yonetimi.', [
-    'dashboard:view', 'rate:', 'channel:', 'report:', 'reservation:view', 'room:view',
-  ]],
+  [
+    'front_office_manager',
+    'On Buro Muduru',
+    'Rezervasyon, on buro, fiyat ve misafir yonetimi.',
+    [
+      'dashboard:view',
+      'reservation:',
+      'frontdesk:',
+      'room:',
+      'rate:',
+      'guest:',
+      'billing:view',
+      'billing:post',
+      'report:view',
+      'housekeeping:view',
+    ],
+  ],
+  [
+    'receptionist',
+    'Resepsiyonist',
+    'Gunluk giris cikis ve rezervasyon islemleri.',
+    [
+      'dashboard:view',
+      'reservation:view',
+      'reservation:create',
+      'reservation:update',
+      'frontdesk:',
+      'room:view',
+      'guest:view',
+      'guest:update',
+      'billing:view',
+      'billing:post',
+      'housekeeping:view',
+    ],
+  ],
+  [
+    'housekeeping_supervisor',
+    'Kat Hizmetleri Sefi',
+    'Temizlik gorevlerini planlar ve denetler.',
+    [
+      'dashboard:view',
+      'housekeeping:',
+      'room:',
+      'maintenance:view',
+      'maintenance:update',
+      'inventory:view',
+      'report:view',
+    ],
+  ],
+  [
+    'housekeeper',
+    'Oda Gorevlisi',
+    'Kendisine atanan temizlik gorevlerini yonetir.',
+    ['housekeeping:view', 'housekeeping:update', 'room:view'],
+  ],
+  [
+    'technician',
+    'Teknisyen',
+    'Ariza kayitlarini gorur ve gunceller.',
+    ['maintenance:', 'room:view', 'housekeeping:view'],
+  ],
+  [
+    'accountant',
+    'Muhasebe Uzmani',
+    'Muhasebe, fatura ve tahsilat islemleri.',
+    ['dashboard:view', 'accounting:', 'billing:', 'report:', 'inventory:view', 'guest:view'],
+  ],
+  [
+    'hr_manager',
+    'Insan Kaynaklari Muduru',
+    'Personel, izin ve bordro yonetimi.',
+    ['dashboard:view', 'hr:', 'report:view', 'user:view'],
+  ],
+  [
+    'pos_cashier',
+    'Satis Noktasi Kasiyeri',
+    'Adisyon acar, odaya aktarir, tahsilat yapar.',
+    ['pos:', 'billing:view', 'billing:post', 'guest:view'],
+  ],
+  [
+    'revenue_manager',
+    'Gelir Yonetim Uzmani',
+    'Fiyat, kanal ve talep yonetimi.',
+    ['dashboard:view', 'rate:', 'channel:', 'report:', 'reservation:view', 'room:view'],
+  ],
   ['storekeeper', 'Depo Sorumlusu', 'Stok ve satin alma islemleri.', ['inventory:', 'report:view', 'accounting:view']],
 ];
 
@@ -92,9 +163,10 @@ export const employees: Employee[] = Array.from({ length: EMPLOYEE_COUNT }, (_, 
     departments.map((d) => [d, d.code === 'HK' ? 5 : d.code === 'FB' ? 6 : d.code === 'ON' ? 4 : 2] as const),
   );
   const departmentPositions = positions.filter((p) => p.departmentId === department.id);
-  const position = index < departments.length
-    ? departmentPositions[0]
-    : rng.pick(departmentPositions.slice(1).length ? departmentPositions.slice(1) : departmentPositions);
+  const position =
+    index < departments.length
+      ? departmentPositions[0]
+      : rng.pick(departmentPositions.slice(1).length ? departmentPositions.slice(1) : departmentPositions);
 
   const firstName = rng.pick(TR_FIRST_NAMES);
   const lastName = rng.pick(TR_LAST_NAMES);
@@ -104,7 +176,11 @@ export const employees: Employee[] = Array.from({ length: EMPLOYEE_COUNT }, (_, 
   const entitlement = rng.pick([14, 14, 20, 26]);
   const used = rng.int(0, entitlement);
   const status = rng.weighted([
-    ['active', 82], ['on_leave', 6], ['probation', 6], ['notice_period', 3], ['terminated', 3],
+    ['active', 82],
+    ['on_leave', 6],
+    ['probation', 6],
+    ['notice_period', 3],
+    ['terminated', 3],
   ] as const);
 
   return {
@@ -115,7 +191,11 @@ export const employees: Employee[] = Array.from({ length: EMPLOYEE_COUNT }, (_, 
     fullName,
     identityNumber: String(rng.int(10_000_000_000, 99_999_999_999)),
     birthDate: dayIso(-rng.int(7500, 18_000)),
-    gender: rng.weighted([['female', 45], ['male', 53], ['other', 2]] as const),
+    gender: rng.weighted([
+      ['female', 45],
+      ['male', 53],
+      ['other', 2],
+    ] as const),
     email: `${slug(fullName)}${index}@kestrelbay.example`,
     phone: `+90 5${rng.int(30, 55)} ${rng.int(100, 999)} ${rng.int(10, 99)} ${rng.int(10, 99)}`,
     address: `${rng.pick(['Bahcelievler', 'Yesilbahce', 'Liman', 'Uncali', 'Sirinyali'])} Mah. ${rng.int(1, 90)}. Sok. No ${rng.int(1, 60)}`,
@@ -127,7 +207,11 @@ export const employees: Employee[] = Array.from({ length: EMPLOYEE_COUNT }, (_, 
     positionId: position.id,
     positionTitle: position.title,
     employmentType: rng.weighted([
-      ['full_time', 68], ['seasonal', 20], ['part_time', 7], ['intern', 3], ['contractor', 2],
+      ['full_time', 68],
+      ['seasonal', 20],
+      ['part_time', 7],
+      ['intern', 3],
+      ['contractor', 2],
     ] as const),
     status,
     hireDate: dayIso(-rng.int(40, 2600)),
@@ -149,7 +233,9 @@ export const employees: Employee[] = Array.from({ length: EMPLOYEE_COUNT }, (_, 
 });
 
 departments.forEach((department) => {
-  department.employeeCount = employees.filter((e) => e.departmentId === department.id && e.status !== 'terminated').length;
+  department.employeeCount = employees.filter(
+    (e) => e.departmentId === department.id && e.status !== 'terminated',
+  ).length;
   const manager = employees.find((e) => e.departmentId === department.id && e.positionTitle.includes('Mudur'));
   department.managerId = manager?.id;
   department.managerName = manager?.fullName;
@@ -167,11 +253,51 @@ employees.forEach((employee) => {
 });
 
 export const shiftTemplates: ShiftTemplate[] = [
-  { id: makeId('sht', 1), name: 'Sabah (08-16)', type: 'morning', startTime: '08:00', endTime: '16:00', breakMinutes: 45, color: '#38bdf8' },
-  { id: makeId('sht', 2), name: 'Aksam (16-00)', type: 'evening', startTime: '16:00', endTime: '00:00', breakMinutes: 45, color: '#f59e0b' },
-  { id: makeId('sht', 3), name: 'Gece (00-08)', type: 'night', startTime: '00:00', endTime: '08:00', breakMinutes: 60, color: '#6366f1' },
-  { id: makeId('sht', 4), name: 'Bolunmus (10-14 / 18-22)', type: 'split', startTime: '10:00', endTime: '22:00', breakMinutes: 240, color: '#f97316' },
-  { id: makeId('sht', 5), name: 'Haftalik Izin', type: 'off', startTime: '-', endTime: '-', breakMinutes: 0, color: '#94a3b8' },
+  {
+    id: makeId('sht', 1),
+    name: 'Sabah (08-16)',
+    type: 'morning',
+    startTime: '08:00',
+    endTime: '16:00',
+    breakMinutes: 45,
+    color: '#38bdf8',
+  },
+  {
+    id: makeId('sht', 2),
+    name: 'Aksam (16-00)',
+    type: 'evening',
+    startTime: '16:00',
+    endTime: '00:00',
+    breakMinutes: 45,
+    color: '#f59e0b',
+  },
+  {
+    id: makeId('sht', 3),
+    name: 'Gece (00-08)',
+    type: 'night',
+    startTime: '00:00',
+    endTime: '08:00',
+    breakMinutes: 60,
+    color: '#6366f1',
+  },
+  {
+    id: makeId('sht', 4),
+    name: 'Bolunmus (10-14 / 18-22)',
+    type: 'split',
+    startTime: '10:00',
+    endTime: '22:00',
+    breakMinutes: 240,
+    color: '#f97316',
+  },
+  {
+    id: makeId('sht', 5),
+    name: 'Haftalik Izin',
+    type: 'off',
+    startTime: '-',
+    endTime: '-',
+    breakMinutes: 0,
+    color: '#94a3b8',
+  },
 ];
 
 const roleByKey = (key: string) => roles.find((r) => r.key === key)!;
@@ -202,7 +328,14 @@ export const users: User[] = USER_SEED.map(([fullName, roleKey, email], index) =
     roleId: role.id,
     roleName: role.name,
     propertyIds: ['prop-0001'],
-    status: index === 11 ? 'active' : rng.weighted([['active', 90], ['invited', 7], ['suspended', 3]] as const),
+    status:
+      index === 11
+        ? 'active'
+        : rng.weighted([
+            ['active', 90],
+            ['invited', 7],
+            ['suspended', 3],
+          ] as const),
     lastLoginAt: nowIso(),
     twoFactorEnabled: ['owner', 'general_manager', 'accountant'].includes(roleKey),
     locale: 'tr',
@@ -246,7 +379,14 @@ export const guests: Guest[] = Array.from({ length: GUEST_COUNT }, (_, index) =>
     ? [rng.pick(TR_FIRST_NAMES), rng.pick(TR_LAST_NAMES), 'TR']
     : rng.pick(INTL_GUESTS);
   const fullName = `${firstName} ${lastName}`;
-  const stays = rng.weighted([[1, 45], [2, 22], [3, 14], [5, 10], [9, 6], [16, 3]] as const);
+  const stays = rng.weighted([
+    [1, 45],
+    [2, 22],
+    [3, 14],
+    [5, 10],
+    [9, 6],
+    [16, 3],
+  ] as const);
   const nights = stays * rng.int(2, 5);
   const tier = stays >= 12 ? 'platinum' : stays >= 6 ? 'gold' : stays >= 3 ? 'silver' : 'none';
 
@@ -265,7 +405,12 @@ export const guests: Guest[] = Array.from({ length: GUEST_COUNT }, (_, index) =>
       ? String(rng.int(10_000_000_000, 99_999_999_999))
       : `${countryCode}${rng.int(1_000_000, 9_999_999)}`,
     birthDate: dayIso(-rng.int(6600, 25_000)),
-    gender: rng.weighted([['female', 46], ['male', 50], ['other', 2], ['undisclosed', 2]] as const),
+    gender: rng.weighted([
+      ['female', 46],
+      ['male', 50],
+      ['other', 2],
+      ['undisclosed', 2],
+    ] as const),
     address: isTurkish ? `${rng.pick(CITIES)}, Turkiye` : undefined,
     city: isTurkish ? rng.pick(CITIES) : undefined,
     country: COUNTRY_NAMES[countryCode] ?? countryCode,
@@ -277,7 +422,14 @@ export const guests: Guest[] = Array.from({ length: GUEST_COUNT }, (_, index) =>
     vip: tier === 'platinum' || rng.bool(0.04),
     blacklisted: rng.bool(0.012),
     blacklistReason: undefined,
-    notes: rng.bool(0.15) ? rng.pick(['Balayi ciftimiz', 'Sik gelen is misafiri', 'Sikayet sonrasi jest yapildi', 'Sadakat programi elcisi']) : undefined,
+    notes: rng.bool(0.15)
+      ? rng.pick([
+          'Balayi ciftimiz',
+          'Sik gelen is misafiri',
+          'Sikayet sonrasi jest yapildi',
+          'Sadakat programi elcisi',
+        ])
+      : undefined,
     totalStays: stays,
     totalNights: nights,
     totalSpend: nights * rng.int(2600, 7800),

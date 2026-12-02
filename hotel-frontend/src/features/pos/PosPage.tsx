@@ -31,9 +31,13 @@ export default function PosPage() {
   const outlets = useQuery({ queryKey: ['posOutlets'], queryFn: posApi.outlets });
   const orders = useQuery({
     queryKey: ['posOrders', page, search, outletId, status],
-    queryFn: () => posApi.orders({ page, pageSize: 20, search, outletId: outletId || undefined, status: status || undefined }),
+    queryFn: () =>
+      posApi.orders({ page, pageSize: 20, search, outletId: outletId || undefined, status: status || undefined }),
   });
-  const products = useQuery({ queryKey: ['posProducts', outletId], queryFn: () => posApi.products(outletId || undefined) });
+  const products = useQuery({
+    queryKey: ['posProducts', outletId],
+    queryFn: () => posApi.products(outletId || undefined),
+  });
 
   const { data: summary } = useQuery({ queryKey: ['posOrders', 'summary'], queryFn: summaryApi.pos });
   const openOrders = summary?.openChecks ?? 0;
@@ -72,15 +76,30 @@ export default function PosPage() {
     },
     { key: 'lines', header: t('columns.items'), align: 'center', hideBelow: 'lg', cell: (row) => row.lines.length },
     { key: 'covers', header: t('columns.covers'), align: 'center', hideBelow: 'xl', cell: (row) => row.covers },
-    { key: 'opened', header: t('columns.openedAt'), align: 'right', hideBelow: 'sm', cell: (row) => formatDateTime(row.openedAt) },
-    { key: 'total', header: t('common:fields.amount'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal)}</span> },
+    {
+      key: 'opened',
+      header: t('columns.openedAt'),
+      align: 'right',
+      hideBelow: 'sm',
+      cell: (row) => formatDateTime(row.openedAt),
+    },
+    {
+      key: 'total',
+      header: t('common:fields.amount'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal)}</span>,
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
       cell: (row) => (
         <div className="flex flex-col items-start gap-1">
           <Badge tone={L.posOrderStatus.tone(row.status)}>{L.posOrderStatus.label(row.status)}</Badge>
-          {row.chargeToFolioId ? <Badge tone="gold" size="sm">{t('chargedToRoom')}</Badge> : null}
+          {row.chargeToFolioId ? (
+            <Badge tone="gold" size="sm">
+              {t('chargedToRoom')}
+            </Badge>
+          ) : null}
         </div>
       ),
     },
@@ -97,29 +116,60 @@ export default function PosPage() {
         </div>
       ),
     },
-    { key: 'category', header: t('common:fields.category'), cell: (row) => <Badge tone="neutral" size="sm">{row.categoryName}</Badge> },
+    {
+      key: 'category',
+      header: t('common:fields.category'),
+      cell: (row) => (
+        <Badge tone="neutral" size="sm">
+          {row.categoryName}
+        </Badge>
+      ),
+    },
     {
       key: 'outlet',
       header: t('columns.outlet'),
       hideBelow: 'md',
       cell: (row) => outlets.data?.find((outlet) => outlet.id === row.outletId)?.name ?? '—',
     },
-    { key: 'tax', header: t('reservations:detail.vat'), align: 'right', hideBelow: 'lg', cell: (row) => `${row.taxRate}%` },
-    { key: 'price', header: t('common:fields.price'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.price)}</span> },
+    {
+      key: 'tax',
+      header: t('reservations:detail.vat'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => `${row.taxRate}%`,
+    },
+    {
+      key: 'price',
+      header: t('common:fields.price'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.price)}</span>,
+    },
   ];
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.totalRevenue')} value={formatMoney(summary?.revenue ?? 0, 'TRY', true)} icon={<Store className="size-4" />} tone="success" />
-        <MiniStat label={t('stats.averageCheck')} value={formatMoney(summary?.averageCheck ?? 0)} icon={<Receipt className="size-4" />} tone="brand" />
+        <MiniStat
+          label={t('stats.totalRevenue')}
+          value={formatMoney(summary?.revenue ?? 0, 'TRY', true)}
+          icon={<Store className="size-4" />}
+          tone="success"
+        />
+        <MiniStat
+          label={t('stats.averageCheck')}
+          value={formatMoney(summary?.averageCheck ?? 0)}
+          icon={<Receipt className="size-4" />}
+          tone="brand"
+        />
         <MiniStat label={t('stats.chargedToRoom')} value={formatNumber(summary?.chargedToRoom ?? 0)} tone="gold" />
-        <MiniStat label={t('stats.openChecks')} value={openOrders} tone={openOrders ? 'warning' : 'success'} icon={<Utensils className="size-4" />} />
+        <MiniStat
+          label={t('stats.openChecks')}
+          value={openOrders}
+          tone={openOrders ? 'warning' : 'success'}
+          icon={<Utensils className="size-4" />}
+        />
       </div>
 
       <div className="mb-4">
@@ -204,7 +254,12 @@ export default function PosPage() {
             ) : null}
           </>
         ) : (
-          <DataTable columns={productColumns} rows={products.data ?? []} loading={products.isLoading} rowKey={(row) => row.id} />
+          <DataTable
+            columns={productColumns}
+            rows={products.data ?? []}
+            loading={products.isLoading}
+            rowKey={(row) => row.id}
+          />
         )}
       </Card>
 
@@ -233,9 +288,15 @@ export default function PosPage() {
               <table className="w-full text-sm">
                 <thead className="bg-surface-2">
                   <tr>
-                    <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('columns.product')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.quantity')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.amount')}</th>
+                    <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('columns.product')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('common:fields.quantity')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('common:fields.amount')}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>

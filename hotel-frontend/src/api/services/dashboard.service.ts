@@ -1,6 +1,11 @@
 import type {
-  DashboardAlert, ForecastRow, KpiComparison, KpiSnapshot, PaceRow,
-  SegmentBreakdown, TimeSeriesPoint,
+  DashboardAlert,
+  ForecastRow,
+  KpiComparison,
+  KpiSnapshot,
+  PaceRow,
+  SegmentBreakdown,
+  TimeSeriesPoint,
 } from '@/types';
 import { dayIso } from '../mock/context';
 import { endpoints } from '../endpoints';
@@ -76,7 +81,13 @@ export function computeKpi(date: string): KpiSnapshot {
   };
 }
 
-function comparison(key: string, current: number, previous: number, format: KpiComparison['format'], higherIsBetter = true): KpiComparison {
+function comparison(
+  key: string,
+  current: number,
+  previous: number,
+  format: KpiComparison['format'],
+  higherIsBetter = true,
+): KpiComparison {
   const change = previous === 0 ? 0 : round(((current - previous) / previous) * 100);
   return {
     key,
@@ -165,7 +176,7 @@ export const dashboardApi = {
         for (let offset = 0; offset < days; offset += 1) {
           const date = dayIso(offset);
           const kpi = computeKpi(date);
-          const lastYear = Math.round(kpi.roomsSold * (0.82 + ((offset % 7) * 0.03)));
+          const lastYear = Math.round(kpi.roomsSold * (0.82 + (offset % 7) * 0.03));
           rows.push({
             date,
             onTheBooksRooms: kpi.roomsSold,

@@ -1,7 +1,19 @@
 import type {
-  HousekeepingTask, HousekeepingTaskStatus, InventoryItem, LostAndFoundItem,
-  MaintenanceAsset, Paginated, PosOrder, PosOutlet, PosProduct, PurchaseOrder,
-  StockMovement, Supplier, Warehouse, WorkOrder, WorkOrderStatus,
+  HousekeepingTask,
+  HousekeepingTaskStatus,
+  InventoryItem,
+  LostAndFoundItem,
+  MaintenanceAsset,
+  Paginated,
+  PosOrder,
+  PosOutlet,
+  PosProduct,
+  PurchaseOrder,
+  StockMovement,
+  Supplier,
+  Warehouse,
+  WorkOrder,
+  WorkOrderStatus,
 } from '@/types';
 import { matchesSearch, paginate } from '@/lib/utils';
 import { dayIso } from '../mock/context';
@@ -61,18 +73,20 @@ export const housekeepingApi = {
     ),
 
   assign: (taskIds: string[], employeeId: string) =>
-    request<{ updated: number }>({ method: 'POST', url: endpoints.housekeeping.assign, data: { taskIds, employeeId } }, () =>
-      mock(() => {
-        const employee = db.employees.find((e) => e.id === employeeId)!;
-        let updated = 0;
-        db.housekeepingTasks.forEach((task) => {
-          if (!taskIds.includes(task.id)) return;
-          task.assignedToId = employee.id;
-          task.assignedToName = employee.fullName;
-          updated += 1;
-        });
-        return { updated };
-      }, 380),
+    request<{ updated: number }>(
+      { method: 'POST', url: endpoints.housekeeping.assign, data: { taskIds, employeeId } },
+      () =>
+        mock(() => {
+          const employee = db.employees.find((e) => e.id === employeeId)!;
+          let updated = 0;
+          db.housekeepingTasks.forEach((task) => {
+            if (!taskIds.includes(task.id)) return;
+            task.assignedToId = employee.id;
+            task.assignedToName = employee.fullName;
+            updated += 1;
+          });
+          return { updated };
+        }, 380),
     ),
 
   workload: (date = dayIso(0)) =>
@@ -125,14 +139,26 @@ export const housekeepingApi = {
 };
 
 export const maintenanceApi = {
-  workOrders: (params: { status?: string; priority?: string; category?: string; search?: string; page?: number; pageSize?: number } = {}) =>
+  workOrders: (
+    params: {
+      status?: string;
+      priority?: string;
+      category?: string;
+      search?: string;
+      page?: number;
+      pageSize?: number;
+    } = {},
+  ) =>
     request<Paginated<WorkOrder>>({ method: 'GET', url: endpoints.maintenance.workOrders, params }, () =>
       mock(() => {
         const filtered = db.workOrders.filter((order) => {
           if (params.status && order.status !== params.status) return false;
           if (params.priority && order.priority !== params.priority) return false;
           if (params.category && order.category !== params.category) return false;
-          return matchesSearch([order.code, order.title, order.roomNumber, order.assignedToName, order.location], params.search);
+          return matchesSearch(
+            [order.code, order.title, order.roomNumber, order.assignedToName, order.location],
+            params.search,
+          );
         });
         return paginate(sortBy(filtered, 'reportedAt', 'desc'), params.page, params.pageSize ?? 20);
       }),
@@ -166,11 +192,15 @@ export const maintenanceApi = {
       }, 320),
     ),
 
-  assets: () => request<MaintenanceAsset[]>({ method: 'GET', url: endpoints.maintenance.assets }, () => mock(() => db.maintenanceAssets, 180)),
+  assets: () =>
+    request<MaintenanceAsset[]>({ method: 'GET', url: endpoints.maintenance.assets }, () =>
+      mock(() => db.maintenanceAssets, 180),
+    ),
 };
 
 export const posApi = {
-  outlets: () => request<PosOutlet[]>({ method: 'GET', url: endpoints.pos.outlets }, () => mock(() => db.posOutlets, 140)),
+  outlets: () =>
+    request<PosOutlet[]>({ method: 'GET', url: endpoints.pos.outlets }, () => mock(() => db.posOutlets, 140)),
   products: (outletId?: string) =>
     request<PosProduct[]>({ method: 'GET', url: endpoints.pos.products, params: { outletId } }, () =>
       mock(() => db.posProducts.filter((p) => !outletId || p.outletId === outletId), 160),
@@ -181,7 +211,10 @@ export const posApi = {
         const filtered = db.posOrders.filter((order) => {
           if (params.outletId && order.outletId !== params.outletId) return false;
           if (params.status && order.status !== params.status) return false;
-          return matchesSearch([order.code, order.roomNumber, order.guestName, order.tableName, order.waiterName], params.search);
+          return matchesSearch(
+            [order.code, order.roomNumber, order.guestName, order.tableName, order.waiterName],
+            params.search,
+          );
         });
         return paginate(sortBy(filtered, 'openedAt', 'desc'), params.page, params.pageSize ?? 20);
       }),
@@ -205,7 +238,9 @@ export const posApi = {
 };
 
 export const inventoryApi = {
-  items: (params: { search?: string; warehouseId?: string; lowStock?: boolean; page?: number; pageSize?: number } = {}) =>
+  items: (
+    params: { search?: string; warehouseId?: string; lowStock?: boolean; page?: number; pageSize?: number } = {},
+  ) =>
     request<Paginated<InventoryItem>>({ method: 'GET', url: endpoints.inventory.items, params }, () =>
       mock(() => {
         const filtered = db.inventoryItems.filter((item) => {
@@ -217,7 +252,8 @@ export const inventoryApi = {
       }),
     ),
 
-  warehouses: () => request<Warehouse[]>({ method: 'GET', url: endpoints.inventory.warehouses }, () => mock(() => db.warehouses, 140)),
+  warehouses: () =>
+    request<Warehouse[]>({ method: 'GET', url: endpoints.inventory.warehouses }, () => mock(() => db.warehouses, 140)),
 
   movements: (params: { itemId?: string; type?: string; page?: number; pageSize?: number } = {}) =>
     request<Paginated<StockMovement>>({ method: 'GET', url: endpoints.inventory.movements, params }, () =>

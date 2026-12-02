@@ -2,9 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import {
-  ArrowLeft, Ban, BedDouble, CreditCard, LogIn, Mail, Phone, Printer, Receipt, UserRound,
-} from 'lucide-react';
+import { ArrowLeft, Ban, BedDouble, CreditCard, LogIn, Mail, Phone, Printer, Receipt, UserRound } from 'lucide-react';
 import { toast } from 'sonner';
 import { reservationsApi } from '@/api/services/reservations.service';
 import { billingApi } from '@/api/services/billing.service';
@@ -105,14 +103,24 @@ export default function ReservationDetailPage() {
         <Badge tone="neutral">{L.paymentType.label(reservation.paymentType)}</Badge>
         {reservation.primaryGuest.vip ? <Badge tone="gold">{t('tapeChart.vipGuest')}</Badge> : null}
         {reservation.isGroup ? <Badge tone="info">{reservation.groupName}</Badge> : null}
-        {reservation.externalRef ? <Badge tone="neutral">{t('detail.channelRef', { ref: reservation.externalRef })}</Badge> : null}
+        {reservation.externalRef ? (
+          <Badge tone="neutral">{t('detail.channelRef', { ref: reservation.externalRef })}</Badge>
+        ) : null}
       </div>
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MiniStat label={t('detail.grandTotal')} value={formatMoney(reservation.grandTotal)} tone="brand" />
         <MiniStat label={t('detail.collected')} value={formatMoney(reservation.paidTotal)} tone="success" />
-        <MiniStat label={t('detail.remainingBalance')} value={formatMoney(reservation.balance)} tone={reservation.balance > 0 ? 'danger' : 'success'} />
-        <MiniStat label={t('detail.averageNightly')} value={formatMoney(reservation.roomsTotal / Math.max(1, reservation.nights))} tone="info" />
+        <MiniStat
+          label={t('detail.remainingBalance')}
+          value={formatMoney(reservation.balance)}
+          tone={reservation.balance > 0 ? 'danger' : 'success'}
+        />
+        <MiniStat
+          label={t('detail.averageNightly')}
+          value={formatMoney(reservation.roomsTotal / Math.max(1, reservation.nights))}
+          tone="info"
+        />
       </div>
 
       <Tabs
@@ -140,7 +148,10 @@ export default function ReservationDetailPage() {
                   { label: t('detail.ratePlan'), value: stay.ratePlanName },
                   { label: t('columns.checkIn'), value: formatDate(stay.checkIn) },
                   { label: t('columns.checkOut'), value: formatDate(stay.checkOut) },
-                  { label: t('columns.nights'), value: `${stay.nights} ${t('common:units.night', { count: stay.nights })}` },
+                  {
+                    label: t('columns.nights'),
+                    value: `${stay.nights} ${t('common:units.night', { count: stay.nights })}`,
+                  },
                   {
                     label: t('detail.occupancy'),
                     value: `${stay.adults} ${t('common:units.adult', { count: stay.adults })}${
@@ -149,7 +160,10 @@ export default function ReservationDetailPage() {
                   },
                   { label: t('detail.arrivalTime'), value: reservation.arrivalTime ?? t('detail.notSpecified') },
                   { label: t('detail.checkedInAt'), value: stay.checkedInAt ? formatDateTime(stay.checkedInAt) : '-' },
-                  { label: t('detail.checkedOutAt'), value: stay.checkedOutAt ? formatDateTime(stay.checkedOutAt) : '-' },
+                  {
+                    label: t('detail.checkedOutAt'),
+                    value: stay.checkedOutAt ? formatDateTime(stay.checkedOutAt) : '-',
+                  },
                   { label: t('detail.createdAt'), value: formatDateTime(reservation.createdAt) },
                 ]}
               />
@@ -208,7 +222,10 @@ export default function ReservationDetailPage() {
                 <div className="flex items-center gap-3">
                   <Avatar name={reservation.primaryGuest.fullName} size="lg" />
                   <div className="min-w-0">
-                    <Link to={`/guests/${reservation.primaryGuestId}`} className="font-medium text-ink hover:text-brand">
+                    <Link
+                      to={`/guests/${reservation.primaryGuestId}`}
+                      className="font-medium text-ink hover:text-brand"
+                    >
                       {reservation.primaryGuest.fullName}
                     </Link>
                     <p className="text-sm text-ink-muted">{reservation.primaryGuest.nationality}</p>
@@ -218,11 +235,17 @@ export default function ReservationDetailPage() {
                   </div>
                 </div>
                 <div className="mt-4 space-y-2 text-sm">
-                  <a href={`mailto:${reservation.primaryGuest.email}`} className="flex items-center gap-2 text-ink-muted hover:text-brand">
+                  <a
+                    href={`mailto:${reservation.primaryGuest.email}`}
+                    className="flex items-center gap-2 text-ink-muted hover:text-brand"
+                  >
                     <Mail className="size-4" />
                     <span className="truncate">{reservation.primaryGuest.email}</span>
                   </a>
-                  <a href={`tel:${reservation.primaryGuest.phone}`} className="flex items-center gap-2 text-ink-muted hover:text-brand">
+                  <a
+                    href={`tel:${reservation.primaryGuest.phone}`}
+                    className="flex items-center gap-2 text-ink-muted hover:text-brand"
+                  >
                     <Phone className="size-4" />
                     {reservation.primaryGuest.phone}
                   </a>
@@ -289,19 +312,35 @@ export default function ReservationDetailPage() {
             <table className="w-full text-sm">
               <thead className="bg-surface-2">
                 <tr>
-                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.date')}</th>
-                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.description')}</th>
-                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.category')}</th>
-                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.quantity')}</th>
-                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('detail.unitPrice')}</th>
-                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('detail.vat')}</th>
-                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.amount')}</th>
+                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                    {t('common:fields.date')}
+                  </th>
+                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                    {t('common:fields.description')}
+                  </th>
+                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                    {t('common:fields.category')}
+                  </th>
+                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                    {t('common:fields.quantity')}
+                  </th>
+                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                    {t('detail.unitPrice')}
+                  </th>
+                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                    {t('detail.vat')}
+                  </th>
+                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                    {t('common:fields.amount')}
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {(folio?.items ?? []).map((item) => (
                   <tr key={item.id} className={item.voided ? 'opacity-50 line-through' : ''}>
-                    <td className="border-t border-line px-4 py-2.5 text-ink-muted">{formatDate(item.date, 'dd MMM')}</td>
+                    <td className="border-t border-line px-4 py-2.5 text-ink-muted">
+                      {formatDate(item.date, 'dd MMM')}
+                    </td>
                     <td className="border-t border-line px-4 py-2.5 text-ink">{item.description}</td>
                     <td className="border-t border-line px-4 py-2.5">
                       <Badge tone={L.folioCategory.tone(item.category)} size="sm">
@@ -309,9 +348,15 @@ export default function ReservationDetailPage() {
                       </Badge>
                     </td>
                     <td className="border-t border-line px-4 py-2.5 text-right tabular text-ink">{item.quantity}</td>
-                    <td className="border-t border-line px-4 py-2.5 text-right tabular text-ink">{formatMoney(item.unitPrice)}</td>
-                    <td className="border-t border-line px-4 py-2.5 text-right tabular text-ink-muted">{item.taxRate}%</td>
-                    <td className="border-t border-line px-4 py-2.5 text-right tabular font-medium text-ink">{formatMoney(item.total)}</td>
+                    <td className="border-t border-line px-4 py-2.5 text-right tabular text-ink">
+                      {formatMoney(item.unitPrice)}
+                    </td>
+                    <td className="border-t border-line px-4 py-2.5 text-right tabular text-ink-muted">
+                      {item.taxRate}%
+                    </td>
+                    <td className="border-t border-line px-4 py-2.5 text-right tabular font-medium text-ink">
+                      {formatMoney(item.total)}
+                    </td>
                   </tr>
                 ))}
                 {folio ? (
@@ -319,7 +364,9 @@ export default function ReservationDetailPage() {
                     <td colSpan={6} className="border-t-2 border-line px-4 py-3 text-right text-ink">
                       {t('common:fields.balance')}
                     </td>
-                    <td className="border-t-2 border-line px-4 py-3 text-right tabular text-ink">{formatMoney(folio.balance)}</td>
+                    <td className="border-t-2 border-line px-4 py-3 text-right tabular text-ink">
+                      {formatMoney(folio.balance)}
+                    </td>
                   </tr>
                 ) : null}
               </tbody>
@@ -334,8 +381,12 @@ export default function ReservationDetailPage() {
           <ol className="p-5">
             {[
               { label: t('detail.events.created'), at: reservation.createdAt, tone: 'brand' as const },
-              ...(stay.checkedInAt ? [{ label: t('detail.events.checkedIn'), at: stay.checkedInAt, tone: 'success' as const }] : []),
-              ...(stay.checkedOutAt ? [{ label: t('detail.events.checkedOut'), at: stay.checkedOutAt, tone: 'neutral' as const }] : []),
+              ...(stay.checkedInAt
+                ? [{ label: t('detail.events.checkedIn'), at: stay.checkedInAt, tone: 'success' as const }]
+                : []),
+              ...(stay.checkedOutAt
+                ? [{ label: t('detail.events.checkedOut'), at: stay.checkedOutAt, tone: 'neutral' as const }]
+                : []),
               ...(reservation.cancelledAt
                 ? [{ label: t('detail.events.cancelled'), at: reservation.cancelledAt, tone: 'danger' as const }]
                 : []),

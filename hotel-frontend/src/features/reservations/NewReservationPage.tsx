@@ -59,9 +59,18 @@ export default function NewReservationPage() {
 
   const { data: roomTypes } = useQuery(roomTypesQuery);
   const { data: ratePlans } = useQuery(ratePlansQuery);
-  const { data: companies } = useQuery({ queryKey: ['companies', 'all'], queryFn: () => guestsApi.companies({ pageSize: 100 }) });
-  const { data: calendar } = useQuery({ queryKey: ['rateCalendar'], queryFn: () => ratesApi.calendar({ from: dayIso(0), days: 120 }) });
-  const { data: availability } = useQuery({ queryKey: ['availability', 'new'], queryFn: () => reservationsApi.availability(dayIso(0), 90) });
+  const { data: companies } = useQuery({
+    queryKey: ['companies', 'all'],
+    queryFn: () => guestsApi.companies({ pageSize: 100 }),
+  });
+  const { data: calendar } = useQuery({
+    queryKey: ['rateCalendar'],
+    queryFn: () => ratesApi.calendar({ from: dayIso(0), days: 120 }),
+  });
+  const { data: availability } = useQuery({
+    queryKey: ['availability', 'new'],
+    queryFn: () => reservationsApi.availability(dayIso(0), 90),
+  });
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -176,13 +185,19 @@ export default function NewReservationPage() {
             <div
               className={cn(
                 'flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors',
-                index === step ? 'border-brand bg-brand-soft text-brand-ink' : index < step ? 'border-success/40 bg-success-soft text-success-ink' : 'border-line text-ink-muted',
+                index === step
+                  ? 'border-brand bg-brand-soft text-brand-ink'
+                  : index < step
+                    ? 'border-success/40 bg-success-soft text-success-ink'
+                    : 'border-line text-ink-muted',
               )}
             >
               {index < step ? <Check className="size-4" /> : <item.icon className="size-4" />}
               <span className="hidden sm:inline">{item.label}</span>
             </div>
-            {index < steps.length - 1 ? <div className={cn('h-px flex-1', index < step ? 'bg-success' : 'bg-line')} /> : null}
+            {index < steps.length - 1 ? (
+              <div className={cn('h-px flex-1', index < step ? 'bg-success' : 'bg-line')} />
+            ) : null}
           </div>
         ))}
       </div>
@@ -218,7 +233,10 @@ export default function NewReservationPage() {
                   <Select
                     {...form.register('ratePlanId')}
                     placeholder={t('validation.ratePlanRequired')}
-                    options={(ratePlans ?? []).map((plan) => ({ value: plan.id, label: `${plan.name} — ${L.boardType.label(plan.boardType)}` }))}
+                    options={(ratePlans ?? []).map((plan) => ({
+                      value: plan.id,
+                      label: `${plan.name} — ${L.boardType.label(plan.boardType)}`,
+                    }))}
                   />
                 </Field>
                 <Field label={t('wizard.adults')} required error={form.formState.errors.adults?.message}>
@@ -230,10 +248,16 @@ export default function NewReservationPage() {
               </div>
 
               {minAvailable !== null ? (
-                <div className="mx-5 mb-5 rounded-lg border px-3 py-2.5 text-sm"
-                  style={{ borderColor: minAvailable > 3 ? 'var(--c-success)' : minAvailable > 0 ? 'var(--c-warning)' : 'var(--c-danger)' }}
+                <div
+                  className="mx-5 mb-5 rounded-lg border px-3 py-2.5 text-sm"
+                  style={{
+                    borderColor:
+                      minAvailable > 3 ? 'var(--c-success)' : minAvailable > 0 ? 'var(--c-warning)' : 'var(--c-danger)',
+                  }}
                 >
-                  {minAvailable > 0 ? t('wizard.availabilityOk', { count: minAvailable }) : t('wizard.availabilityNone')}
+                  {minAvailable > 0
+                    ? t('wizard.availabilityOk', { count: minAvailable })
+                    : t('wizard.availabilityNone')}
                 </div>
               ) : null}
 
@@ -278,7 +302,10 @@ export default function NewReservationPage() {
                   <Select {...form.register('paymentType')} options={L.paymentType.options} />
                 </Field>
                 <Field label={t('detail.specialRequests')} className="sm:col-span-2">
-                  <Textarea {...form.register('specialRequests')} placeholder={t('wizard.specialRequestsPlaceholder')} />
+                  <Textarea
+                    {...form.register('specialRequests')}
+                    placeholder={t('wizard.specialRequestsPlaceholder')}
+                  />
                 </Field>
               </div>
             </>
@@ -318,8 +345,12 @@ export default function NewReservationPage() {
                     <table className="w-full text-sm">
                       <thead className="bg-surface-2">
                         <tr>
-                          <th className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('columns.nights')}</th>
-                          <th className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.price')}</th>
+                          <th className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                            {t('columns.nights')}
+                          </th>
+                          <th className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                            {t('common:fields.price')}
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -338,7 +369,12 @@ export default function NewReservationPage() {
           ) : null}
 
           <div className="flex items-center justify-between border-t border-line px-5 py-4">
-            <Button variant="outline" icon={<ArrowLeft className="size-4" />} onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={step === 0}>
+            <Button
+              variant="outline"
+              icon={<ArrowLeft className="size-4" />}
+              onClick={() => setStep((value) => Math.max(0, value - 1))}
+              disabled={step === 0}
+            >
               {t('common:actions.back')}
             </Button>
             {step < steps.length - 1 ? (
@@ -368,7 +404,11 @@ export default function NewReservationPage() {
                     {selectedRoomType.sizeSqm} m² · {t('wizard.maxOccupancy', { count: selectedRoomType.maxOccupancy })}
                   </p>
                 </div>
-                {selectedPlan ? <Badge tone={L.boardType.tone(selectedPlan.boardType)}>{L.boardType.label(selectedPlan.boardType)}</Badge> : null}
+                {selectedPlan ? (
+                  <Badge tone={L.boardType.tone(selectedPlan.boardType)}>
+                    {L.boardType.label(selectedPlan.boardType)}
+                  </Badge>
+                ) : null}
               </div>
             ) : (
               <p className="text-sm text-ink-subtle">{t('wizard.priceHint')}</p>
@@ -400,7 +440,9 @@ export default function NewReservationPage() {
               <div className="rounded-lg bg-surface-2 p-3 text-xs text-ink-muted">
                 <p className="font-medium text-ink">{selectedPlan.name}</p>
                 <p className="mt-1">{selectedPlan.description}</p>
-                <p className="mt-1.5">{selectedPlan.isRefundable ? t('wizard.refundable') : t('wizard.nonRefundable')}</p>
+                <p className="mt-1.5">
+                  {selectedPlan.isRefundable ? t('wizard.refundable') : t('wizard.nonRefundable')}
+                </p>
               </div>
             ) : null}
           </div>

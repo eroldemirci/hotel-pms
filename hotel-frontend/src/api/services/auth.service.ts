@@ -18,19 +18,17 @@ function sessionFor(user: User): AuthSession {
 
 export const authApi = {
   login: (payload: LoginPayload) =>
-    request<AuthSession>(
-      { method: 'POST', url: endpoints.auth.login, data: payload },
-      () =>
-        mock(() => {
-          const user = db.users.find((u) => u.email.toLowerCase() === payload.email.trim().toLowerCase()) ?? db.demoUser;
-          if (user.status === 'suspended') {
-            throw { status: 403, code: 'account_suspended' };
-          }
-          const session = sessionFor(user);
-          tokenStore.set(session.accessToken, session.refreshToken);
-          localStorage.setItem('hpms.property_id', db.property.id);
-          return session;
-        }, 520),
+    request<AuthSession>({ method: 'POST', url: endpoints.auth.login, data: payload }, () =>
+      mock(() => {
+        const user = db.users.find((u) => u.email.toLowerCase() === payload.email.trim().toLowerCase()) ?? db.demoUser;
+        if (user.status === 'suspended') {
+          throw { status: 403, code: 'account_suspended' };
+        }
+        const session = sessionFor(user);
+        tokenStore.set(session.accessToken, session.refreshToken);
+        localStorage.setItem('hpms.property_id', db.property.id);
+        return session;
+      }, 520),
     ),
 
   me: () =>
@@ -66,7 +64,9 @@ export const settingsApi = {
   users: (params: { search?: string; page?: number; pageSize?: number } = {}) =>
     request<Paginated<User>>({ method: 'GET', url: endpoints.settings.users, params }, () =>
       mock(() => {
-        const filtered = db.users.filter((user) => matchesSearch([user.fullName, user.email, user.roleName], params.search));
+        const filtered = db.users.filter((user) =>
+          matchesSearch([user.fullName, user.email, user.roleName], params.search),
+        );
         return paginate(filtered, params.page, params.pageSize ?? 20);
       }),
     ),

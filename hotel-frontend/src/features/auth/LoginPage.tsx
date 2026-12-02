@@ -122,7 +122,11 @@ export default function LoginPage() {
             </Field>
 
             <div className="flex items-center justify-between">
-              <Checkbox label={t('rememberMe')} checked={remember} onChange={(event) => setRemember(event.target.checked)} />
+              <Checkbox
+                label={t('rememberMe')}
+                checked={remember}
+                onChange={(event) => setRemember(event.target.checked)}
+              />
               <button type="button" className="text-sm text-brand hover:underline">
                 {t('forgotPassword')}
               </button>

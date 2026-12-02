@@ -44,7 +44,15 @@ export interface RoomType extends AuditFields {
   isActive: boolean;
 }
 
-export const ROOM_STATUSES = ['vacant_clean', 'vacant_dirty', 'occupied_clean', 'occupied_dirty', 'inspected', 'out_of_order', 'out_of_service'] as const;
+export const ROOM_STATUSES = [
+  'vacant_clean',
+  'vacant_dirty',
+  'occupied_clean',
+  'occupied_dirty',
+  'inspected',
+  'out_of_order',
+  'out_of_service',
+] as const;
 export type RoomStatus = (typeof ROOM_STATUSES)[number];
 
 export const HOUSEKEEPING_STATUSES = ['clean', 'dirty', 'inspected', 'pickup'] as const;

@@ -1,6 +1,13 @@
 import type { AuditFields, DateOnly, DateTime, ID } from './common';
 
-export const HK_TASK_TYPES = ['departure_clean', 'stayover_clean', 'deep_clean', 'turndown', 'inspection', 'linen_change'] as const;
+export const HK_TASK_TYPES = [
+  'departure_clean',
+  'stayover_clean',
+  'deep_clean',
+  'turndown',
+  'inspection',
+  'linen_change',
+] as const;
 export type HousekeepingTaskType = (typeof HK_TASK_TYPES)[number];
 
 export const HK_TASK_STATUSES = ['pending', 'in_progress', 'done', 'inspected', 'blocked'] as const;
@@ -49,7 +56,16 @@ export interface LostAndFoundItem extends AuditFields {
 export const WORK_ORDER_STATUSES = ['open', 'assigned', 'in_progress', 'on_hold', 'resolved', 'closed'] as const;
 export type WorkOrderStatus = (typeof WORK_ORDER_STATUSES)[number];
 
-export const WORK_ORDER_CATEGORIES = ['electrical', 'plumbing', 'hvac', 'furniture', 'electronics', 'it', 'painting', 'other'] as const;
+export const WORK_ORDER_CATEGORIES = [
+  'electrical',
+  'plumbing',
+  'hvac',
+  'furniture',
+  'electronics',
+  'it',
+  'painting',
+  'other',
+] as const;
 export type WorkOrderCategory = (typeof WORK_ORDER_CATEGORIES)[number];
 
 export interface WorkOrder extends AuditFields {

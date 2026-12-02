@@ -133,7 +133,12 @@ function AddPaymentModal({ folio, open, onClose }: { folio: Folio | null; open: 
           />
         </Field>
         <Field label={t('common:fields.amount')}>
-          <Input type="number" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder={String(folio?.balance ?? '')} />
+          <Input
+            type="number"
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
+            placeholder={String(folio?.balance ?? '')}
+          />
         </Field>
         <Checkbox
           label={t('folios.collectFullBalance')}
@@ -159,7 +164,8 @@ export default function FoliosPage() {
 
   const folios = useQuery({
     queryKey: ['folios', page, search, status, onlyBalance],
-    queryFn: () => billingApi.folios({ page, pageSize: 20, search, status: status || undefined, onlyWithBalance: onlyBalance }),
+    queryFn: () =>
+      billingApi.folios({ page, pageSize: 20, search, status: status || undefined, onlyWithBalance: onlyBalance }),
   });
 
   const detail = useQuery({
@@ -205,14 +211,28 @@ export default function FoliosPage() {
       ),
     },
     { key: 'items', header: t('folios.items'), align: 'center', hideBelow: 'lg', cell: (row) => row.items.length },
-    { key: 'charges', header: t('folios.charges'), align: 'right', hideBelow: 'md', cell: (row) => formatMoney(row.chargesTotal) },
-    { key: 'payments', header: t('folios.payments'), align: 'right', hideBelow: 'md', cell: (row) => formatMoney(row.paymentsTotal) },
+    {
+      key: 'charges',
+      header: t('folios.charges'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatMoney(row.chargesTotal),
+    },
+    {
+      key: 'payments',
+      header: t('folios.payments'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatMoney(row.paymentsTotal),
+    },
     {
       key: 'balance',
       header: t('common:fields.balance'),
       align: 'right',
       cell: (row) => (
-        <span className={row.balance > 0 ? 'font-semibold text-danger' : 'text-success'}>{formatMoney(row.balance)}</span>
+        <span className={row.balance > 0 ? 'font-semibold text-danger' : 'text-success'}>
+          {formatMoney(row.balance)}
+        </span>
       ),
     },
     {
@@ -224,16 +244,31 @@ export default function FoliosPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('folios.title')}
-        description={t('folios.description')}
-      />
+      <PageHeader title={t('folios.title')} description={t('folios.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('folios.stats.open')} value={summary?.openCount ?? 0} icon={<Receipt className="size-4" />} tone="brand" />
-        <MiniStat label={t('folios.stats.openBalance')} value={formatMoney(summary?.openBalance ?? 0, 'TRY', true)} tone="danger" icon={<BadgeDollarSign className="size-4" />} />
-        <MiniStat label={t('folios.stats.cityLedger')} value={formatMoney(summary?.cityLedger ?? 0, 'TRY', true)} tone="gold" />
-        <MiniStat label={t('folios.stats.highBalance')} value={highBalance} tone={highBalance ? 'warning' : 'success'} />
+        <MiniStat
+          label={t('folios.stats.open')}
+          value={summary?.openCount ?? 0}
+          icon={<Receipt className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('folios.stats.openBalance')}
+          value={formatMoney(summary?.openBalance ?? 0, 'TRY', true)}
+          tone="danger"
+          icon={<BadgeDollarSign className="size-4" />}
+        />
+        <MiniStat
+          label={t('folios.stats.cityLedger')}
+          value={formatMoney(summary?.cityLedger ?? 0, 'TRY', true)}
+          tone="gold"
+        />
+        <MiniStat
+          label={t('folios.stats.highBalance')}
+          value={highBalance}
+          tone={highBalance ? 'warning' : 'success'}
+        />
       </div>
 
       <Card className="overflow-hidden">
@@ -319,7 +354,11 @@ export default function FoliosPage() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <MiniStat label={t('folios.charges')} value={formatMoney(detail.data.chargesTotal, 'TRY', true)} />
               <MiniStat label={t('folios.tax')} value={formatMoney(detail.data.taxTotal, 'TRY', true)} />
-              <MiniStat label={t('folios.payments')} value={formatMoney(detail.data.paymentsTotal, 'TRY', true)} tone="success" />
+              <MiniStat
+                label={t('folios.payments')}
+                value={formatMoney(detail.data.paymentsTotal, 'TRY', true)}
+                tone="success"
+              />
               <MiniStat
                 label={t('common:fields.balance')}
                 value={formatMoney(detail.data.balance, 'TRY', true)}
@@ -328,21 +367,32 @@ export default function FoliosPage() {
             </div>
 
             <Card className="overflow-hidden">
-              <CardHeader title={t('folios.folioItems')} description={t('folios.recordCount', { count: detail.data.items.length })} />
+              <CardHeader
+                title={t('folios.folioItems')}
+                description={t('folios.recordCount', { count: detail.data.items.length })}
+              />
               <div className="max-h-[50vh] overflow-y-auto">
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-surface-2">
                     <tr>
-                      <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.date')}</th>
-                      <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.description')}</th>
-                      <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.amount')}</th>
+                      <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                        {t('common:fields.date')}
+                      </th>
+                      <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                        {t('common:fields.description')}
+                      </th>
+                      <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                        {t('common:fields.amount')}
+                      </th>
                       <th className="w-10" />
                     </tr>
                   </thead>
                   <tbody>
                     {detail.data.items.map((item) => (
                       <tr key={item.id} className={item.voided ? 'opacity-50' : ''}>
-                        <td className="border-t border-line px-3 py-2 text-ink-muted">{formatDate(item.date, 'dd MMM')}</td>
+                        <td className="border-t border-line px-3 py-2 text-ink-muted">
+                          {formatDate(item.date, 'dd MMM')}
+                        </td>
                         <td className="border-t border-line px-3 py-2">
                           <p className={item.voided ? 'text-ink line-through' : 'text-ink'}>{item.description}</p>
                           <div className="mt-0.5 flex items-center gap-1.5">
@@ -381,7 +431,9 @@ export default function FoliosPage() {
         ) : null}
       </Drawer>
 
-      {selectedId ? <PostChargeModal folioId={selectedId} open={chargeOpen} onClose={() => setChargeOpen(false)} /> : null}
+      {selectedId ? (
+        <PostChargeModal folioId={selectedId} open={chargeOpen} onClose={() => setChargeOpen(false)} />
+      ) : null}
       <AddPaymentModal folio={detail.data ?? null} open={paymentOpen} onClose={() => setPaymentOpen(false)} />
     </>
   );

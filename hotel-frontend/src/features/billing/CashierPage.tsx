@@ -28,7 +28,9 @@ export default function CashierPage() {
     onSuccess: (shift) => {
       const variance = shift.variance ?? 0;
       toast[variance === 0 ? 'success' : 'warning'](
-        variance === 0 ? t('cashier.closedBalanced') : t('cashier.closedWithVariance', { amount: formatMoney(variance) }),
+        variance === 0
+          ? t('cashier.closedBalanced')
+          : t('cashier.closedWithVariance', { amount: formatMoney(variance) }),
       );
       setClosing(null);
       setCountedCash('');
@@ -52,17 +54,40 @@ export default function CashierPage() {
         </div>
       ),
     },
-    { key: 'closed', header: t('cashier.closedAt'), hideBelow: 'md', cell: (row) => (row.closedAt ? formatDateTime(row.closedAt) : '—') },
-    { key: 'float', header: t('cashier.openingFloat'), align: 'right', hideBelow: 'lg', cell: (row) => formatMoney(row.openingFloat) },
-    { key: 'expected', header: t('cashier.expectedCash'), align: 'right', cell: (row) => formatMoney(row.expectedCash) },
-    { key: 'counted', header: t('cashier.countedCash'), align: 'right', hideBelow: 'sm', cell: (row) => (row.countedCash !== undefined ? formatMoney(row.countedCash) : '—') },
+    {
+      key: 'closed',
+      header: t('cashier.closedAt'),
+      hideBelow: 'md',
+      cell: (row) => (row.closedAt ? formatDateTime(row.closedAt) : '—'),
+    },
+    {
+      key: 'float',
+      header: t('cashier.openingFloat'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatMoney(row.openingFloat),
+    },
+    {
+      key: 'expected',
+      header: t('cashier.expectedCash'),
+      align: 'right',
+      cell: (row) => formatMoney(row.expectedCash),
+    },
+    {
+      key: 'counted',
+      header: t('cashier.countedCash'),
+      align: 'right',
+      hideBelow: 'sm',
+      cell: (row) => (row.countedCash !== undefined ? formatMoney(row.countedCash) : '—'),
+    },
     {
       key: 'variance',
       header: t('cashier.variance'),
       align: 'right',
       cell: (row) => {
         if (row.variance === undefined) return <span className="text-ink-subtle">—</span>;
-        const tone = row.variance === 0 ? 'text-success' : Math.abs(row.variance) > 200 ? 'text-danger' : 'text-warning';
+        const tone =
+          row.variance === 0 ? 'text-success' : Math.abs(row.variance) > 200 ? 'text-danger' : 'text-warning';
         return <span className={`font-medium ${tone}`}>{formatMoney(row.variance)}</span>;
       },
     },
@@ -97,15 +122,22 @@ export default function CashierPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('cashier.title')}
-        description={t('cashier.description')}
-      />
+      <PageHeader title={t('cashier.title')} description={t('cashier.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('cashier.stats.openShift')} value={openShift ? 1 : 0} icon={<Wallet className="size-4" />} tone={openShift ? 'info' : 'neutral'} />
+        <MiniStat
+          label={t('cashier.stats.openShift')}
+          value={openShift ? 1 : 0}
+          icon={<Wallet className="size-4" />}
+          tone={openShift ? 'info' : 'neutral'}
+        />
         <MiniStat label={t('cashier.stats.closedShifts')} value={closed.length} tone="neutral" />
-        <MiniStat label={t('cashier.stats.withVariance')} value={withVariance} tone={withVariance ? 'warning' : 'success'} icon={<Scale className="size-4" />} />
+        <MiniStat
+          label={t('cashier.stats.withVariance')}
+          value={withVariance}
+          tone={withVariance ? 'warning' : 'success'}
+          icon={<Scale className="size-4" />}
+        />
         <MiniStat
           label={t('cashier.stats.totalVariance')}
           value={formatMoney(totalVariance)}
@@ -116,7 +148,10 @@ export default function CashierPage() {
 
       {openShift ? (
         <Card className="mb-4 border-info/40">
-          <CardHeader title={t('cashier.stats.openShift')} description={`${openShift.userName} · ${formatDateTime(openShift.openedAt)}`} />
+          <CardHeader
+            title={t('cashier.stats.openShift')}
+            description={`${openShift.userName} · ${formatDateTime(openShift.openedAt)}`}
+          />
           <div className="p-5">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {Object.entries(openShift.totalsByMethod).map(([method, amount]) => (
@@ -150,7 +185,9 @@ export default function CashierPage() {
         open={Boolean(closing)}
         onClose={() => setClosing(null)}
         title={t('cashier.countTitle')}
-        description={closing ? `${closing.userName} · ${t('cashier.openedAt', { date: formatDateTime(closing.openedAt) })}` : ''}
+        description={
+          closing ? `${closing.userName} · ${t('cashier.openedAt', { date: formatDateTime(closing.openedAt) })}` : ''
+        }
         size="sm"
         footer={
           <>

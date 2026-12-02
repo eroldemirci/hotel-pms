@@ -42,7 +42,11 @@ describe('sortBy', () => {
   it('keeps missing values last in both directions', () => {
     const rows = [{ v: 2 }, { v: undefined }, { v: 1 }, { v: null }, { v: 3 }];
     expect(sortBy(rows, 'v').map((r) => r.v)).toEqual([1, 2, 3, undefined, null]);
-    expect(sortBy(rows, 'v', 'desc').map((r) => r.v).slice(0, 3)).toEqual([3, 2, 1]);
+    expect(
+      sortBy(rows, 'v', 'desc')
+        .map((r) => r.v)
+        .slice(0, 3),
+    ).toEqual([3, 2, 1]);
   });
 
   it('does not mutate the input', () => {

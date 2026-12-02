@@ -59,7 +59,11 @@ export function StatCard({
     <Card className={cn('p-4', className)}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm text-ink-muted">{label}</p>
-        {icon ? <span className={cn('inline-flex size-8 items-center justify-center rounded-lg shrink-0', accentClass)}>{icon}</span> : null}
+        {icon ? (
+          <span className={cn('inline-flex size-8 items-center justify-center rounded-lg shrink-0', accentClass)}>
+            {icon}
+          </span>
+        ) : null}
       </div>
       {loading ? (
         <Skeleton className="mt-3 h-8 w-24" />
@@ -69,7 +73,13 @@ export function StatCard({
       <div className="mt-1.5 flex items-center gap-2 min-h-5">
         {delta !== undefined && !loading ? (
           <span className={cn('inline-flex items-center gap-0.5 text-xs font-medium tabular', deltaTone)}>
-            {positive ? <ArrowUpRight className="size-3.5" /> : negative ? <ArrowDownRight className="size-3.5" /> : <Minus className="size-3.5" />}
+            {positive ? (
+              <ArrowUpRight className="size-3.5" />
+            ) : negative ? (
+              <ArrowDownRight className="size-3.5" />
+            ) : (
+              <Minus className="size-3.5" />
+            )}
             {formatPercent(Math.abs(delta))}
           </span>
         ) : null}

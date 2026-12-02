@@ -61,28 +61,45 @@ export default function InvoicesPage() {
         <div className="min-w-0">
           <p className="truncate text-sm text-ink">{row.billTo.name}</p>
           {row.billTo.taxNumber ? (
-            <p className="text-xs text-ink-subtle tabular">{t('invoices.taxNumberShort', { number: row.billTo.taxNumber })}</p>
+            <p className="text-xs text-ink-subtle tabular">
+              {t('invoices.taxNumberShort', { number: row.billTo.taxNumber })}
+            </p>
           ) : null}
         </div>
       ),
     },
-    { key: 'issue', header: t('invoices.issueDate'), align: 'right', hideBelow: 'md', cell: (row) => formatDate(row.issueDate) },
+    {
+      key: 'issue',
+      header: t('invoices.issueDate'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatDate(row.issueDate),
+    },
     {
       key: 'due',
       header: t('invoices.dueDate'),
       align: 'right',
       hideBelow: 'lg',
       cell: (row) => (
-        <span className={row.status === 'overdue' ? 'font-medium text-danger' : 'text-ink'}>{formatDate(row.dueDate)}</span>
+        <span className={row.status === 'overdue' ? 'font-medium text-danger' : 'text-ink'}>
+          {formatDate(row.dueDate)}
+        </span>
       ),
     },
-    { key: 'total', header: t('common:fields.amount'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal)}</span> },
+    {
+      key: 'total',
+      header: t('common:fields.amount'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal)}</span>,
+    },
     {
       key: 'balance',
       header: t('invoices.remaining'),
       align: 'right',
       hideBelow: 'sm',
-      cell: (row) => <span className={row.balance > 0 ? 'text-danger' : 'text-success'}>{formatMoney(row.balance)}</span>,
+      cell: (row) => (
+        <span className={row.balance > 0 ? 'text-danger' : 'text-success'}>{formatMoney(row.balance)}</span>
+      ),
     },
     {
       key: 'status',
@@ -90,7 +107,11 @@ export default function InvoicesPage() {
       cell: (row) => (
         <div className="flex flex-col items-start gap-1">
           <Badge tone={L.invoiceStatus.tone(row.status)}>{L.invoiceStatus.label(row.status)}</Badge>
-          {row.eInvoiceStatus === 'rejected' ? <Badge tone="danger" size="sm">{t('invoices.taxAuthorityRejected')}</Badge> : null}
+          {row.eInvoiceStatus === 'rejected' ? (
+            <Badge tone="danger" size="sm">
+              {t('invoices.taxAuthorityRejected')}
+            </Badge>
+          ) : null}
         </div>
       ),
     },
@@ -98,15 +119,25 @@ export default function InvoicesPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('invoices.title')}
-        description={t('invoices.description')}
-      />
+      <PageHeader title={t('invoices.title')} description={t('invoices.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('invoices.stats.issued')} value={summary?.issuedCount ?? 0} icon={<FileText className="size-4" />} tone="brand" />
-        <MiniStat label={t('common:fields.total')} value={formatMoney(summary?.issuedAmount ?? 0, 'TRY', true)} tone="success" />
-        <MiniStat label={t('invoices.stats.outstanding')} value={formatMoney(summary?.outstanding ?? 0, 'TRY', true)} tone="warning" />
+        <MiniStat
+          label={t('invoices.stats.issued')}
+          value={summary?.issuedCount ?? 0}
+          icon={<FileText className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('common:fields.total')}
+          value={formatMoney(summary?.issuedAmount ?? 0, 'TRY', true)}
+          tone="success"
+        />
+        <MiniStat
+          label={t('invoices.stats.outstanding')}
+          value={formatMoney(summary?.outstanding ?? 0, 'TRY', true)}
+          tone="warning"
+        />
         <MiniStat
           label={t('invoices.stats.overdueRejected')}
           value={`${overdue} / ${rejected}`}
@@ -150,7 +181,13 @@ export default function InvoicesPage() {
         />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
 
@@ -162,7 +199,11 @@ export default function InvoicesPage() {
         width="md"
         footer={
           selected?.status === 'draft' ? (
-            <Button icon={<Send className="size-4" />} loading={issueMutation.isPending} onClick={() => issueMutation.mutate(selected.id)}>
+            <Button
+              icon={<Send className="size-4" />}
+              loading={issueMutation.isPending}
+              onClick={() => issueMutation.mutate(selected.id)}
+            >
               {t('invoices.sendAction')}
             </Button>
           ) : null
@@ -171,10 +212,20 @@ export default function InvoicesPage() {
         {selected ? (
           <div className="space-y-5">
             <div className="flex flex-wrap gap-2">
-              <Badge tone={L.invoiceStatus.tone(selected.status)} dot>{L.invoiceStatus.label(selected.status)}</Badge>
+              <Badge tone={L.invoiceStatus.tone(selected.status)} dot>
+                {L.invoiceStatus.label(selected.status)}
+              </Badge>
               <Badge tone="neutral">{invoiceTypeLabel(selected.type)}</Badge>
               {selected.eInvoiceStatus ? (
-                <Badge tone={selected.eInvoiceStatus === 'accepted' ? 'success' : selected.eInvoiceStatus === 'rejected' ? 'danger' : 'info'}>
+                <Badge
+                  tone={
+                    selected.eInvoiceStatus === 'accepted'
+                      ? 'success'
+                      : selected.eInvoiceStatus === 'rejected'
+                        ? 'danger'
+                        : 'info'
+                  }
+                >
                   {t(`invoices.eInvoiceStatuses.${selected.eInvoiceStatus}`)}
                 </Badge>
               ) : null}
@@ -186,7 +237,9 @@ export default function InvoicesPage() {
                 { label: t('invoices.billTo'), value: selected.billTo.name },
                 {
                   label: t('invoices.taxOfficeNumber'),
-                  value: selected.billTo.taxOffice ? `${selected.billTo.taxOffice} · ${selected.billTo.taxNumber}` : '—',
+                  value: selected.billTo.taxOffice
+                    ? `${selected.billTo.taxOffice} · ${selected.billTo.taxNumber}`
+                    : '—',
                 },
                 { label: t('invoices.address'), value: selected.billTo.address },
                 { label: t('common:fields.email'), value: selected.billTo.email },
@@ -202,11 +255,21 @@ export default function InvoicesPage() {
               <table className="w-full text-sm">
                 <thead className="bg-surface-2">
                   <tr>
-                    <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.description')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.quantity')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('reservations:detail.unitPrice')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('reservations:detail.vat')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('common:fields.amount')}</th>
+                    <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('common:fields.description')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('common:fields.quantity')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('reservations:detail.unitPrice')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('reservations:detail.vat')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('common:fields.amount')}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -242,7 +305,9 @@ export default function InvoicesPage() {
               </div>
               <div className="flex justify-between font-semibold">
                 <span className="text-ink">{t('invoices.remaining')}</span>
-                <span className={selected.balance > 0 ? 'tabular text-danger' : 'tabular text-success'}>{formatMoney(selected.balance)}</span>
+                <span className={selected.balance > 0 ? 'tabular text-danger' : 'tabular text-success'}>
+                  {formatMoney(selected.balance)}
+                </span>
               </div>
             </div>
           </div>

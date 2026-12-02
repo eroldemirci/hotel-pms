@@ -1,6 +1,11 @@
 import type {
-  AvailabilityDay, CreateReservationPayload, Paginated, Reservation,
-  ReservationSearchParams, RoomStay, TapeChartBar,
+  AvailabilityDay,
+  CreateReservationPayload,
+  Paginated,
+  Reservation,
+  ReservationSearchParams,
+  RoomStay,
+  TapeChartBar,
 } from '@/types';
 import { makeId, matchesSearch, paginate } from '@/lib/utils';
 import { dayIso } from '../mock/context';
@@ -241,58 +246,60 @@ export const reservationsApi = {
     ),
 
   assignRoom: (id: string, stayId: string, roomId: string) =>
-    request<Reservation>(
-      { method: 'POST', url: endpoints.reservations.assignRoom(id, stayId), data: { roomId } },
-      () =>
-        mock(() => {
-          const reservation = db.reservations.find((r) => r.id === id)!;
-          const stay = reservation.roomStays.find((s) => s.id === stayId)!;
-          const room = db.rooms.find((r) => r.id === roomId)!;
-          stay.roomId = room.id;
-          stay.roomNumber = room.number;
-          reservation.updatedAt = new Date().toISOString();
-          return reservation;
-        }, 300),
+    request<Reservation>({ method: 'POST', url: endpoints.reservations.assignRoom(id, stayId), data: { roomId } }, () =>
+      mock(() => {
+        const reservation = db.reservations.find((r) => r.id === id)!;
+        const stay = reservation.roomStays.find((s) => s.id === stayId)!;
+        const room = db.rooms.find((r) => r.id === roomId)!;
+        stay.roomId = room.id;
+        stay.roomNumber = room.number;
+        reservation.updatedAt = new Date().toISOString();
+        return reservation;
+      }, 300),
     ),
 
   /** Per-room-type daily availability; overbooking checks read from this. */
   availability: (from = dayIso(0), days = 30) =>
-    request<AvailabilityDay[]>({ method: 'GET', url: endpoints.reservations.availability, params: { from, days } }, () =>
-      mock(() => {
-        const rows: AvailabilityDay[] = [];
-        const start = Date.parse(from);
-        for (let offset = 0; offset < days; offset += 1) {
-          const date = new Date(start + offset * 86_400_000).toISOString().slice(0, 10);
-          db.roomTypes.forEach((roomType) => {
-            const totalRooms = db.rooms.filter((r) => r.roomTypeId === roomType.id).length;
-            const outOfOrder = db.rooms.filter((r) => r.roomTypeId === roomType.id && r.status === 'out_of_order').length;
-            const stays = db.reservations.filter(
-              (r) =>
-                ACTIVE.includes(r.status) &&
-                r.roomStays[0].roomTypeId === roomType.id &&
-                r.checkIn <= date &&
-                r.checkOut > date,
-            );
-            const booked = stays.length;
-            const revenue = stays.reduce(
-              (acc, r) => acc + (r.roomStays[0].nightlyRates.find((n) => n.date === date)?.price ?? 0),
-              0,
-            );
-            const sellable = totalRooms - outOfOrder;
-            rows.push({
-              date,
-              roomTypeId: roomType.id,
-              totalRooms,
-              outOfOrder,
-              booked,
-              available: sellable - booked,
-              occupancyRate: sellable ? Math.round((booked / sellable) * 1000) / 10 : 0,
-              averageRate: booked ? Math.round(revenue / booked) : 0,
+    request<AvailabilityDay[]>(
+      { method: 'GET', url: endpoints.reservations.availability, params: { from, days } },
+      () =>
+        mock(() => {
+          const rows: AvailabilityDay[] = [];
+          const start = Date.parse(from);
+          for (let offset = 0; offset < days; offset += 1) {
+            const date = new Date(start + offset * 86_400_000).toISOString().slice(0, 10);
+            db.roomTypes.forEach((roomType) => {
+              const totalRooms = db.rooms.filter((r) => r.roomTypeId === roomType.id).length;
+              const outOfOrder = db.rooms.filter(
+                (r) => r.roomTypeId === roomType.id && r.status === 'out_of_order',
+              ).length;
+              const stays = db.reservations.filter(
+                (r) =>
+                  ACTIVE.includes(r.status) &&
+                  r.roomStays[0].roomTypeId === roomType.id &&
+                  r.checkIn <= date &&
+                  r.checkOut > date,
+              );
+              const booked = stays.length;
+              const revenue = stays.reduce(
+                (acc, r) => acc + (r.roomStays[0].nightlyRates.find((n) => n.date === date)?.price ?? 0),
+                0,
+              );
+              const sellable = totalRooms - outOfOrder;
+              rows.push({
+                date,
+                roomTypeId: roomType.id,
+                totalRooms,
+                outOfOrder,
+                booked,
+                available: sellable - booked,
+                occupancyRate: sellable ? Math.round((booked / sellable) * 1000) / 10 : 0,
+                averageRate: booked ? Math.round(revenue / booked) : 0,
+              });
             });
-          });
-        }
-        return rows;
-      }, 380),
+          }
+          return rows;
+        }, 380),
     ),
 
   tapeChart: (from = dayIso(-2), days = 21) =>

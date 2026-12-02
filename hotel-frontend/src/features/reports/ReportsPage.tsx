@@ -63,12 +63,22 @@ export default function ReportsPage() {
       align: 'right',
       cell: (row) => {
         const diff = row.onTheBooksRooms - row.lastYearRooms;
-        return <span className={cn('font-medium', diff >= 0 ? 'text-success' : 'text-danger')}>{diff > 0 ? '+' : ''}{diff}</span>;
+        return (
+          <span className={cn('font-medium', diff >= 0 ? 'text-success' : 'text-danger')}>
+            {diff > 0 ? '+' : ''}
+            {diff}
+          </span>
+        );
       },
     },
     { key: 'pickup', header: t('pace.pickup7'), align: 'right', hideBelow: 'lg', cell: (row) => row.pickupLast7Days },
     { key: 'budget', header: t('pace.budget'), align: 'right', hideBelow: 'xl', cell: (row) => row.budgetRooms },
-    { key: 'revenue', header: t('revenue'), align: 'right', cell: (row) => formatMoney(row.onTheBooksRevenue, 'TRY', true) },
+    {
+      key: 'revenue',
+      header: t('revenue'),
+      align: 'right',
+      cell: (row) => formatMoney(row.onTheBooksRevenue, 'TRY', true),
+    },
   ];
 
   const forecastColumns: Column<ForecastRow>[] = [
@@ -80,14 +90,35 @@ export default function ReportsPage() {
       header: t('forecast.forecastOccupancy'),
       align: 'right',
       cell: (row) => (
-        <span className={cn(row.forecastOccupancy >= 90 ? 'text-danger' : row.forecastOccupancy >= 75 ? 'text-success' : 'text-ink')}>
+        <span
+          className={cn(
+            row.forecastOccupancy >= 90 ? 'text-danger' : row.forecastOccupancy >= 75 ? 'text-success' : 'text-ink',
+          )}
+        >
           {formatPercent(row.forecastOccupancy, 0)}
         </span>
       ),
     },
-    { key: 'adr', header: t('forecast.forecastAdr'), align: 'right', hideBelow: 'md', cell: (row) => formatMoney(row.forecastAdr) },
-    { key: 'group', header: t('forecast.groupBlock'), align: 'right', hideBelow: 'xl', cell: (row) => row.groupBlockRooms },
-    { key: 'revenue', header: t('forecast.forecastRevenue'), align: 'right', cell: (row) => formatMoney(row.forecastRevenue, 'TRY', true) },
+    {
+      key: 'adr',
+      header: t('forecast.forecastAdr'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatMoney(row.forecastAdr),
+    },
+    {
+      key: 'group',
+      header: t('forecast.groupBlock'),
+      align: 'right',
+      hideBelow: 'xl',
+      cell: (row) => row.groupBlockRooms,
+    },
+    {
+      key: 'revenue',
+      header: t('forecast.forecastRevenue'),
+      align: 'right',
+      cell: (row) => formatMoney(row.forecastRevenue, 'TRY', true),
+    },
   ];
 
   const segmentColumns: Column<SegmentBreakdown>[] = [
@@ -96,7 +127,12 @@ export default function ReportsPage() {
       header: t('channels:columns.channel'),
       cell: (row) => <span className="font-medium text-ink">{L.bookingSource.label(row.key)}</span>,
     },
-    { key: 'nights', header: t('channels:columns.roomNights'), align: 'right', cell: (row) => formatNumber(row.roomNights) },
+    {
+      key: 'nights',
+      header: t('channels:columns.roomNights'),
+      align: 'right',
+      cell: (row) => formatNumber(row.roomNights),
+    },
     { key: 'revenue', header: t('revenue'), align: 'right', cell: (row) => formatMoney(row.revenue, 'TRY', true) },
     { key: 'adr', header: 'ADR', align: 'right', cell: (row) => formatMoney(row.adr) },
     {
@@ -113,16 +149,13 @@ export default function ReportsPage() {
   ];
 
   const exportPace = () => {
-    downloadBlob(`${t('pace.exportFileName')}.csv`, toCsv((pace.data ?? [])));
+    downloadBlob(`${t('pace.exportFileName')}.csv`, toCsv(pace.data ?? []));
     toast.success(t('downloaded'));
   };
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <Tabs
         value={tab}
@@ -215,7 +248,13 @@ export default function ReportsPage() {
 
           <Card className="overflow-hidden">
             <CardHeader title={t('pace.dailyBreakdown')} icon={<TrendingUp className="size-4.5" />} />
-            <DataTable columns={paceColumns} rows={pace.data ?? []} loading={pace.isLoading} rowKey={(row) => row.date} dense />
+            <DataTable
+              columns={paceColumns}
+              rows={pace.data ?? []}
+              loading={pace.isLoading}
+              rowKey={(row) => row.date}
+              dense
+            />
           </Card>
         </div>
       ) : null}
@@ -231,12 +270,23 @@ export default function ReportsPage() {
             labelFormatter={formatDayMonth}
             height={300}
           >
-            <SeriesBarChart data={forecastChart} series={forecastSeries} labelKey="date" labelFormatter={formatDayMonth} />
+            <SeriesBarChart
+              data={forecastChart}
+              series={forecastSeries}
+              labelKey="date"
+              labelFormatter={formatDayMonth}
+            />
           </ChartCard>
 
           <Card className="overflow-hidden">
             <CardHeader title={t('forecast.tableTitle')} />
-            <DataTable columns={forecastColumns} rows={forecast.data ?? []} loading={forecast.isLoading} rowKey={(row) => row.date} dense />
+            <DataTable
+              columns={forecastColumns}
+              rows={forecast.data ?? []}
+              loading={forecast.isLoading}
+              rowKey={(row) => row.date}
+              dense
+            />
           </Card>
         </div>
       ) : null}
@@ -244,7 +294,12 @@ export default function ReportsPage() {
       {tab === 'segments' ? (
         <Card className="overflow-hidden">
           <CardHeader title={t('segments.title')} description={t('segments.description')} />
-          <DataTable columns={segmentColumns} rows={segments.data ?? []} loading={segments.isLoading} rowKey={(row) => row.key} />
+          <DataTable
+            columns={segmentColumns}
+            rows={segments.data ?? []}
+            loading={segments.isLoading}
+            rowKey={(row) => row.key}
+          />
         </Card>
       ) : null}
 
@@ -254,7 +309,10 @@ export default function ReportsPage() {
             <Card key={source.source}>
               <CardHeader
                 title={source.source}
-                description={t('satisfaction.reviewCount', { count: source.reviewCount, formatted: formatNumber(source.reviewCount) })}
+                description={t('satisfaction.reviewCount', {
+                  count: source.reviewCount,
+                  formatted: formatNumber(source.reviewCount),
+                })}
                 icon={<Star className="size-4.5" />}
                 action={
                   <div className="text-right">
@@ -277,7 +335,13 @@ export default function ReportsPage() {
                     </div>
                     <ProgressBar
                       value={(category.score / source.maxScore) * 100}
-                      tone={category.score / source.maxScore >= 0.9 ? 'success' : category.score / source.maxScore >= 0.8 ? 'brand' : 'warning'}
+                      tone={
+                        category.score / source.maxScore >= 0.9
+                          ? 'success'
+                          : category.score / source.maxScore >= 0.8
+                            ? 'brand'
+                            : 'warning'
+                      }
                     />
                   </div>
                 ))}

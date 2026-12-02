@@ -35,7 +35,8 @@ export default function RoomRackPage() {
   const { data: rooms, isLoading } = useQuery(roomsQuery);
 
   const statusMutation = useMutation({
-    mutationFn: ({ roomId, status }: { roomId: string; status: RoomStatus }) => frontDeskApi.setRoomStatus(roomId, status),
+    mutationFn: ({ roomId, status }: { roomId: string; status: RoomStatus }) =>
+      frontDeskApi.setRoomStatus(roomId, status),
     onSuccess: (room) => {
       toast.success(t('rack.statusUpdated', { room: room.number }));
       void queryClient.invalidateQueries({ queryKey: ['rooms'] });
@@ -47,7 +48,8 @@ export default function RoomRackPage() {
     const filtered = (rooms ?? []).filter((room) => {
       if (filter === 'vacant') return room.status.startsWith('vacant') || room.status === 'inspected';
       if (filter === 'occupied') return room.status.startsWith('occupied');
-      if (filter === 'attention') return ['out_of_order', 'out_of_service', 'vacant_dirty', 'occupied_dirty'].includes(room.status);
+      if (filter === 'attention')
+        return ['out_of_order', 'out_of_service', 'vacant_dirty', 'occupied_dirty'].includes(room.status);
       return true;
     });
     const map = new Map<number, Room[]>();
@@ -161,7 +163,9 @@ export default function RoomRackPage() {
               <Badge tone={L.housekeepingStatus.tone(selected.housekeepingStatus)}>
                 {L.housekeepingStatus.label(selected.housekeepingStatus)}
               </Badge>
-              <Badge tone={L.roomView.tone(selected.view)}>{t('rooms:viewOf', { view: L.roomView.label(selected.view) })}</Badge>
+              <Badge tone={L.roomView.tone(selected.view)}>
+                {t('rooms:viewOf', { view: L.roomView.label(selected.view) })}
+              </Badge>
             </div>
 
             <DataList
@@ -170,11 +174,26 @@ export default function RoomRackPage() {
                 { label: t('rack.floorBlock'), value: `${t('floor', { floor: selected.floor })} · ${selected.block}` },
                 { label: t('rooms:columns.roomType'), value: selected.roomTypeName },
                 { label: t('common:fields.guest'), value: selected.currentGuestName ?? t('rack.filters.vacant') },
-                { label: t('rack.departureDate'), value: selected.departureDate ? formatDate(selected.departureDate) : '-' },
-                { label: t('rooms:smoking'), value: selected.isSmoking ? t('rooms:smokingAllowed') : t('rooms:smokingNotAllowed') },
-                { label: t('rooms:accessible'), value: selected.isAccessible ? t('common:fields.yes') : t('common:fields.no') },
-                { label: t('rack.lastCleaned'), value: selected.lastCleanedAt ? formatDate(selected.lastCleanedAt, 'dd MMM HH:mm') : '-' },
-                { label: t('rooms:connectingRoom'), value: selected.connectingRoomIds.length ? t('common:fields.yes') : t('common:fields.no') },
+                {
+                  label: t('rack.departureDate'),
+                  value: selected.departureDate ? formatDate(selected.departureDate) : '-',
+                },
+                {
+                  label: t('rooms:smoking'),
+                  value: selected.isSmoking ? t('rooms:smokingAllowed') : t('rooms:smokingNotAllowed'),
+                },
+                {
+                  label: t('rooms:accessible'),
+                  value: selected.isAccessible ? t('common:fields.yes') : t('common:fields.no'),
+                },
+                {
+                  label: t('rack.lastCleaned'),
+                  value: selected.lastCleanedAt ? formatDate(selected.lastCleanedAt, 'dd MMM HH:mm') : '-',
+                },
+                {
+                  label: t('rooms:connectingRoom'),
+                  value: selected.connectingRoomIds.length ? t('common:fields.yes') : t('common:fields.no'),
+                },
               ]}
             />
 
@@ -183,7 +202,9 @@ export default function RoomRackPage() {
                 <p className="font-medium">{t('rack.outOfOrderRecord')}</p>
                 <p className="mt-0.5">{selected.outOfOrderReason}</p>
                 {selected.outOfOrderUntil ? (
-                  <p className="mt-1 text-xs">{t('rack.estimatedEnd', { date: formatDate(selected.outOfOrderUntil) })}</p>
+                  <p className="mt-1 text-xs">
+                    {t('rack.estimatedEnd', { date: formatDate(selected.outOfOrderUntil) })}
+                  </p>
                 ) : null}
               </div>
             ) : null}

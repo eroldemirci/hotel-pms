@@ -31,11 +31,17 @@ export default function CompaniesPage() {
       cell: (row) => (
         <div className="min-w-0">
           <p className="truncate font-medium text-ink">{row.name}</p>
-          <p className="truncate text-xs text-ink-subtle">{row.contactName} · {row.email}</p>
+          <p className="truncate text-xs text-ink-subtle">
+            {row.contactName} · {row.email}
+          </p>
         </div>
       ),
     },
-    { key: 'type', header: t('common:fields.type'), cell: (row) => <Badge tone={L.companyType.tone(row.type)}>{L.companyType.label(row.type)}</Badge> },
+    {
+      key: 'type',
+      header: t('common:fields.type'),
+      cell: (row) => <Badge tone={L.companyType.tone(row.type)}>{L.companyType.label(row.type)}</Badge>,
+    },
     {
       key: 'tax',
       header: t('companies.tax'),
@@ -93,16 +99,33 @@ export default function CompaniesPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('companies.title')}
-        description={t('companies.description')}
-      />
+      <PageHeader title={t('companies.title')} description={t('companies.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('companies.stats.registered')} value={summary?.total ?? 0} icon={<Building2 className="size-4" />} tone="brand" />
-        <MiniStat label={t('companies.stats.agencies')} value={summary?.agencies ?? 0} icon={<Handshake className="size-4" />} tone="info" />
-        <MiniStat label={t('companies.stats.avgCommission')} value={formatPercent(summary?.avgCommission ?? 0)} icon={<Percent className="size-4" />} tone="warning" />
-        <MiniStat label={t('companies.stats.receivables')} value={formatMoney(summary?.receivables ?? 0, 'TRY', true)} icon={<Wallet className="size-4" />} tone="danger" />
+        <MiniStat
+          label={t('companies.stats.registered')}
+          value={summary?.total ?? 0}
+          icon={<Building2 className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('companies.stats.agencies')}
+          value={summary?.agencies ?? 0}
+          icon={<Handshake className="size-4" />}
+          tone="info"
+        />
+        <MiniStat
+          label={t('companies.stats.avgCommission')}
+          value={formatPercent(summary?.avgCommission ?? 0)}
+          icon={<Percent className="size-4" />}
+          tone="warning"
+        />
+        <MiniStat
+          label={t('companies.stats.receivables')}
+          value={formatMoney(summary?.receivables ?? 0, 'TRY', true)}
+          icon={<Wallet className="size-4" />}
+          tone="danger"
+        />
       </div>
 
       <Card className="overflow-hidden">
@@ -130,10 +153,22 @@ export default function CompaniesPage() {
           </Field>
         </div>
 
-        <DataTable columns={columns} rows={data?.items ?? []} loading={isLoading} rowKey={(row) => row.id} emptyTitle={t('companies.empty')} />
+        <DataTable
+          columns={columns}
+          rows={data?.items ?? []}
+          loading={isLoading}
+          rowKey={(row) => row.id}
+          emptyTitle={t('companies.empty')}
+        />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
     </>

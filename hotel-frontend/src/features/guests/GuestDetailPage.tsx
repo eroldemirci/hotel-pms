@@ -45,9 +45,26 @@ export default function GuestDetailPage() {
         </span>
       ),
     },
-    { key: 'nights', header: t('reservations:columns.nights'), align: 'center', hideBelow: 'sm', cell: (row) => row.nights },
-    { key: 'room', header: t('common:fields.room'), align: 'center', hideBelow: 'md', cell: (row) => row.roomStays[0].roomNumber ?? '—' },
-    { key: 'type', header: t('reservations:columns.roomType'), hideBelow: 'lg', cell: (row) => row.roomStays[0].roomTypeName },
+    {
+      key: 'nights',
+      header: t('reservations:columns.nights'),
+      align: 'center',
+      hideBelow: 'sm',
+      cell: (row) => row.nights,
+    },
+    {
+      key: 'room',
+      header: t('common:fields.room'),
+      align: 'center',
+      hideBelow: 'md',
+      cell: (row) => row.roomStays[0].roomNumber ?? '—',
+    },
+    {
+      key: 'type',
+      header: t('reservations:columns.roomType'),
+      hideBelow: 'lg',
+      cell: (row) => row.roomStays[0].roomTypeName,
+    },
     { key: 'total', header: t('common:fields.amount'), align: 'right', cell: (row) => formatMoney(row.grandTotal) },
     {
       key: 'status',
@@ -83,7 +100,12 @@ export default function GuestDetailPage() {
         <MiniStat label={t('detail.totalStays')} value={guest.totalStays} tone="brand" />
         <MiniStat label={t('detail.totalNights')} value={guest.totalNights} tone="info" />
         <MiniStat label={t('columns.totalSpend')} value={formatMoney(guest.totalSpend, 'TRY', true)} tone="success" />
-        <MiniStat label={t('detail.loyaltyPoints')} value={guest.loyaltyPoints} tone="warning" icon={<Sparkles className="size-4" />} />
+        <MiniStat
+          label={t('detail.loyaltyPoints')}
+          value={guest.loyaltyPoints}
+          tone="warning"
+          icon={<Sparkles className="size-4" />}
+        />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -125,7 +147,10 @@ export default function GuestDetailPage() {
                   { label: t('detail.birthDate'), value: formatDate(guest.birthDate) },
                   { label: t('detail.cityCountry'), value: [guest.city, guest.country].filter(Boolean).join(', ') },
                   { label: t('columns.lastStay'), value: formatDate(guest.lastStayDate) },
-                  { label: t('stats.marketingConsent'), value: guest.marketingConsent ? t('common:fields.yes') : t('common:fields.no') },
+                  {
+                    label: t('stats.marketingConsent'),
+                    value: guest.marketingConsent ? t('common:fields.yes') : t('common:fields.no'),
+                  },
                 ]}
               />
             </div>

@@ -58,18 +58,36 @@ export default function ChartOfAccountsPage() {
       hideBelow: 'lg',
       cell: (row) =>
         row.isPostable ? (
-          <Badge tone="success" size="sm">{t('chart.postableYes')}</Badge>
+          <Badge tone="success" size="sm">
+            {t('chart.postableYes')}
+          </Badge>
         ) : (
-          <Badge tone="neutral" size="sm">{t('chart.groupAccount')}</Badge>
+          <Badge tone="neutral" size="sm">
+            {t('chart.groupAccount')}
+          </Badge>
         ),
     },
-    { key: 'debit', header: t('journal.debit'), align: 'right', hideBelow: 'md', cell: (row) => (row.debitTotal ? formatMoney(row.debitTotal, 'TRY', true) : '—') },
-    { key: 'credit', header: t('journal.credit'), align: 'right', hideBelow: 'md', cell: (row) => (row.creditTotal ? formatMoney(row.creditTotal, 'TRY', true) : '—') },
+    {
+      key: 'debit',
+      header: t('journal.debit'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => (row.debitTotal ? formatMoney(row.debitTotal, 'TRY', true) : '—'),
+    },
+    {
+      key: 'credit',
+      header: t('journal.credit'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => (row.creditTotal ? formatMoney(row.creditTotal, 'TRY', true) : '—'),
+    },
     {
       key: 'balance',
       header: t('common:fields.balance'),
       align: 'right',
-      cell: (row) => <span className="font-medium text-ink">{row.balance ? formatMoney(row.balance, 'TRY', true) : '—'}</span>,
+      cell: (row) => (
+        <span className="font-medium text-ink">{row.balance ? formatMoney(row.balance, 'TRY', true) : '—'}</span>
+      ),
     },
   ];
 
@@ -85,8 +103,18 @@ export default function ChartOfAccountsPage() {
       ),
     },
     { key: 'manager', header: t('chart.manager'), hideBelow: 'md', cell: (row) => row.managerName ?? '—' },
-    { key: 'budget', header: t('chart.budget'), align: 'right', cell: (row) => formatMoney(row.budgetAmount, 'TRY', true) },
-    { key: 'actual', header: t('chart.actual'), align: 'right', cell: (row) => formatMoney(row.actualAmount, 'TRY', true) },
+    {
+      key: 'budget',
+      header: t('chart.budget'),
+      align: 'right',
+      cell: (row) => formatMoney(row.budgetAmount, 'TRY', true),
+    },
+    {
+      key: 'actual',
+      header: t('chart.actual'),
+      align: 'right',
+      cell: (row) => formatMoney(row.actualAmount, 'TRY', true),
+    },
     {
       key: 'usage',
       header: t('chart.usage'),
@@ -95,8 +123,13 @@ export default function ChartOfAccountsPage() {
         const ratio = (row.actualAmount / Math.max(1, row.budgetAmount)) * 100;
         return (
           <div>
-            <ProgressBar value={Math.min(ratio, 100)} tone={ratio > 100 ? 'danger' : ratio > 85 ? 'warning' : 'success'} />
-            <p className={cn('mt-1 text-xs tabular', ratio > 100 ? 'text-danger' : 'text-ink-subtle')}>{formatPercent(ratio, 0)}</p>
+            <ProgressBar
+              value={Math.min(ratio, 100)}
+              tone={ratio > 100 ? 'danger' : ratio > 85 ? 'warning' : 'success'}
+            />
+            <p className={cn('mt-1 text-xs tabular', ratio > 100 ? 'text-danger' : 'text-ink-subtle')}>
+              {formatPercent(ratio, 0)}
+            </p>
           </div>
         );
       },
@@ -114,9 +147,28 @@ export default function ChartOfAccountsPage() {
         </div>
       ),
     },
-    { key: 'iban', header: 'IBAN', hideBelow: 'md', cell: (row) => <span className="text-xs tabular text-ink-muted">{formatIban(row.iban)}</span> },
-    { key: 'currency', header: t('common:fields.currency'), align: 'center', cell: (row) => <Badge tone="neutral" size="sm">{row.currency}</Badge> },
-    { key: 'balance', header: t('common:fields.balance'), align: 'right', cell: (row) => <span className="font-semibold text-ink">{formatMoney(row.balance, row.currency)}</span> },
+    {
+      key: 'iban',
+      header: 'IBAN',
+      hideBelow: 'md',
+      cell: (row) => <span className="text-xs tabular text-ink-muted">{formatIban(row.iban)}</span>,
+    },
+    {
+      key: 'currency',
+      header: t('common:fields.currency'),
+      align: 'center',
+      cell: (row) => (
+        <Badge tone="neutral" size="sm">
+          {row.currency}
+        </Badge>
+      ),
+    },
+    {
+      key: 'balance',
+      header: t('common:fields.balance'),
+      align: 'right',
+      cell: (row) => <span className="font-semibold text-ink">{formatMoney(row.balance, row.currency)}</span>,
+    },
   ];
 
   const totalBudget = (costCenters.data ?? []).reduce((acc, center) => acc + center.budgetAmount, 0);
@@ -124,10 +176,7 @@ export default function ChartOfAccountsPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('chart.title')}
-        description={t('chart.description')}
-      />
+      <PageHeader title={t('chart.title')} description={t('chart.description')} />
 
       <Tabs
         value={tab}
@@ -159,7 +208,13 @@ export default function ChartOfAccountsPage() {
               />
             </Field>
           </div>
-          <DataTable columns={accountColumns} rows={filtered} loading={accounts.isLoading} rowKey={(row) => row.id} dense />
+          <DataTable
+            columns={accountColumns}
+            rows={filtered}
+            loading={accounts.isLoading}
+            rowKey={(row) => row.id}
+            dense
+          />
         </Card>
       ) : null}
 
@@ -173,7 +228,12 @@ export default function ChartOfAccountsPage() {
               actual: formatMoney(totalActual, 'TRY', true),
             })}
           />
-          <DataTable columns={costCenterColumns} rows={costCenters.data ?? []} loading={costCenters.isLoading} rowKey={(row) => row.id} />
+          <DataTable
+            columns={costCenterColumns}
+            rows={costCenters.data ?? []}
+            loading={costCenters.isLoading}
+            rowKey={(row) => row.id}
+          />
         </Card>
       ) : null}
 
@@ -185,7 +245,9 @@ export default function ChartOfAccountsPage() {
                 <div className="flex items-start justify-between">
                   <div>
                     <p className="text-sm text-ink-muted">{bank.name}</p>
-                    <p className="mt-1 text-xl font-semibold text-ink tabular">{formatMoney(bank.balance, bank.currency)}</p>
+                    <p className="mt-1 text-xl font-semibold text-ink tabular">
+                      {formatMoney(bank.balance, bank.currency)}
+                    </p>
                   </div>
                   <span className="inline-flex size-9 items-center justify-center rounded-lg bg-brand-soft text-brand-ink">
                     <Wallet className="size-4.5" />
@@ -197,7 +259,12 @@ export default function ChartOfAccountsPage() {
           </div>
           <Card className="overflow-hidden">
             <CardHeader title={t('chart.tabs.banks')} icon={<Landmark className="size-4.5" />} />
-            <DataTable columns={bankColumns} rows={banks.data ?? []} loading={banks.isLoading} rowKey={(row) => row.id} />
+            <DataTable
+              columns={bankColumns}
+              rows={banks.data ?? []}
+              loading={banks.isLoading}
+              rowKey={(row) => row.id}
+            />
           </Card>
         </>
       ) : null}

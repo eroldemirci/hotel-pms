@@ -36,7 +36,8 @@ export default function ExpensesPage() {
   });
 
   const decide = useMutation({
-    mutationFn: ({ id, next }: { id: string; next: Expense['status'] }) => accountingApi.updateExpense(id, { status: next }),
+    mutationFn: ({ id, next }: { id: string; next: Expense['status'] }) =>
+      accountingApi.updateExpense(id, { status: next }),
     onSuccess: (expense) => {
       toast.success(`${expense.code} ${lower(L.expenseStatus.label(expense.status))}.`);
       void queryClient.invalidateQueries({ queryKey: ['expenses'] });
@@ -57,12 +58,48 @@ export default function ExpensesPage() {
         </div>
       ),
     },
-    { key: 'supplier', header: t('expenses.supplier'), hideBelow: 'md', cell: (row) => <span className="text-sm text-ink">{row.supplierName ?? '—'}</span> },
-    { key: 'category', header: t('common:fields.category'), hideBelow: 'lg', cell: (row) => <Badge tone="neutral" size="sm">{row.categoryName}</Badge> },
-    { key: 'costCenter', header: t('chart.costCenter'), hideBelow: 'xl', cell: (row) => <span className="text-xs text-ink-muted">{row.costCenterName}</span> },
-    { key: 'date', header: t('common:fields.date'), align: 'right', hideBelow: 'sm', cell: (row) => formatDate(row.date) },
-    { key: 'due', header: t('expenses.dueDate'), align: 'right', hideBelow: 'xl', cell: (row) => formatDate(row.dueDate) },
-    { key: 'total', header: t('common:fields.amount'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal)}</span> },
+    {
+      key: 'supplier',
+      header: t('expenses.supplier'),
+      hideBelow: 'md',
+      cell: (row) => <span className="text-sm text-ink">{row.supplierName ?? '—'}</span>,
+    },
+    {
+      key: 'category',
+      header: t('common:fields.category'),
+      hideBelow: 'lg',
+      cell: (row) => (
+        <Badge tone="neutral" size="sm">
+          {row.categoryName}
+        </Badge>
+      ),
+    },
+    {
+      key: 'costCenter',
+      header: t('chart.costCenter'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-xs text-ink-muted">{row.costCenterName}</span>,
+    },
+    {
+      key: 'date',
+      header: t('common:fields.date'),
+      align: 'right',
+      hideBelow: 'sm',
+      cell: (row) => formatDate(row.date),
+    },
+    {
+      key: 'due',
+      header: t('expenses.dueDate'),
+      align: 'right',
+      hideBelow: 'xl',
+      cell: (row) => formatDate(row.dueDate),
+    },
+    {
+      key: 'total',
+      header: t('common:fields.amount'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.grandTotal)}</span>,
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
@@ -75,10 +112,20 @@ export default function ExpensesPage() {
       cell: (row) =>
         row.status === 'pending' ? (
           <div className="flex justify-end gap-1">
-            <Button size="xs" variant="success" icon={<Check className="size-3.5" />} onClick={() => decide.mutate({ id: row.id, next: 'approved' })}>
+            <Button
+              size="xs"
+              variant="success"
+              icon={<Check className="size-3.5" />}
+              onClick={() => decide.mutate({ id: row.id, next: 'approved' })}
+            >
               {t('common:actions.approve')}
             </Button>
-            <Button size="xs" variant="outline" icon={<X className="size-3.5" />} onClick={() => decide.mutate({ id: row.id, next: 'rejected' })}>
+            <Button
+              size="xs"
+              variant="outline"
+              icon={<X className="size-3.5" />}
+              onClick={() => decide.mutate({ id: row.id, next: 'rejected' })}
+            >
               {t('common:actions.reject')}
             </Button>
           </div>
@@ -88,16 +135,31 @@ export default function ExpensesPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('expenses.title')}
-        description={t('expenses.description')}
-      />
+      <PageHeader title={t('expenses.title')} description={t('expenses.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('expenses.stats.total')} value={formatMoney(summary?.total ?? 0, 'TRY', true)} icon={<CircleDollarSign className="size-4" />} tone="danger" />
-        <MiniStat label={t('expenses.stats.paid')} value={formatMoney(summary?.paid ?? 0, 'TRY', true)} tone="success" />
-        <MiniStat label={t('expenses.stats.pending')} value={pendingCount} tone={pendingCount ? 'warning' : 'success'} icon={<FileClock className="size-4" />} />
-        <MiniStat label={t('expenses.stats.pendingAmount')} value={formatMoney(summary?.pendingAmount ?? 0, 'TRY', true)} tone="warning" />
+        <MiniStat
+          label={t('expenses.stats.total')}
+          value={formatMoney(summary?.total ?? 0, 'TRY', true)}
+          icon={<CircleDollarSign className="size-4" />}
+          tone="danger"
+        />
+        <MiniStat
+          label={t('expenses.stats.paid')}
+          value={formatMoney(summary?.paid ?? 0, 'TRY', true)}
+          tone="success"
+        />
+        <MiniStat
+          label={t('expenses.stats.pending')}
+          value={pendingCount}
+          tone={pendingCount ? 'warning' : 'success'}
+          icon={<FileClock className="size-4" />}
+        />
+        <MiniStat
+          label={t('expenses.stats.pendingAmount')}
+          value={formatMoney(summary?.pendingAmount ?? 0, 'TRY', true)}
+          tone="warning"
+        />
       </div>
 
       <div className="mb-4">
@@ -154,10 +216,22 @@ export default function ExpensesPage() {
           </Field>
         </div>
 
-        <DataTable columns={columns} rows={data?.items ?? []} loading={isLoading} rowKey={(row) => row.id} emptyTitle={t('expenses.empty')} />
+        <DataTable
+          columns={columns}
+          rows={data?.items ?? []}
+          loading={isLoading}
+          rowKey={(row) => row.id}
+          emptyTitle={t('expenses.empty')}
+        />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
     </>

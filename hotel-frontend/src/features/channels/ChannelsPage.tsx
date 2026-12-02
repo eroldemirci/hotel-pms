@@ -43,7 +43,10 @@ export default function ChannelsPage() {
   const connected = (channels.data ?? []).filter((channel) => channel.isConnected);
   const errors = (channels.data ?? []).filter((channel) => channel.syncStatus === 'error');
   const monthlyRevenue = connected.reduce((acc, channel) => acc + channel.monthlyRevenue, 0);
-  const commissionCost = connected.reduce((acc, channel) => acc + (channel.monthlyRevenue * channel.commissionRate) / 100, 0);
+  const commissionCost = connected.reduce(
+    (acc, channel) => acc + (channel.monthlyRevenue * channel.commissionRate) / 100,
+    0,
+  );
 
   const chartData = (performance.data ?? []).slice(0, 8).map((row) => ({
     name: L.bookingSource.label(row.channel),
@@ -52,18 +55,36 @@ export default function ChannelsPage() {
   }));
 
   const performanceColumns: Column<ChannelPerformance>[] = [
-    { key: 'channel', header: t('columns.channel'), cell: (row) => <span className="font-medium text-ink">{L.bookingSource.label(row.channel)}</span> },
+    {
+      key: 'channel',
+      header: t('columns.channel'),
+      cell: (row) => <span className="font-medium text-ink">{L.bookingSource.label(row.channel)}</span>,
+    },
     { key: 'reservations', header: t('columns.reservations'), align: 'right', cell: (row) => row.reservations },
     { key: 'nights', header: t('columns.roomNights'), align: 'right', hideBelow: 'md', cell: (row) => row.roomNights },
-    { key: 'gross', header: t('columns.grossRevenue'), align: 'right', cell: (row) => formatMoney(row.grossRevenue, 'TRY', true) },
+    {
+      key: 'gross',
+      header: t('columns.grossRevenue'),
+      align: 'right',
+      cell: (row) => formatMoney(row.grossRevenue, 'TRY', true),
+    },
     {
       key: 'commission',
       header: t('columns.commission'),
       align: 'right',
       hideBelow: 'lg',
-      cell: (row) => <span className={row.commission > 0 ? 'text-danger' : 'text-ink-muted'}>{formatMoney(row.commission, 'TRY', true)}</span>,
+      cell: (row) => (
+        <span className={row.commission > 0 ? 'text-danger' : 'text-ink-muted'}>
+          {formatMoney(row.commission, 'TRY', true)}
+        </span>
+      ),
     },
-    { key: 'net', header: t('columns.netRevenue'), align: 'right', cell: (row) => <span className="font-medium text-ink">{formatMoney(row.netRevenue, 'TRY', true)}</span> },
+    {
+      key: 'net',
+      header: t('columns.netRevenue'),
+      align: 'right',
+      cell: (row) => <span className="font-medium text-ink">{formatMoney(row.netRevenue, 'TRY', true)}</span>,
+    },
     { key: 'adr', header: 'ADR', align: 'right', hideBelow: 'xl', cell: (row) => formatMoney(row.adr) },
     {
       key: 'netAdr',
@@ -77,7 +98,11 @@ export default function ChannelsPage() {
       align: 'right',
       hideBelow: 'md',
       cell: (row) => (
-        <span className={cn(row.cancellationRate > 20 ? 'text-danger' : row.cancellationRate > 10 ? 'text-warning' : 'text-ink')}>
+        <span
+          className={cn(
+            row.cancellationRate > 20 ? 'text-danger' : row.cancellationRate > 10 ? 'text-warning' : 'text-ink',
+          )}
+        >
           {formatPercent(row.cancellationRate, 0)}
         </span>
       ),
@@ -86,7 +111,11 @@ export default function ChannelsPage() {
 
   const logColumns: Column<ChannelSyncLog>[] = [
     { key: 'at', header: t('logs.time'), cell: (row) => formatDateTime(row.at) },
-    { key: 'channel', header: t('columns.channel'), cell: (row) => <span className="text-ink">{row.channelName}</span> },
+    {
+      key: 'channel',
+      header: t('columns.channel'),
+      cell: (row) => <span className="text-ink">{row.channelName}</span>,
+    },
     {
       key: 'type',
       header: t('logs.operation'),
@@ -104,8 +133,19 @@ export default function ChannelsPage() {
         <span className="text-xs text-ink-muted">{row.direction === 'push' ? t('logs.push') : t('logs.pull')}</span>
       ),
     },
-    { key: 'dates', header: t('logs.affectedDates'), align: 'right', hideBelow: 'lg', cell: (row) => row.affectedDates },
-    { key: 'message', header: t('logs.result'), hideBelow: 'xl', cell: (row) => <span className="text-sm text-ink-muted">{row.message}</span> },
+    {
+      key: 'dates',
+      header: t('logs.affectedDates'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => row.affectedDates,
+    },
+    {
+      key: 'message',
+      header: t('logs.result'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.message}</span>,
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
@@ -122,16 +162,33 @@ export default function ChannelsPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.connected')} value={`${connected.length} / ${channels.data?.length ?? 0}`} icon={<Link2 className="size-4" />} tone="brand" />
-        <MiniStat label={t('stats.monthlyRevenue')} value={formatMoney(monthlyRevenue, 'TRY', true)} tone="success" icon={<Globe className="size-4" />} />
-        <MiniStat label={t('stats.commissionCost')} value={formatMoney(commissionCost, 'TRY', true)} tone="danger" icon={<TrendingDown className="size-4" />} />
-        <MiniStat label={t('stats.syncErrors')} value={errors.length} tone={errors.length ? 'danger' : 'success'} icon={<CircleAlert className="size-4" />} />
+        <MiniStat
+          label={t('stats.connected')}
+          value={`${connected.length} / ${channels.data?.length ?? 0}`}
+          icon={<Link2 className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('stats.monthlyRevenue')}
+          value={formatMoney(monthlyRevenue, 'TRY', true)}
+          tone="success"
+          icon={<Globe className="size-4" />}
+        />
+        <MiniStat
+          label={t('stats.commissionCost')}
+          value={formatMoney(commissionCost, 'TRY', true)}
+          tone="danger"
+          icon={<TrendingDown className="size-4" />}
+        />
+        <MiniStat
+          label={t('stats.syncErrors')}
+          value={errors.length}
+          tone={errors.length ? 'danger' : 'success'}
+          icon={<CircleAlert className="size-4" />}
+        />
       </div>
 
       {errors.length > 0 ? (
@@ -157,13 +214,17 @@ export default function ChannelsPage() {
                 </div>
 
                 {channel.syncError ? (
-                  <p className="mt-2 rounded-md bg-danger-soft px-2.5 py-1.5 text-xs text-danger-ink">{channel.syncError}</p>
+                  <p className="mt-2 rounded-md bg-danger-soft px-2.5 py-1.5 text-xs text-danger-ink">
+                    {channel.syncError}
+                  </p>
                 ) : null}
 
                 <div className="mt-3 space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-ink-muted">{t('columns.commission')}</span>
-                    <span className="tabular text-ink">{channel.commissionRate ? formatPercent(channel.commissionRate, 0) : '—'}</span>
+                    <span className="tabular text-ink">
+                      {channel.commissionRate ? formatPercent(channel.commissionRate, 0) : '—'}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-ink-muted">{t('card.monthlyReservations')}</span>
@@ -223,16 +284,25 @@ export default function ChannelsPage() {
       </div>
 
       <Card className="mb-4 overflow-hidden">
-        <CardHeader
-          title={t('performance.title')}
-          description={t('performance.description')}
+        <CardHeader title={t('performance.title')} description={t('performance.description')} />
+        <DataTable
+          columns={performanceColumns}
+          rows={performance.data ?? []}
+          loading={performance.isLoading}
+          rowKey={(row) => row.channel}
+          dense
         />
-        <DataTable columns={performanceColumns} rows={performance.data ?? []} loading={performance.isLoading} rowKey={(row) => row.channel} dense />
       </Card>
 
       <Card className="overflow-hidden">
         <CardHeader title={t('logs.title')} description={t('logs.description')} />
-        <DataTable columns={logColumns} rows={(logs.data ?? []).slice(0, 25)} loading={logs.isLoading} rowKey={(row) => row.id} dense />
+        <DataTable
+          columns={logColumns}
+          rows={(logs.data ?? []).slice(0, 25)}
+          loading={logs.isLoading}
+          rowKey={(row) => row.id}
+          dense
+        />
       </Card>
     </>
   );

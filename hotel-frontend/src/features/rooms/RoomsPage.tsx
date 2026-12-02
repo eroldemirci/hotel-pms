@@ -69,9 +69,21 @@ export default function RoomsPage() {
       hideBelow: 'xl',
       cell: (row) => (
         <div className="flex flex-wrap gap-1">
-          {row.isSmoking ? <Badge size="sm" tone="warning">{t('smoking')}</Badge> : null}
-          {row.isAccessible ? <Badge size="sm" tone="info">{t('accessible')}</Badge> : null}
-          {row.connectingRoomIds.length ? <Badge size="sm" tone="neutral">{t('connecting')}</Badge> : null}
+          {row.isSmoking ? (
+            <Badge size="sm" tone="warning">
+              {t('smoking')}
+            </Badge>
+          ) : null}
+          {row.isAccessible ? (
+            <Badge size="sm" tone="info">
+              {t('accessible')}
+            </Badge>
+          ) : null}
+          {row.connectingRoomIds.length ? (
+            <Badge size="sm" tone="neutral">
+              {t('connecting')}
+            </Badge>
+          ) : null}
         </div>
       ),
     },
@@ -137,7 +149,9 @@ export default function RoomsPage() {
               {amenity}
             </Badge>
           ))}
-          {row.amenities.length > 4 ? <span className="text-xs text-ink-subtle">+{row.amenities.length - 4}</span> : null}
+          {row.amenities.length > 4 ? (
+            <span className="text-xs text-ink-subtle">+{row.amenities.length - 4}</span>
+          ) : null}
         </div>
       ),
     },
@@ -145,13 +159,15 @@ export default function RoomsPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.totalRooms')} value={rooms?.length ?? 0} icon={<BedDouble className="size-4" />} tone="brand" />
+        <MiniStat
+          label={t('stats.totalRooms')}
+          value={rooms?.length ?? 0}
+          icon={<BedDouble className="size-4" />}
+          tone="brand"
+        />
         <MiniStat label={t('stats.occupied')} value={occupied} tone="info" />
         <MiniStat label={t('stats.awaitingCleaning')} value={dirty} tone={dirty > 15 ? 'warning' : 'neutral'} />
         <MiniStat label={t('stats.outOfOrder')} value={outOfOrder} tone={outOfOrder ? 'danger' : 'success'} />
@@ -216,7 +232,8 @@ export default function RoomsPage() {
                       <div className="mb-1 flex items-center justify-between text-sm">
                         <span className="text-ink-muted">{type.name}</span>
                         <span className="tabular text-ink">
-                          {type.roomCount} {t('common:units.room', { count: type.roomCount })} · {formatMoney(type.basePrice)}
+                          {type.roomCount} {t('common:units.room', { count: type.roomCount })} ·{' '}
+                          {formatMoney(type.basePrice)}
                         </span>
                       </div>
                       <ProgressBar value={(type.roomCount / Math.max(1, rooms?.length ?? 1)) * 100} tone="brand" />

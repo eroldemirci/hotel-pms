@@ -97,13 +97,23 @@ export default function TapeChartPage() {
                 { value: '30', label: t('tapeChart.dayCount', { count: 30 }) },
               ]}
             />
-            <Button variant="outline" size="sm" onClick={() => setStartOffset((value) => value - 7)} icon={<ChevronLeft className="size-4" />}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setStartOffset((value) => value - 7)}
+              icon={<ChevronLeft className="size-4" />}
+            >
               {t('common:actions.previous')}
             </Button>
             <Button variant="outline" size="sm" onClick={() => setStartOffset(-2)}>
               {t('tapeChart.today')}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => setStartOffset((value) => value + 7)} iconRight={<ChevronRight className="size-4" />}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setStartOffset((value) => value + 7)}
+              iconRight={<ChevronRight className="size-4" />}
+            >
               {t('common:actions.next')}
             </Button>
           </div>
@@ -156,13 +166,23 @@ export default function TapeChartPage() {
                       )}
                       style={{ width: DAY_WIDTH }}
                     >
-                      <p className={cn('text-[10px] uppercase', isToday ? 'text-brand-ink font-semibold' : 'text-ink-subtle')}>
+                      <p
+                        className={cn(
+                          'text-[10px] uppercase',
+                          isToday ? 'text-brand-ink font-semibold' : 'text-ink-subtle',
+                        )}
+                      >
                         {formatWeekday(date)}
                       </p>
                       <p className={cn('text-sm font-semibold tabular', isToday ? 'text-brand-ink' : 'text-ink')}>
                         {format(date, 'd')}
                       </p>
-                      <p className={cn('text-[9px] tabular', rate >= 90 ? 'text-danger' : rate >= 70 ? 'text-warning' : 'text-ink-subtle')}>
+                      <p
+                        className={cn(
+                          'text-[9px] tabular',
+                          rate >= 90 ? 'text-danger' : rate >= 70 ? 'text-warning' : 'text-ink-subtle',
+                        )}
+                      >
                         {formatPercent(rate, 0)}
                       </p>
                     </div>
@@ -199,7 +219,10 @@ export default function TapeChartPage() {
                             {dayList.map((date) => (
                               <div
                                 key={date.toISOString()}
-                                className={cn('shrink-0 border-r border-line/70', [0, 6].includes(date.getDay()) && 'bg-surface-2/40')}
+                                className={cn(
+                                  'shrink-0 border-r border-line/70',
+                                  [0, 6].includes(date.getDay()) && 'bg-surface-2/40',
+                                )}
                                 style={{ width: DAY_WIDTH }}
                               />
                             ))}
@@ -212,7 +235,10 @@ export default function TapeChartPage() {
                             const clippedEnd = Math.min(days, endIndex);
                             if (clippedEnd <= clippedStart) return null;
                             const left = clippedStart * DAY_WIDTH + (startIndex >= 0 ? DAY_WIDTH / 2 : 0);
-                            const width = (clippedEnd - clippedStart) * DAY_WIDTH - (startIndex >= 0 ? DAY_WIDTH / 2 : 0) - (endIndex <= days ? DAY_WIDTH / 2 : 0);
+                            const width =
+                              (clippedEnd - clippedStart) * DAY_WIDTH -
+                              (startIndex >= 0 ? DAY_WIDTH / 2 : 0) -
+                              (endIndex <= days ? DAY_WIDTH / 2 : 0);
 
                             return (
                               <button

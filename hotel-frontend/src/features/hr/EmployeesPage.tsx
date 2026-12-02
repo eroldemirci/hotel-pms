@@ -29,7 +29,13 @@ export default function EmployeesPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['employees', page, search, departmentId, status],
     queryFn: () =>
-      hrApi.employees({ page, pageSize: 20, search, departmentId: departmentId || undefined, status: status || undefined }),
+      hrApi.employees({
+        page,
+        pageSize: 20,
+        search,
+        departmentId: departmentId || undefined,
+        status: status || undefined,
+      }),
   });
 
   const { data: summary } = useQuery({ queryKey: ['employees', 'summary'], queryFn: summaryApi.employees });
@@ -70,7 +76,13 @@ export default function EmployeesPage() {
         </Badge>
       ),
     },
-    { key: 'hire', header: t('employees.hireDate'), align: 'right', hideBelow: 'xl', cell: (row) => formatDate(row.hireDate) },
+    {
+      key: 'hire',
+      header: t('employees.hireDate'),
+      align: 'right',
+      hideBelow: 'xl',
+      cell: (row) => formatDate(row.hireDate),
+    },
     {
       key: 'leave',
       header: t('employees.leaveRemaining'),
@@ -78,7 +90,8 @@ export default function EmployeesPage() {
       hideBelow: 'md',
       cell: (row) => (
         <span className={row.annualLeaveRemaining <= 2 ? 'text-warning' : 'text-ink'}>
-          {row.annualLeaveRemaining} / {row.annualLeaveEntitlement} {t('common:units.day', { count: row.annualLeaveEntitlement })}
+          {row.annualLeaveRemaining} / {row.annualLeaveEntitlement}{' '}
+          {t('common:units.day', { count: row.annualLeaveEntitlement })}
         </span>
       ),
     },
@@ -106,17 +119,28 @@ export default function EmployeesPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('employees.title')}
-        description={t('employees.description')}
-      />
+      <PageHeader title={t('employees.title')} description={t('employees.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MiniStat label={t('employees.stats.active')} value={active} icon={<Users className="size-4" />} tone="brand" />
-        <MiniStat label={t('employees.stats.onLeave')} value={onLeave} tone={onLeave > 5 ? 'warning' : 'neutral'} icon={<CalendarCheck className="size-4" />} />
-        <MiniStat label={t('employees.stats.seasonal')} value={summary?.seasonal ?? 0} tone="gold" icon={<BriefcaseBusiness className="size-4" />} />
+        <MiniStat
+          label={t('employees.stats.onLeave')}
+          value={onLeave}
+          tone={onLeave > 5 ? 'warning' : 'neutral'}
+          icon={<CalendarCheck className="size-4" />}
+        />
+        <MiniStat
+          label={t('employees.stats.seasonal')}
+          value={summary?.seasonal ?? 0}
+          tone="gold"
+          icon={<BriefcaseBusiness className="size-4" />}
+        />
         {can('hr:payroll') ? (
-          <MiniStat label={t('employees.stats.monthlyGross')} value={formatMoney(summary?.monthlyGross ?? 0, 'TRY', true)} tone="info" />
+          <MiniStat
+            label={t('employees.stats.monthlyGross')}
+            value={formatMoney(summary?.monthlyGross ?? 0, 'TRY', true)}
+            tone="info"
+          />
         ) : (
           <MiniStat label={t('common:fields.department')} value={departments.data?.length ?? 0} tone="info" />
         )}
@@ -132,7 +156,11 @@ export default function EmployeesPage() {
               </div>
               <span className="text-lg font-semibold text-ink tabular">{department.employeeCount}</span>
             </div>
-            <ProgressBar className="mt-2.5" value={(department.employeeCount / Math.max(1, active)) * 100} tone="brand" />
+            <ProgressBar
+              className="mt-2.5"
+              value={(department.employeeCount / Math.max(1, active)) * 100}
+              tone="brand"
+            />
           </Card>
         ))}
       </div>
@@ -183,7 +211,13 @@ export default function EmployeesPage() {
         />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
 
@@ -199,7 +233,9 @@ export default function EmployeesPage() {
             <div className="flex items-center gap-4">
               <Avatar name={selected.fullName} size="lg" />
               <div>
-                <Badge tone={L.employeeStatus.tone(selected.status)} dot>{L.employeeStatus.label(selected.status)}</Badge>
+                <Badge tone={L.employeeStatus.tone(selected.status)} dot>
+                  {L.employeeStatus.label(selected.status)}
+                </Badge>
                 <p className="mt-1.5 text-sm text-ink-muted">{t('employees.employeeNo', { code: selected.code })}</p>
               </div>
             </div>
@@ -235,7 +271,10 @@ export default function EmployeesPage() {
                     { label: t('employees.manager'), value: selected.managerName ?? '—' },
                     { label: t('employees.employmentType'), value: L.employmentType.label(selected.employmentType) },
                     { label: t('employees.hireDate'), value: formatDate(selected.hireDate) },
-                    { label: t('employees.terminationDate'), value: selected.terminationDate ? formatDate(selected.terminationDate) : '—' },
+                    {
+                      label: t('employees.terminationDate'),
+                      value: selected.terminationDate ? formatDate(selected.terminationDate) : '—',
+                    },
                     { label: t('employees.socialSecurityNo'), value: maskIdentity(selected.sgkNumber, 4) },
                     { label: 'IBAN', value: formatIban(selected.iban) },
                   ]}
@@ -263,7 +302,9 @@ export default function EmployeesPage() {
               <div className="p-5">
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-semibold text-ink tabular">{selected.annualLeaveRemaining}</span>
-                  <span className="text-sm text-ink-muted">{t('employees.leaveRemainingOf', { total: selected.annualLeaveEntitlement })}</span>
+                  <span className="text-sm text-ink-muted">
+                    {t('employees.leaveRemainingOf', { total: selected.annualLeaveEntitlement })}
+                  </span>
                 </div>
                 <ProgressBar
                   className="mt-2"

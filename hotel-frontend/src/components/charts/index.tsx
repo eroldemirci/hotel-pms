@@ -2,8 +2,21 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart,
-  Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from 'recharts';
 import { Table2, ChartColumn } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -154,9 +167,14 @@ export function ChartCard({
           <table className="w-full text-sm">
             <thead className="sticky top-0 bg-surface-2">
               <tr>
-                <th className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('chart.period')}</th>
+                <th className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                  {t('chart.period')}
+                </th>
                 {series.map((item) => (
-                  <th key={item.key} className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                  <th
+                    key={item.key}
+                    className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle"
+                  >
                     {item.label}
                   </th>
                 ))}
@@ -207,8 +225,21 @@ export function TrendAreaChart({
         ))}
       </defs>
       <CartesianGrid vertical={false} stroke="var(--c-grid)" />
-      <XAxis dataKey={labelKey} tick={AXIS_STYLE} tickLine={false} axisLine={false} tickFormatter={labelFormatter} minTickGap={24} />
-      <YAxis tick={AXIS_STYLE} tickLine={false} axisLine={false} width={52} tickFormatter={(value) => formatCompact(Number(value))} />
+      <XAxis
+        dataKey={labelKey}
+        tick={AXIS_STYLE}
+        tickLine={false}
+        axisLine={false}
+        tickFormatter={labelFormatter}
+        minTickGap={24}
+      />
+      <YAxis
+        tick={AXIS_STYLE}
+        tickLine={false}
+        axisLine={false}
+        width={52}
+        tickFormatter={(value) => formatCompact(Number(value))}
+      />
       <Tooltip
         cursor={{ stroke: 'var(--c-line-strong)', strokeWidth: 1 }}
         content={<ChartTooltip series={series} labelFormatter={labelFormatter} />}
@@ -245,7 +276,14 @@ export function TrendLineChart({
   return (
     <LineChart data={data} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
       <CartesianGrid vertical={false} stroke="var(--c-grid)" />
-      <XAxis dataKey={labelKey} tick={AXIS_STYLE} tickLine={false} axisLine={false} tickFormatter={labelFormatter} minTickGap={24} />
+      <XAxis
+        dataKey={labelKey}
+        tick={AXIS_STYLE}
+        tickLine={false}
+        axisLine={false}
+        tickFormatter={labelFormatter}
+        minTickGap={24}
+      />
       <YAxis
         tick={AXIS_STYLE}
         tickLine={false}
@@ -289,17 +327,41 @@ export function SeriesBarChart({
 }) {
   const vertical = layout === 'vertical';
   return (
-    <BarChart data={data} layout={layout} margin={{ top: 8, right: 16, left: vertical ? 8 : 4, bottom: 0 }} barCategoryGap="28%">
+    <BarChart
+      data={data}
+      layout={layout}
+      margin={{ top: 8, right: 16, left: vertical ? 8 : 4, bottom: 0 }}
+      barCategoryGap="28%"
+    >
       <CartesianGrid vertical={vertical} horizontal={!vertical} stroke="var(--c-grid)" />
       {vertical ? (
         <>
-          <XAxis type="number" tick={AXIS_STYLE} tickLine={false} axisLine={false} tickFormatter={(v) => formatCompact(Number(v))} />
+          <XAxis
+            type="number"
+            tick={AXIS_STYLE}
+            tickLine={false}
+            axisLine={false}
+            tickFormatter={(v) => formatCompact(Number(v))}
+          />
           <YAxis type="category" dataKey={labelKey} tick={AXIS_STYLE} tickLine={false} axisLine={false} width={124} />
         </>
       ) : (
         <>
-          <XAxis dataKey={labelKey} tick={AXIS_STYLE} tickLine={false} axisLine={false} tickFormatter={labelFormatter} minTickGap={16} />
-          <YAxis tick={AXIS_STYLE} tickLine={false} axisLine={false} width={52} tickFormatter={(v) => formatCompact(Number(v))} />
+          <XAxis
+            dataKey={labelKey}
+            tick={AXIS_STYLE}
+            tickLine={false}
+            axisLine={false}
+            tickFormatter={labelFormatter}
+            minTickGap={16}
+          />
+          <YAxis
+            tick={AXIS_STYLE}
+            tickLine={false}
+            axisLine={false}
+            width={52}
+            tickFormatter={(v) => formatCompact(Number(v))}
+          />
         </>
       )}
       <Tooltip
@@ -347,40 +409,40 @@ export function SharePieChart({
   return (
     <ResponsiveContainer width="100%" height="100%">
       <PieChart>
-      <Tooltip
-        content={({ active, payload }) => {
-          if (!active || !payload?.length) return null;
-          const entry = payload[0];
-          const color = series.find((s) => s.label === entry.name)?.color;
-          return (
-            <div className="rounded-lg border border-line bg-surface px-3 py-2 shadow-pop">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="size-2 rounded-full" style={{ background: color }} />
-                <span className="text-ink-muted">{entry.name}</span>
-                <span className="tabular font-medium text-ink">{formatValue(Number(entry.value ?? 0), format)}</span>
+        <Tooltip
+          content={({ active, payload }) => {
+            if (!active || !payload?.length) return null;
+            const entry = payload[0];
+            const color = series.find((s) => s.label === entry.name)?.color;
+            return (
+              <div className="rounded-lg border border-line bg-surface px-3 py-2 shadow-pop">
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="size-2 rounded-full" style={{ background: color }} />
+                  <span className="text-ink-muted">{entry.name}</span>
+                  <span className="tabular font-medium text-ink">{formatValue(Number(entry.value ?? 0), format)}</span>
+                </div>
               </div>
-            </div>
-          );
-        }}
-      />
-      <Legend
-        verticalAlign="bottom"
-        height={36}
-        formatter={(value) => <span className="text-xs text-ink-muted">{value}</span>}
-      />
-      <Pie
-        data={data}
-        dataKey={valueKey}
-        nameKey={nameKey}
-        innerRadius="55%"
-        outerRadius="80%"
-        paddingAngle={2}
-        stroke="var(--c-surface)"
-        strokeWidth={2}
-      >
-        {data.map((_, index) => (
-          <Cell key={index} fill={palette[index % palette.length]} />
-        ))}
+            );
+          }}
+        />
+        <Legend
+          verticalAlign="bottom"
+          height={36}
+          formatter={(value) => <span className="text-xs text-ink-muted">{value}</span>}
+        />
+        <Pie
+          data={data}
+          dataKey={valueKey}
+          nameKey={nameKey}
+          innerRadius="55%"
+          outerRadius="80%"
+          paddingAngle={2}
+          stroke="var(--c-surface)"
+          strokeWidth={2}
+        >
+          {data.map((_, index) => (
+            <Cell key={index} fill={palette[index % palette.length]} />
+          ))}
         </Pie>
       </PieChart>
     </ResponsiveContainer>

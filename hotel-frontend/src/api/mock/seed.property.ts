@@ -94,7 +94,9 @@ export const rooms: Room[] = (() => {
         connectingRoomIds: [],
         isActive: true,
         outOfOrderUntil: outOfOrder ? dayIso(rng.int(2, 14)) : undefined,
-        outOfOrderReason: outOfOrder ? rng.pick(['Banyo yenileme', 'Klima arizasi', 'Zemin kaplama', 'Su tesisati']) : undefined,
+        outOfOrderReason: outOfOrder
+          ? rng.pick(['Banyo yenileme', 'Klima arizasi', 'Zemin kaplama', 'Su tesisati'])
+          : undefined,
         ...audit,
       });
     }
@@ -247,8 +249,40 @@ export const ratePlans: RatePlan[] = [
 ];
 
 export const seasons: Season[] = [
-  { id: makeId('sea', 1), name: 'Dusuk Sezon', startDate: dayIso(-240), endDate: dayIso(-150), color: '#94a3b8', priceMultiplier: 0.75, ...audit },
-  { id: makeId('sea', 2), name: 'Orta Sezon', startDate: dayIso(-149), endDate: dayIso(-70), color: '#38bdf8', priceMultiplier: 1.0, ...audit },
-  { id: makeId('sea', 3), name: 'Yuksek Sezon', startDate: dayIso(-69), endDate: dayIso(20), color: '#f59e0b', priceMultiplier: 1.45, ...audit },
-  { id: makeId('sea', 4), name: 'Sezon Sonu', startDate: dayIso(21), endDate: dayIso(90), color: '#34d399', priceMultiplier: 1.05, ...audit },
+  {
+    id: makeId('sea', 1),
+    name: 'Dusuk Sezon',
+    startDate: dayIso(-240),
+    endDate: dayIso(-150),
+    color: '#94a3b8',
+    priceMultiplier: 0.75,
+    ...audit,
+  },
+  {
+    id: makeId('sea', 2),
+    name: 'Orta Sezon',
+    startDate: dayIso(-149),
+    endDate: dayIso(-70),
+    color: '#38bdf8',
+    priceMultiplier: 1.0,
+    ...audit,
+  },
+  {
+    id: makeId('sea', 3),
+    name: 'Yuksek Sezon',
+    startDate: dayIso(-69),
+    endDate: dayIso(20),
+    color: '#f59e0b',
+    priceMultiplier: 1.45,
+    ...audit,
+  },
+  {
+    id: makeId('sea', 4),
+    name: 'Sezon Sonu',
+    startDate: dayIso(21),
+    endDate: dayIso(90),
+    color: '#34d399',
+    priceMultiplier: 1.05,
+    ...audit,
+  },
 ];

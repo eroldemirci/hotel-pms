@@ -86,22 +86,43 @@ export default function MaintenancePage() {
       header: t('columns.location'),
       hideBelow: 'md',
       cell: (row) => (
-        <span className="text-sm text-ink">{row.roomNumber ? `${t('common:fields.room')} ${row.roomNumber}` : row.location}</span>
+        <span className="text-sm text-ink">
+          {row.roomNumber ? `${t('common:fields.room')} ${row.roomNumber}` : row.location}
+        </span>
       ),
     },
     {
       key: 'category',
       header: t('common:fields.category'),
       hideBelow: 'lg',
-      cell: (row) => <Badge tone={L.workOrderCategory.tone(row.category)} size="sm">{L.workOrderCategory.label(row.category)}</Badge>,
+      cell: (row) => (
+        <Badge tone={L.workOrderCategory.tone(row.category)} size="sm">
+          {L.workOrderCategory.label(row.category)}
+        </Badge>
+      ),
     },
     {
       key: 'priority',
       header: t('columns.priority'),
-      cell: (row) => <Badge tone={L.priority.tone(row.priority)} dot>{L.priority.label(row.priority)}</Badge>,
+      cell: (row) => (
+        <Badge tone={L.priority.tone(row.priority)} dot>
+          {L.priority.label(row.priority)}
+        </Badge>
+      ),
     },
-    { key: 'assignee', header: t('columns.assignee'), hideBelow: 'xl', cell: (row) => <span className="text-sm text-ink-muted">{row.assignedToName ?? '—'}</span> },
-    { key: 'reported', header: t('columns.reported'), align: 'right', hideBelow: 'sm', cell: (row) => formatDate(row.reportedAt, 'dd MMM HH:mm') },
+    {
+      key: 'assignee',
+      header: t('columns.assignee'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.assignedToName ?? '—'}</span>,
+    },
+    {
+      key: 'reported',
+      header: t('columns.reported'),
+      align: 'right',
+      hideBelow: 'sm',
+      cell: (row) => formatDate(row.reportedAt, 'dd MMM HH:mm'),
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
@@ -109,7 +130,9 @@ export default function MaintenancePage() {
         <div className="flex flex-col items-start gap-1">
           <Badge tone={L.workOrderStatus.tone(row.status)}>{L.workOrderStatus.label(row.status)}</Badge>
           {row.blocksRoom && !['resolved', 'closed'].includes(row.status) ? (
-            <Badge tone="danger" size="sm">{t('roomSaleBlocked')}</Badge>
+            <Badge tone="danger" size="sm">
+              {t('roomSaleBlocked')}
+            </Badge>
           ) : null}
         </div>
       ),
@@ -123,7 +146,9 @@ export default function MaintenancePage() {
       cell: (row) => (
         <div>
           <p className="font-medium text-ink">{row.name}</p>
-          <p className="text-xs text-ink-subtle">{row.code} · {row.category}</p>
+          <p className="text-xs text-ink-subtle">
+            {row.code} · {row.category}
+          </p>
         </div>
       ),
     },
@@ -136,21 +161,34 @@ export default function MaintenancePage() {
       hideBelow: 'lg',
       cell: (row) => `${row.maintenanceIntervalDays} ${t('common:units.day', { count: row.maintenanceIntervalDays })}`,
     },
-    { key: 'last', header: t('columns.lastService'), align: 'right', hideBelow: 'sm', cell: (row) => formatDate(row.lastMaintenanceAt) },
+    {
+      key: 'last',
+      header: t('columns.lastService'),
+      align: 'right',
+      hideBelow: 'sm',
+      cell: (row) => formatDate(row.lastMaintenanceAt),
+    },
     {
       key: 'next',
       header: t('columns.nextService'),
       align: 'right',
       cell: (row) => {
         const overdue = row.nextMaintenanceAt ? row.nextMaintenanceAt < new Date().toISOString().slice(0, 10) : false;
-        return <span className={overdue ? 'font-medium text-danger' : 'text-ink'}>{formatDate(row.nextMaintenanceAt)}</span>;
+        return (
+          <span className={overdue ? 'font-medium text-danger' : 'text-ink'}>{formatDate(row.nextMaintenanceAt)}</span>
+        );
       },
     },
     {
       key: 'status',
       header: t('common:fields.status'),
       cell: (row) => {
-        const tone = { operational: 'success', needs_service: 'warning', under_repair: 'info', retired: 'neutral' } as const;
+        const tone = {
+          operational: 'success',
+          needs_service: 'warning',
+          under_repair: 'info',
+          retired: 'neutral',
+        } as const;
         return <Badge tone={tone[row.status]}>{t(`assetStatus.${row.status}`)}</Badge>;
       },
     },
@@ -158,16 +196,28 @@ export default function MaintenancePage() {
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.openOrders')} value={openCount} icon={<Wrench className="size-4" />} tone={openCount > 20 ? 'warning' : 'brand'} />
-        <MiniStat label={t('stats.critical')} value={critical} icon={<ShieldAlert className="size-4" />} tone={critical ? 'danger' : 'success'} />
+        <MiniStat
+          label={t('stats.openOrders')}
+          value={openCount}
+          icon={<Wrench className="size-4" />}
+          tone={openCount > 20 ? 'warning' : 'brand'}
+        />
+        <MiniStat
+          label={t('stats.critical')}
+          value={critical}
+          icon={<ShieldAlert className="size-4" />}
+          tone={critical ? 'danger' : 'success'}
+        />
         <MiniStat label={t('stats.blocking')} value={blocking} tone={blocking ? 'danger' : 'success'} />
-        <MiniStat label={t('stats.assetsDue')} value={dueSoon} icon={<CalendarClock className="size-4" />} tone={dueSoon ? 'warning' : 'success'} />
+        <MiniStat
+          label={t('stats.assetsDue')}
+          value={dueSoon}
+          icon={<CalendarClock className="size-4" />}
+          tone={dueSoon ? 'warning' : 'success'}
+        />
       </div>
 
       <Tabs
@@ -246,7 +296,12 @@ export default function MaintenancePage() {
             icon={<HardHat className="size-4.5" />}
             description={t('assetsDescription')}
           />
-          <DataTable columns={assetColumns} rows={assets.data ?? []} loading={assets.isLoading} rowKey={(row) => row.id} />
+          <DataTable
+            columns={assetColumns}
+            rows={assets.data ?? []}
+            loading={assets.isLoading}
+            rowKey={(row) => row.id}
+          />
         </Card>
       )}
 
@@ -259,10 +314,18 @@ export default function MaintenancePage() {
         footer={
           selected && !['closed'].includes(selected.status) ? (
             <>
-              <Button variant="outline" onClick={() => updateMutation.mutate({ status: 'in_progress' })} loading={updateMutation.isPending}>
+              <Button
+                variant="outline"
+                onClick={() => updateMutation.mutate({ status: 'in_progress' })}
+                loading={updateMutation.isPending}
+              >
                 {t('actions.inProgress')}
               </Button>
-              <Button variant="secondary" onClick={() => updateMutation.mutate({ status: 'on_hold' })} loading={updateMutation.isPending}>
+              <Button
+                variant="secondary"
+                onClick={() => updateMutation.mutate({ status: 'on_hold' })}
+                loading={updateMutation.isPending}
+              >
                 {t('actions.onHold')}
               </Button>
               <Button onClick={() => updateMutation.mutate({ status: 'resolved' })} loading={updateMutation.isPending}>
@@ -275,9 +338,13 @@ export default function MaintenancePage() {
         {selected ? (
           <div className="space-y-5">
             <div className="flex flex-wrap gap-2">
-              <Badge tone={L.workOrderStatus.tone(selected.status)} dot>{L.workOrderStatus.label(selected.status)}</Badge>
+              <Badge tone={L.workOrderStatus.tone(selected.status)} dot>
+                {L.workOrderStatus.label(selected.status)}
+              </Badge>
               <Badge tone={L.priority.tone(selected.priority)}>{L.priority.label(selected.priority)}</Badge>
-              <Badge tone={L.workOrderCategory.tone(selected.category)}>{L.workOrderCategory.label(selected.category)}</Badge>
+              <Badge tone={L.workOrderCategory.tone(selected.category)}>
+                {L.workOrderCategory.label(selected.category)}
+              </Badge>
               {selected.blocksRoom ? <Badge tone="danger">{t('stats.blocking')}</Badge> : null}
             </div>
 
@@ -295,8 +362,14 @@ export default function MaintenancePage() {
                 { label: t('detail.reportedAt'), value: formatDateTime(selected.reportedAt) },
                 { label: t('detail.technician'), value: selected.assignedToName ?? t('detail.unassigned') },
                 { label: t('detail.dueAt'), value: formatDateTime(selected.dueAt) },
-                { label: t('detail.resolvedAt'), value: selected.resolvedAt ? formatDateTime(selected.resolvedAt) : '—' },
-                { label: t('detail.laborTime'), value: selected.laborMinutes ? formatDuration(selected.laborMinutes) : '—' },
+                {
+                  label: t('detail.resolvedAt'),
+                  value: selected.resolvedAt ? formatDateTime(selected.resolvedAt) : '—',
+                },
+                {
+                  label: t('detail.laborTime'),
+                  value: selected.laborMinutes ? formatDuration(selected.laborMinutes) : '—',
+                },
                 { label: t('detail.partsCost'), value: selected.partsCost ? formatMoney(selected.partsCost) : '—' },
               ]}
             />
@@ -315,7 +388,10 @@ export default function MaintenancePage() {
                 placeholder={t('detail.selectTechnician')}
                 options={(technicians.data?.items ?? [])
                   .filter((employee) => employee.departmentName === 'Teknik Servis')
-                  .map((employee) => ({ value: employee.id, label: `${employee.fullName} — ${employee.positionTitle}` }))}
+                  .map((employee) => ({
+                    value: employee.id,
+                    label: `${employee.fullName} — ${employee.positionTitle}`,
+                  }))}
               />
             </Field>
 

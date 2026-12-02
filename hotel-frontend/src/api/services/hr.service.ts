@@ -1,7 +1,21 @@
 import type {
-  Attendance, ChannelPerformance, ChannelSyncLog, Department, Employee, GuestSatisfaction,
-  LeaveRequest, Paginated, PayrollRun, Payslip, PerformanceReview, Position,
-  ReportDefinition, SalesChannel, ShiftAssignment, ShiftTemplate, TrainingRecord,
+  Attendance,
+  ChannelPerformance,
+  ChannelSyncLog,
+  Department,
+  Employee,
+  GuestSatisfaction,
+  LeaveRequest,
+  Paginated,
+  PayrollRun,
+  Payslip,
+  PerformanceReview,
+  Position,
+  ReportDefinition,
+  SalesChannel,
+  ShiftAssignment,
+  ShiftTemplate,
+  TrainingRecord,
 } from '@/types';
 import { matchesSearch, paginate } from '@/lib/utils';
 import { dayIso } from '../mock/context';
@@ -13,13 +27,18 @@ import { mock, inRange, sortBy } from './core';
 const round = (value: number) => Math.round(value * 100) / 100;
 
 export const hrApi = {
-  employees: (params: { search?: string; departmentId?: string; status?: string; page?: number; pageSize?: number } = {}) =>
+  employees: (
+    params: { search?: string; departmentId?: string; status?: string; page?: number; pageSize?: number } = {},
+  ) =>
     request<Paginated<Employee>>({ method: 'GET', url: endpoints.hr.employees, params }, () =>
       mock(() => {
         const filtered = db.employees.filter((employee) => {
           if (params.departmentId && employee.departmentId !== params.departmentId) return false;
           if (params.status && employee.status !== params.status) return false;
-          return matchesSearch([employee.fullName, employee.code, employee.email, employee.positionTitle], params.search);
+          return matchesSearch(
+            [employee.fullName, employee.code, employee.email, employee.positionTitle],
+            params.search,
+          );
         });
         return paginate(sortBy(filtered, 'fullName'), params.page, params.pageSize ?? 20);
       }),
@@ -40,9 +59,14 @@ export const hrApi = {
       }, 340),
     ),
 
-  departments: () => request<Department[]>({ method: 'GET', url: endpoints.hr.departments }, () => mock(() => db.departments, 140)),
-  positions: () => request<Position[]>({ method: 'GET', url: endpoints.hr.positions }, () => mock(() => db.positions, 140)),
-  shiftTemplates: () => request<ShiftTemplate[]>({ method: 'GET', url: endpoints.hr.shiftTemplates }, () => mock(() => db.shiftTemplates, 120)),
+  departments: () =>
+    request<Department[]>({ method: 'GET', url: endpoints.hr.departments }, () => mock(() => db.departments, 140)),
+  positions: () =>
+    request<Position[]>({ method: 'GET', url: endpoints.hr.positions }, () => mock(() => db.positions, 140)),
+  shiftTemplates: () =>
+    request<ShiftTemplate[]>({ method: 'GET', url: endpoints.hr.shiftTemplates }, () =>
+      mock(() => db.shiftTemplates, 120),
+    ),
 
   shifts: (params: { from?: string; to?: string; departmentId?: string } = {}) =>
     request<ShiftAssignment[]>({ method: 'GET', url: endpoints.hr.shifts, params }, () =>
@@ -118,7 +142,9 @@ export const hrApi = {
   payslips: (runId: string, params: { search?: string; page?: number; pageSize?: number } = {}) =>
     request<Paginated<Payslip>>({ method: 'GET', url: endpoints.hr.payslips(runId), params }, () =>
       mock(() => {
-        const filtered = db.payslips.filter((slip) => matchesSearch([slip.employeeName, slip.departmentName], params.search));
+        const filtered = db.payslips.filter((slip) =>
+          matchesSearch([slip.employeeName, slip.departmentName], params.search),
+        );
         return paginate(sortBy(filtered, 'netPay', 'desc'), params.page, params.pageSize ?? 25);
       }),
     ),
@@ -146,11 +172,20 @@ export const hrApi = {
 };
 
 export const channelsApi = {
-  list: () => request<SalesChannel[]>({ method: 'GET', url: endpoints.channels.list }, () => mock(() => db.salesChannels, 200)),
+  list: () =>
+    request<SalesChannel[]>({ method: 'GET', url: endpoints.channels.list }, () => mock(() => db.salesChannels, 200)),
 
   logs: (channelId?: string) =>
     request<ChannelSyncLog[]>({ method: 'GET', url: endpoints.channels.logs, params: { channelId } }, () =>
-      mock(() => sortBy(db.channelSyncLogs.filter((log) => !channelId || log.channelId === channelId), 'at', 'desc'), 220),
+      mock(
+        () =>
+          sortBy(
+            db.channelSyncLogs.filter((log) => !channelId || log.channelId === channelId),
+            'at',
+            'desc',
+          ),
+        220,
+      ),
     ),
 
   sync: (channelId: string) =>
@@ -178,7 +213,10 @@ export const channelsApi = {
   performance: () =>
     request<ChannelPerformance[]>({ method: 'GET', url: endpoints.channels.performance }, () =>
       mock(() => {
-        const buckets = new Map<string, { reservations: number; roomNights: number; revenue: number; cancelled: number }>();
+        const buckets = new Map<
+          string,
+          { reservations: number; roomNights: number; revenue: number; cancelled: number }
+        >();
         db.reservations.forEach((reservation) => {
           const entry = buckets.get(reservation.source) ?? { reservations: 0, roomNights: 0, revenue: 0, cancelled: 0 };
           entry.reservations += 1;
@@ -191,8 +229,16 @@ export const channelsApi = {
         });
 
         const commissionBySource: Record<string, number> = {
-          booking_com: 17, expedia: 16, airbnb: 14, agency: 12, tour_operator: 14,
-          corporate: 0, direct: 0, website: 2, phone: 0, walk_in: 0,
+          booking_com: 17,
+          expedia: 16,
+          airbnb: 14,
+          agency: 12,
+          tour_operator: 14,
+          corporate: 0,
+          direct: 0,
+          website: 2,
+          phone: 0,
+          walk_in: 0,
         };
 
         return [...buckets.entries()]
@@ -218,8 +264,12 @@ export const channelsApi = {
 
 export const reportsApi = {
   definitions: () =>
-    request<ReportDefinition[]>({ method: 'GET', url: endpoints.reports.definitions }, () => mock(() => db.reportDefinitions, 160)),
+    request<ReportDefinition[]>({ method: 'GET', url: endpoints.reports.definitions }, () =>
+      mock(() => db.reportDefinitions, 160),
+    ),
 
   satisfaction: () =>
-    request<GuestSatisfaction[]>({ method: 'GET', url: endpoints.reports.satisfaction }, () => mock(() => db.guestSatisfaction, 200)),
+    request<GuestSatisfaction[]>({ method: 'GET', url: endpoints.reports.satisfaction }, () =>
+      mock(() => db.guestSatisfaction, 200),
+    ),
 };

@@ -61,7 +61,12 @@ export default function DevelopmentPage() {
       header: t('development.overallScore'),
       align: 'right',
       cell: (row) => (
-        <span className={cn('font-semibold tabular', row.overallScore >= 4.2 ? 'text-success' : row.overallScore < 3 ? 'text-danger' : 'text-ink')}>
+        <span
+          className={cn(
+            'font-semibold tabular',
+            row.overallScore >= 4.2 ? 'text-success' : row.overallScore < 3 ? 'text-danger' : 'text-ink',
+          )}
+        >
           {row.overallScore.toFixed(2)} / 5
         </span>
       ),
@@ -71,7 +76,12 @@ export default function DevelopmentPage() {
       header: t('development.distribution'),
       width: '180px',
       hideBelow: 'lg',
-      cell: (row) => <ProgressBar value={(row.overallScore / 5) * 100} tone={row.overallScore >= 4.2 ? 'success' : row.overallScore < 3 ? 'danger' : 'brand'} />,
+      cell: (row) => (
+        <ProgressBar
+          value={(row.overallScore / 5) * 100}
+          tone={row.overallScore >= 4.2 ? 'success' : row.overallScore < 3 ? 'danger' : 'brand'}
+        />
+      ),
     },
     {
       key: 'status',
@@ -93,7 +103,11 @@ export default function DevelopmentPage() {
       header: t('common:fields.employee'),
       cell: (row) => <span className="font-medium text-ink">{row.employeeName}</span>,
     },
-    { key: 'title', header: t('development.training'), cell: (row) => <span className="text-sm text-ink">{row.title}</span> },
+    {
+      key: 'title',
+      header: t('development.training'),
+      cell: (row) => <span className="text-sm text-ink">{row.title}</span>,
+    },
     {
       key: 'category',
       header: t('common:fields.category'),
@@ -104,14 +118,27 @@ export default function DevelopmentPage() {
         </Badge>
       ),
     },
-    { key: 'provider', header: t('development.provider'), hideBelow: 'xl', cell: (row) => <span className="text-sm text-ink-muted">{row.provider}</span> },
-    { key: 'completed', header: t('development.completedAt'), align: 'right', hideBelow: 'lg', cell: (row) => formatDate(row.completedAt) },
+    {
+      key: 'provider',
+      header: t('development.provider'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.provider}</span>,
+    },
+    {
+      key: 'completed',
+      header: t('development.completedAt'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatDate(row.completedAt),
+    },
     {
       key: 'expires',
       header: t('development.validUntil'),
       align: 'right',
       cell: (row) => (
-        <span className={row.status === 'expired' ? 'font-medium text-danger' : 'text-ink'}>{formatDate(row.expiresAt)}</span>
+        <span className={row.status === 'expired' ? 'font-medium text-danger' : 'text-ink'}>
+          {formatDate(row.expiresAt)}
+        </span>
       ),
     },
     {
@@ -127,15 +154,27 @@ export default function DevelopmentPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('development.title')}
-        description={t('development.description')}
-      />
+      <PageHeader title={t('development.title')} description={t('development.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('development.stats.averageScore')} value={`${(summary?.averageScore ?? 0).toFixed(2)} / 5`} icon={<Star className="size-4" />} tone="brand" />
-        <MiniStat label={t('development.stats.topPerformers')} value={summary?.topPerformers ?? 0} icon={<Award className="size-4" />} tone="success" />
-        <MiniStat label={t('development.stats.completedTrainings')} value={summary?.completedTrainings ?? 0} icon={<GraduationCap className="size-4" />} tone="info" />
+        <MiniStat
+          label={t('development.stats.averageScore')}
+          value={`${(summary?.averageScore ?? 0).toFixed(2)} / 5`}
+          icon={<Star className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('development.stats.topPerformers')}
+          value={summary?.topPerformers ?? 0}
+          icon={<Award className="size-4" />}
+          tone="success"
+        />
+        <MiniStat
+          label={t('development.stats.completedTrainings')}
+          value={summary?.completedTrainings ?? 0}
+          icon={<GraduationCap className="size-4" />}
+          tone="info"
+        />
         <MiniStat
           label={t('development.stats.expiredCertificates')}
           value={expiredTrainings}
@@ -254,7 +293,10 @@ export default function DevelopmentPage() {
                       </span>
                       <span className="tabular font-medium text-ink">{score.score} / 5</span>
                     </div>
-                    <ProgressBar value={(score.score / 5) * 100} tone={score.score >= 4 ? 'success' : score.score < 3 ? 'danger' : 'brand'} />
+                    <ProgressBar
+                      value={(score.score / 5) * 100}
+                      tone={score.score >= 4 ? 'success' : score.score < 3 ? 'danger' : 'brand'}
+                    />
                   </div>
                 ))}
               </div>

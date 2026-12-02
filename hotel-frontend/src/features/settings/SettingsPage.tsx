@@ -3,7 +3,15 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Building2, History, Save, ShieldCheck, UserCog } from 'lucide-react';
 import { toast } from 'sonner';
-import { CURRENCIES, type AuditLogEntry, type Currency, type Permission, type Property, type Role, type User } from '@/types';
+import {
+  CURRENCIES,
+  type AuditLogEntry,
+  type Currency,
+  type Permission,
+  type Property,
+  type Role,
+  type User,
+} from '@/types';
 import { settingsApi } from '@/api/services/auth.service';
 import { propertyApi } from '@/api/services/catalog.service';
 import { formatDateTime } from '@/lib/format';
@@ -16,13 +24,38 @@ import { Checkbox, Field, Input, SearchInput, Select, Switch } from '@/component
 import { propertyQuery } from '@/api/queries';
 
 const PERMISSION_GROUPS = [
-  'dashboard', 'reservation', 'frontdesk', 'room', 'rate', 'guest', 'housekeeping', 'maintenance',
-  'pos', 'billing', 'accounting', 'hr', 'inventory', 'channel', 'report', 'settings', 'user',
+  'dashboard',
+  'reservation',
+  'frontdesk',
+  'room',
+  'rate',
+  'guest',
+  'housekeeping',
+  'maintenance',
+  'pos',
+  'billing',
+  'accounting',
+  'hr',
+  'inventory',
+  'channel',
+  'report',
+  'settings',
+  'user',
 ] as const;
 
 type EditableField = keyof Pick<
   Property,
-  'name' | 'legalName' | 'taxNumber' | 'phone' | 'email' | 'city' | 'address' | 'checkInTime' | 'checkOutTime' | 'nightAuditTime' | 'currency'
+  | 'name'
+  | 'legalName'
+  | 'taxNumber'
+  | 'phone'
+  | 'email'
+  | 'city'
+  | 'address'
+  | 'checkInTime'
+  | 'checkOutTime'
+  | 'nightAuditTime'
+  | 'currency'
 >;
 
 export default function SettingsPage() {
@@ -74,7 +107,8 @@ export default function SettingsPage() {
   });
 
   const value = (key: EditableField) => form[key] ?? property.data?.[key] ?? '';
-  const setValue = <K extends EditableField>(key: K, next: Property[K]) => setForm((current) => ({ ...current, [key]: next }));
+  const setValue = <K extends EditableField>(key: K, next: Property[K]) =>
+    setForm((current) => ({ ...current, [key]: next }));
 
   const userColumns: Column<User>[] = [
     {
@@ -90,7 +124,15 @@ export default function SettingsPage() {
         </div>
       ),
     },
-    { key: 'role', header: t('users.role'), cell: (row) => <Badge tone="brand" size="sm">{row.roleName}</Badge> },
+    {
+      key: 'role',
+      header: t('users.role'),
+      cell: (row) => (
+        <Badge tone="brand" size="sm">
+          {row.roleName}
+        </Badge>
+      ),
+    },
     {
       key: 'twofa',
       header: t('users.twoFactor'),
@@ -102,7 +144,13 @@ export default function SettingsPage() {
         </Badge>
       ),
     },
-    { key: 'lastLogin', header: t('users.lastLogin'), align: 'right', hideBelow: 'md', cell: (row) => formatDateTime(row.lastLoginAt) },
+    {
+      key: 'lastLogin',
+      header: t('users.lastLogin'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatDateTime(row.lastLoginAt),
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
@@ -131,18 +179,39 @@ export default function SettingsPage() {
   const auditColumns: Column<AuditLogEntry>[] = [
     { key: 'at', header: t('audit.time'), cell: (row) => formatDateTime(row.at) },
     { key: 'user', header: t('users.user'), cell: (row) => <span className="text-ink">{row.userName}</span> },
-    { key: 'action', header: t('audit.action'), cell: (row) => <Badge tone="neutral" size="sm">{row.action}</Badge> },
-    { key: 'summary', header: t('common:fields.description'), hideBelow: 'md', cell: (row) => <span className="text-sm text-ink-muted">{row.summary}</span> },
-    { key: 'entity', header: t('audit.record'), hideBelow: 'xl', cell: (row) => <span className="text-xs text-ink-subtle">{row.entity}</span> },
-    { key: 'ip', header: 'IP', align: 'right', hideBelow: 'lg', cell: (row) => <span className="text-xs tabular text-ink-subtle">{row.ip}</span> },
+    {
+      key: 'action',
+      header: t('audit.action'),
+      cell: (row) => (
+        <Badge tone="neutral" size="sm">
+          {row.action}
+        </Badge>
+      ),
+    },
+    {
+      key: 'summary',
+      header: t('common:fields.description'),
+      hideBelow: 'md',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.summary}</span>,
+    },
+    {
+      key: 'entity',
+      header: t('audit.record'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-xs text-ink-subtle">{row.entity}</span>,
+    },
+    {
+      key: 'ip',
+      header: 'IP',
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => <span className="text-xs tabular text-ink-subtle">{row.ip}</span>,
+    },
   ];
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <Tabs
         value={tab}
@@ -199,13 +268,25 @@ export default function SettingsPage() {
                     <Input value={value('address')} onChange={(event) => setValue('address', event.target.value)} />
                   </Field>
                   <Field label={t('property.checkInTime')} hint={t('property.checkInHint')}>
-                    <Input type="time" value={value('checkInTime')} onChange={(event) => setValue('checkInTime', event.target.value)} />
+                    <Input
+                      type="time"
+                      value={value('checkInTime')}
+                      onChange={(event) => setValue('checkInTime', event.target.value)}
+                    />
                   </Field>
                   <Field label={t('property.checkOutTime')} hint={t('property.checkOutHint')}>
-                    <Input type="time" value={value('checkOutTime')} onChange={(event) => setValue('checkOutTime', event.target.value)} />
+                    <Input
+                      type="time"
+                      value={value('checkOutTime')}
+                      onChange={(event) => setValue('checkOutTime', event.target.value)}
+                    />
                   </Field>
                   <Field label={t('property.nightAuditTime')} hint={t('property.nightAuditHint')}>
-                    <Input type="time" value={value('nightAuditTime')} onChange={(event) => setValue('nightAuditTime', event.target.value)} />
+                    <Input
+                      type="time"
+                      value={value('nightAuditTime')}
+                      onChange={(event) => setValue('nightAuditTime', event.target.value)}
+                    />
                   </Field>
                   <Field label={t('common:fields.currency')}>
                     <Select
@@ -216,7 +297,11 @@ export default function SettingsPage() {
                   </Field>
                 </div>
                 <div className="flex justify-end border-t border-line px-5 py-4">
-                  <Button icon={<Save className="size-4" />} loading={propertyMutation.isPending} onClick={() => propertyMutation.mutate()}>
+                  <Button
+                    icon={<Save className="size-4" />}
+                    loading={propertyMutation.isPending}
+                    onClick={() => propertyMutation.mutate()}
+                  >
                     {t('property.save')}
                   </Button>
                 </div>
@@ -250,7 +335,11 @@ export default function SettingsPage() {
 
       {tab === 'users' ? (
         <Card className="overflow-hidden">
-          <CardHeader title={t('users.title')} icon={<UserCog className="size-4.5" />} description={t('users.description')} />
+          <CardHeader
+            title={t('users.title')}
+            icon={<UserCog className="size-4.5" />}
+            description={t('users.description')}
+          />
           <div className="border-b border-line p-4">
             <SearchInput
               className="sm:max-w-md"
@@ -262,7 +351,12 @@ export default function SettingsPage() {
               }}
             />
           </div>
-          <DataTable columns={userColumns} rows={users.data?.items ?? []} loading={users.isLoading} rowKey={(row) => row.id} />
+          <DataTable
+            columns={userColumns}
+            rows={users.data?.items ?? []}
+            loading={users.isLoading}
+            rowKey={(row) => row.id}
+          />
           {users.data ? (
             <Pagination
               page={users.data.page}
@@ -286,7 +380,11 @@ export default function SettingsPage() {
                       <p className="truncate font-medium text-ink">{role.name}</p>
                       <p className="mt-0.5 text-xs text-ink-muted">{role.description}</p>
                     </div>
-                    {role.isSystem ? <Badge tone="gold" size="sm">{t('roles.systemRole')}</Badge> : null}
+                    {role.isSystem ? (
+                      <Badge tone="gold" size="sm">
+                        {t('roles.systemRole')}
+                      </Badge>
+                    ) : null}
                   </div>
                   <div className="mt-3 flex items-center gap-3 text-xs text-ink-subtle">
                     <span className="inline-flex items-center gap-1">
@@ -313,7 +411,11 @@ export default function SettingsPage() {
 
       {tab === 'audit' ? (
         <Card className="overflow-hidden">
-          <CardHeader title={t('tabs.audit')} icon={<History className="size-4.5" />} description={t('audit.description')} />
+          <CardHeader
+            title={t('tabs.audit')}
+            icon={<History className="size-4.5" />}
+            description={t('audit.description')}
+          />
           <div className="border-b border-line p-4">
             <SearchInput
               className="sm:max-w-md"
@@ -325,7 +427,13 @@ export default function SettingsPage() {
               }}
             />
           </div>
-          <DataTable columns={auditColumns} rows={audit.data?.items ?? []} loading={audit.isLoading} rowKey={(row) => row.id} dense />
+          <DataTable
+            columns={auditColumns}
+            rows={audit.data?.items ?? []}
+            loading={audit.isLoading}
+            rowKey={(row) => row.id}
+            dense
+          />
           {audit.data ? (
             <Pagination
               page={audit.data.page}
@@ -380,7 +488,9 @@ export default function SettingsPage() {
                           checked={draftPermissions.includes(permission)}
                           onChange={(event) =>
                             setDraftPermissions((current) =>
-                              event.target.checked ? [...current, permission] : current.filter((item) => item !== permission),
+                              event.target.checked
+                                ? [...current, permission]
+                                : current.filter((item) => item !== permission),
                             )
                           }
                         />

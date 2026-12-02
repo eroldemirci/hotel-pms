@@ -98,7 +98,12 @@ export default function AttendancePage() {
       ),
     },
     { key: 'present', header: t('attendance.daysWorked'), align: 'right', cell: (row) => row.present },
-    { key: 'absent', header: t('attendance.absent'), align: 'right', cell: (row) => <span className={row.absent ? 'text-danger' : 'text-ink'}>{row.absent}</span> },
+    {
+      key: 'absent',
+      header: t('attendance.absent'),
+      align: 'right',
+      cell: (row) => <span className={row.absent ? 'text-danger' : 'text-ink'}>{row.absent}</span>,
+    },
     { key: 'leave', header: t('attendance.onLeave'), align: 'right', hideBelow: 'md', cell: (row) => row.leave },
     {
       key: 'late',
@@ -111,12 +116,21 @@ export default function AttendancePage() {
         </span>
       ),
     },
-    { key: 'worked', header: t('attendance.totalHours'), align: 'right', cell: (row) => formatDuration(row.workedMinutes) },
+    {
+      key: 'worked',
+      header: t('attendance.totalHours'),
+      align: 'right',
+      cell: (row) => formatDuration(row.workedMinutes),
+    },
     {
       key: 'overtime',
       header: t('attendance.overtime'),
       align: 'right',
-      cell: (row) => <span className={row.overtimeMinutes > 600 ? 'font-medium text-warning' : 'text-ink'}>{formatDuration(row.overtimeMinutes)}</span>,
+      cell: (row) => (
+        <span className={row.overtimeMinutes > 600 ? 'font-medium text-warning' : 'text-ink'}>
+          {formatDuration(row.overtimeMinutes)}
+        </span>
+      ),
     },
   ];
 
@@ -158,9 +172,19 @@ export default function AttendancePage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('attendance.totalHours')} value={formatDuration(totals.worked)} icon={<Clock className="size-4" />} tone="brand" />
+        <MiniStat
+          label={t('attendance.totalHours')}
+          value={formatDuration(totals.worked)}
+          icon={<Clock className="size-4" />}
+          tone="brand"
+        />
         <MiniStat label={t('attendance.overtime')} value={formatDuration(totals.overtime)} tone="warning" />
-        <MiniStat label={t('attendance.absenteeism')} value={totals.absent} tone={totals.absent ? 'danger' : 'success'} icon={<TimerOff className="size-4" />} />
+        <MiniStat
+          label={t('attendance.absenteeism')}
+          value={totals.absent}
+          tone={totals.absent ? 'danger' : 'success'}
+          icon={<TimerOff className="size-4" />}
+        />
         <MiniStat
           label={t('attendance.attendanceRate')}
           value={formatPercent(((totals.records - totals.absent) / Math.max(1, totals.records)) * 100)}
@@ -191,7 +215,11 @@ export default function AttendancePage() {
       <Card className="overflow-hidden">
         <div className="grid gap-3 border-b border-line p-4 sm:grid-cols-4">
           <Field label={t('common:actions.search')}>
-            <SearchInput placeholder={t('attendance.searchPlaceholder')} value={search} onChange={(event) => setSearch(event.target.value)} />
+            <SearchInput
+              placeholder={t('attendance.searchPlaceholder')}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
           </Field>
           <Field label={t('common:fields.department')}>
             <Select
@@ -219,7 +247,14 @@ export default function AttendancePage() {
           </Field>
         </div>
 
-        <DataTable columns={columns} rows={summary} loading={isLoading} rowKey={(row) => row.employeeId} dense emptyTitle={t('attendance.empty')} />
+        <DataTable
+          columns={columns}
+          rows={summary}
+          loading={isLoading}
+          rowKey={(row) => row.employeeId}
+          dense
+          emptyTitle={t('attendance.empty')}
+        />
       </Card>
     </>
   );

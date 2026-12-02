@@ -2,14 +2,28 @@ import type { AuditFields, DateOnly, DateTime, ID } from './common';
 import type { BoardType } from './hotel';
 
 export const RESERVATION_STATUSES = [
-  'inquiry', 'option', 'confirmed', 'checked_in', 'checked_out',
-  'cancelled', 'no_show', 'waitlist',
+  'inquiry',
+  'option',
+  'confirmed',
+  'checked_in',
+  'checked_out',
+  'cancelled',
+  'no_show',
+  'waitlist',
 ] as const;
 export type ReservationStatus = (typeof RESERVATION_STATUSES)[number];
 
 export const BOOKING_SOURCES = [
-  'direct', 'phone', 'walk_in', 'website', 'booking_com', 'expedia',
-  'airbnb', 'agency', 'corporate', 'tour_operator',
+  'direct',
+  'phone',
+  'walk_in',
+  'website',
+  'booking_com',
+  'expedia',
+  'airbnb',
+  'agency',
+  'corporate',
+  'tour_operator',
 ] as const;
 export type BookingSource = (typeof BOOKING_SOURCES)[number];
 

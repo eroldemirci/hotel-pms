@@ -1,6 +1,4 @@
-import type {
-  Account, AccountingPeriod, BankAccount, CostCenter, Expense, JournalEntry, JournalLine,
-} from '@/types';
+import type { Account, AccountingPeriod, BankAccount, CostCenter, Expense, JournalEntry, JournalLine } from '@/types';
 import { makeId } from '@/lib/utils';
 import { EXPENSE_CATEGORIES } from './pools';
 import { TODAY, at, dayIso, money, nowIso, rng } from './context';
@@ -93,9 +91,39 @@ export const costCenters: CostCenter[] = departments.map((department, index) => 
 });
 
 export const bankAccounts: BankAccount[] = [
-  { id: makeId('bank', 1), name: 'Isletme Hesabi', bankName: 'Ziraat Bankasi', iban: 'TR330006100519786457841326', currency: 'TRY', balance: money(4_820_000), accountId: accountByCode('102.01').id, isActive: true, ...audit },
-  { id: makeId('bank', 2), name: 'Doviz Hesabi', bankName: 'Garanti BBVA', iban: 'TR120006200119000006672315', currency: 'EUR', balance: money(186_400), accountId: accountByCode('102.02').id, isActive: true, ...audit },
-  { id: makeId('bank', 3), name: 'POS Tahsilat Hesabi', bankName: 'Yapi Kredi', iban: 'TR980006701000000012345678', currency: 'TRY', balance: money(1_245_000), accountId: accountByCode('108').id, isActive: true, ...audit },
+  {
+    id: makeId('bank', 1),
+    name: 'Isletme Hesabi',
+    bankName: 'Ziraat Bankasi',
+    iban: 'TR330006100519786457841326',
+    currency: 'TRY',
+    balance: money(4_820_000),
+    accountId: accountByCode('102.01').id,
+    isActive: true,
+    ...audit,
+  },
+  {
+    id: makeId('bank', 2),
+    name: 'Doviz Hesabi',
+    bankName: 'Garanti BBVA',
+    iban: 'TR120006200119000006672315',
+    currency: 'EUR',
+    balance: money(186_400),
+    accountId: accountByCode('102.02').id,
+    isActive: true,
+    ...audit,
+  },
+  {
+    id: makeId('bank', 3),
+    name: 'POS Tahsilat Hesabi',
+    bankName: 'Yapi Kredi',
+    iban: 'TR980006701000000012345678',
+    currency: 'TRY',
+    balance: money(1_245_000),
+    accountId: accountByCode('108').id,
+    isActive: true,
+    ...audit,
+  },
 ];
 
 export const expenses: Expense[] = Array.from({ length: 128 }, (_, index) => {
@@ -103,7 +131,12 @@ export const expenses: Expense[] = Array.from({ length: 128 }, (_, index) => {
   const categoryName = rng.pick(EXPENSE_CATEGORIES);
   const costCenter = rng.pick(costCenters);
   const amount = money(rng.int(2, 340) * 1000);
-  const status = rng.weighted([['paid', 58], ['approved', 18], ['pending', 18], ['rejected', 6]] as const);
+  const status = rng.weighted([
+    ['paid', 58],
+    ['approved', 18],
+    ['pending', 18],
+    ['rejected', 6],
+  ] as const);
   const offset = -rng.int(0, 90);
   const account = rng.pick(accounts.filter((a) => a.type === 'expense' && a.isPostable));
 
@@ -134,14 +167,73 @@ export const expenses: Expense[] = Array.from({ length: 128 }, (_, index) => {
 });
 
 const JOURNAL_TEMPLATES: [JournalEntry['sourceType'], string, [string, string][]][] = [
-  ['night_audit', 'Gunluk oda geliri tahakkuku', [['120.01', 'debit'], ['600.01', 'credit'], ['360.01', 'credit']]],
-  ['payment', 'Misafir tahsilati', [['100.01', 'debit'], ['120.01', 'credit']]],
-  ['payment', 'Kredi karti tahsilati', [['108', 'debit'], ['120.01', 'credit']]],
-  ['invoice', 'Acenta faturasi', [['120.02', 'debit'], ['600.01', 'credit'], ['360.01', 'credit']]],
-  ['purchase', 'Malzeme alimi', [['150', 'debit'], ['320', 'credit']]],
-  ['expense', 'Enerji gideri', [['770.02', 'debit'], ['320', 'credit']]],
-  ['expense', 'Kanal komisyonu', [['760.01', 'debit'], ['320', 'credit']]],
-  ['payroll', 'Personel ucret tahakkuku', [['770.01', 'debit'], ['335', 'credit'], ['361', 'credit']]],
+  [
+    'night_audit',
+    'Gunluk oda geliri tahakkuku',
+    [
+      ['120.01', 'debit'],
+      ['600.01', 'credit'],
+      ['360.01', 'credit'],
+    ],
+  ],
+  [
+    'payment',
+    'Misafir tahsilati',
+    [
+      ['100.01', 'debit'],
+      ['120.01', 'credit'],
+    ],
+  ],
+  [
+    'payment',
+    'Kredi karti tahsilati',
+    [
+      ['108', 'debit'],
+      ['120.01', 'credit'],
+    ],
+  ],
+  [
+    'invoice',
+    'Acenta faturasi',
+    [
+      ['120.02', 'debit'],
+      ['600.01', 'credit'],
+      ['360.01', 'credit'],
+    ],
+  ],
+  [
+    'purchase',
+    'Malzeme alimi',
+    [
+      ['150', 'debit'],
+      ['320', 'credit'],
+    ],
+  ],
+  [
+    'expense',
+    'Enerji gideri',
+    [
+      ['770.02', 'debit'],
+      ['320', 'credit'],
+    ],
+  ],
+  [
+    'expense',
+    'Kanal komisyonu',
+    [
+      ['760.01', 'debit'],
+      ['320', 'credit'],
+    ],
+  ],
+  [
+    'payroll',
+    'Personel ucret tahakkuku',
+    [
+      ['770.01', 'debit'],
+      ['335', 'credit'],
+      ['361', 'credit'],
+    ],
+  ],
 ];
 
 export const journalEntries: JournalEntry[] = Array.from({ length: 160 }, (_, index) => {
@@ -187,7 +279,14 @@ export const journalEntries: JournalEntry[] = Array.from({ length: 160 }, (_, in
 
   const debitTotal = money(lines.reduce((acc, l) => acc + l.debit, 0));
   const creditTotal = money(lines.reduce((acc, l) => acc + l.credit, 0));
-  const status = offset < -2 ? 'posted' : rng.weighted([['posted', 72], ['draft', 25], ['reversed', 3]] as const);
+  const status =
+    offset < -2
+      ? 'posted'
+      : rng.weighted([
+          ['posted', 72],
+          ['draft', 25],
+          ['reversed', 3],
+        ] as const);
 
   return {
     id: makeId('je', index + 1),
@@ -202,7 +301,8 @@ export const journalEntries: JournalEntry[] = Array.from({ length: 160 }, (_, in
     isBalanced: Math.abs(debitTotal - creditTotal) < 0.01,
     status,
     postedAt: status === 'posted' ? at(offset, 3, 30) : undefined,
-    postedByName: status === 'posted' ? (sourceType === 'night_audit' ? 'Gece Denetimi' : users[6].fullName) : undefined,
+    postedByName:
+      status === 'posted' ? (sourceType === 'night_audit' ? 'Gece Denetimi' : users[6].fullName) : undefined,
     ...audit,
   } satisfies JournalEntry;
 });
@@ -211,7 +311,20 @@ export const accountingPeriods: AccountingPeriod[] = Array.from({ length: 12 }, 
   const date = new Date(TODAY.getFullYear(), TODAY.getMonth() - (11 - index), 1);
   const year = date.getFullYear();
   const monthIndex = date.getMonth();
-  const monthNames = ['Ocak', 'Subat', 'Mart', 'Nisan', 'Mayis', 'Haziran', 'Temmuz', 'Agustos', 'Eylul', 'Ekim', 'Kasim', 'Aralik'];
+  const monthNames = [
+    'Ocak',
+    'Subat',
+    'Mart',
+    'Nisan',
+    'Mayis',
+    'Haziran',
+    'Temmuz',
+    'Agustos',
+    'Eylul',
+    'Ekim',
+    'Kasim',
+    'Aralik',
+  ];
   const seasonFactor = [0.55, 0.55, 0.68, 0.82, 1.05, 1.35, 1.6, 1.68, 1.28, 0.95, 0.66, 0.72][monthIndex];
   const revenue = money(9_400_000 * seasonFactor);
   const expense = money(revenue * rng.float(0.58, 0.78));

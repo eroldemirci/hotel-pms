@@ -1,6 +1,14 @@
 import type {
-  Account, AccountingPeriod, AgingBucketRow, BankAccount, CostCenter, Expense,
-  IncomeStatementRow, JournalEntry, Paginated, TrialBalanceRow,
+  Account,
+  AccountingPeriod,
+  AgingBucketRow,
+  BankAccount,
+  CostCenter,
+  Expense,
+  IncomeStatementRow,
+  JournalEntry,
+  Paginated,
+  TrialBalanceRow,
 } from '@/types';
 import { matchesSearch, paginate } from '@/lib/utils';
 import { endpoints } from '../endpoints';
@@ -11,15 +19,27 @@ import { mock, inRange, sortBy } from './core';
 const round = (value: number) => Math.round(value * 100) / 100;
 
 export const accountingApi = {
-  accounts: () => request<Account[]>({ method: 'GET', url: endpoints.accounting.accounts }, () => mock(() => db.accounts, 180)),
+  accounts: () =>
+    request<Account[]>({ method: 'GET', url: endpoints.accounting.accounts }, () => mock(() => db.accounts, 180)),
 
-  costCenters: () => request<CostCenter[]>({ method: 'GET', url: endpoints.accounting.costCenters }, () => mock(() => db.costCenters, 160)),
+  costCenters: () =>
+    request<CostCenter[]>({ method: 'GET', url: endpoints.accounting.costCenters }, () =>
+      mock(() => db.costCenters, 160),
+    ),
 
-  bankAccounts: () => request<BankAccount[]>({ method: 'GET', url: endpoints.accounting.bankAccounts }, () => mock(() => db.bankAccounts, 160)),
+  bankAccounts: () =>
+    request<BankAccount[]>({ method: 'GET', url: endpoints.accounting.bankAccounts }, () =>
+      mock(() => db.bankAccounts, 160),
+    ),
 
-  periods: () => request<AccountingPeriod[]>({ method: 'GET', url: endpoints.accounting.periods }, () => mock(() => db.accountingPeriods, 160)),
+  periods: () =>
+    request<AccountingPeriod[]>({ method: 'GET', url: endpoints.accounting.periods }, () =>
+      mock(() => db.accountingPeriods, 160),
+    ),
 
-  journalEntries: (params: { search?: string; status?: string; from?: string; to?: string; page?: number; pageSize?: number } = {}) =>
+  journalEntries: (
+    params: { search?: string; status?: string; from?: string; to?: string; page?: number; pageSize?: number } = {},
+  ) =>
     request<Paginated<JournalEntry>>({ method: 'GET', url: endpoints.accounting.journalEntries, params }, () =>
       mock(() => {
         const filtered = db.journalEntries.filter((entry) => {
@@ -45,13 +65,18 @@ export const accountingApi = {
       }, 420),
     ),
 
-  expenses: (params: { search?: string; status?: string; from?: string; to?: string; page?: number; pageSize?: number } = {}) =>
+  expenses: (
+    params: { search?: string; status?: string; from?: string; to?: string; page?: number; pageSize?: number } = {},
+  ) =>
     request<Paginated<Expense>>({ method: 'GET', url: endpoints.accounting.expenses, params }, () =>
       mock(() => {
         const filtered = db.expenses.filter((expense) => {
           if (params.status && expense.status !== params.status) return false;
           if (!inRange(expense.date, params.from, params.to)) return false;
-          return matchesSearch([expense.code, expense.description, expense.supplierName, expense.categoryName], params.search);
+          return matchesSearch(
+            [expense.code, expense.description, expense.supplierName, expense.categoryName],
+            params.search,
+          );
         });
         return paginate(sortBy(filtered, 'date', 'desc'), params.page, params.pageSize ?? 20);
       }),
@@ -134,7 +159,14 @@ export const accountingApi = {
         push('cost_of_sales', 'spaWellness', 'spaSupplyCost', spaRevenue * 0.18, spaRevenue * 0.2, spaRevenue * 0.17);
 
         const payroll = db.payrollRuns[db.payrollRuns.length - 2];
-        push('operating_expense', 'allDepartments', 'payrollCost', payroll.employerCostTotal, payroll.employerCostTotal * 0.96, payroll.employerCostTotal * 0.98);
+        push(
+          'operating_expense',
+          'allDepartments',
+          'payrollCost',
+          payroll.employerCostTotal,
+          payroll.employerCostTotal * 0.96,
+          payroll.employerCostTotal * 0.98,
+        );
 
         const byCategory = new Map<string, number>();
         db.expenses.forEach((expense) => {
@@ -148,7 +180,14 @@ export const accountingApi = {
           });
 
         const commission = db.salesChannels.reduce((acc, c) => acc + (c.monthlyRevenue * c.commissionRate) / 100, 0);
-        push('operating_expense', 'salesMarketing', 'channelCommissions', commission, commission * 0.9, commission * 0.95);
+        push(
+          'operating_expense',
+          'salesMarketing',
+          'channelCommissions',
+          commission,
+          commission * 0.9,
+          commission * 0.95,
+        );
 
         return rows;
       }, 420),

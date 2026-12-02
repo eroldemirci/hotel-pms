@@ -1,8 +1,21 @@
 import type { AuditFields, Currency, DateOnly, DateTime, ID } from './common';
 
 export const FOLIO_ITEM_CATEGORIES = [
-  'room', 'tax', 'city_tax', 'food_beverage', 'minibar', 'spa', 'laundry',
-  'telephone', 'transfer', 'extra_bed', 'late_checkout', 'discount', 'payment', 'refund', 'other',
+  'room',
+  'tax',
+  'city_tax',
+  'food_beverage',
+  'minibar',
+  'spa',
+  'laundry',
+  'telephone',
+  'transfer',
+  'extra_bed',
+  'late_checkout',
+  'discount',
+  'payment',
+  'refund',
+  'other',
 ] as const;
 export type FolioItemCategory = (typeof FOLIO_ITEM_CATEGORIES)[number];
 
@@ -52,8 +65,14 @@ export interface Folio extends AuditFields {
 }
 
 export const PAYMENT_METHODS = [
-  'cash', 'credit_card', 'debit_card', 'bank_transfer',
-  'online', 'city_ledger', 'voucher', 'gift_card',
+  'cash',
+  'credit_card',
+  'debit_card',
+  'bank_transfer',
+  'online',
+  'city_ledger',
+  'voucher',
+  'gift_card',
 ] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 

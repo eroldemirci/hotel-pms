@@ -1,6 +1,4 @@
-import type {
-  CashierShift, Folio, FolioItem, Invoice, Paginated, Payment, PaymentMethod,
-} from '@/types';
+import type { CashierShift, Folio, FolioItem, Invoice, Paginated, Payment, PaymentMethod } from '@/types';
 import { makeId, matchesSearch, paginate } from '@/lib/utils';
 import { endpoints } from '../endpoints';
 import { request } from '../http';
@@ -12,7 +10,9 @@ const round = (value: number) => Math.round(value * 100) / 100;
 function recalcFolio(folio: Folio) {
   const active = folio.items.filter((item) => !item.voided);
   folio.chargesTotal = round(
-    active.filter((i) => i.category !== 'payment' && i.category !== 'refund').reduce((acc, i) => acc + i.quantity * i.unitPrice, 0),
+    active
+      .filter((i) => i.category !== 'payment' && i.category !== 'refund')
+      .reduce((acc, i) => acc + i.quantity * i.unitPrice, 0),
   );
   folio.taxTotal = round(active.reduce((acc, i) => acc + i.taxAmount, 0));
   folio.paymentsTotal = round(
@@ -23,7 +23,9 @@ function recalcFolio(folio: Folio) {
 }
 
 export const billingApi = {
-  folios: (params: { search?: string; status?: string; onlyWithBalance?: boolean; page?: number; pageSize?: number } = {}) =>
+  folios: (
+    params: { search?: string; status?: string; onlyWithBalance?: boolean; page?: number; pageSize?: number } = {},
+  ) =>
     request<Paginated<Folio>>({ method: 'GET', url: endpoints.billing.folios, params }, () =>
       mock(() => {
         const filtered = db.folios.filter((folio) => {
@@ -46,7 +48,13 @@ export const billingApi = {
 
   postCharge: (
     folioId: string,
-    payload: { category: FolioItem['category']; description: string; quantity: number; unitPrice: number; taxRate: number },
+    payload: {
+      category: FolioItem['category'];
+      description: string;
+      quantity: number;
+      unitPrice: number;
+      taxRate: number;
+    },
   ) =>
     request<Folio>({ method: 'POST', url: endpoints.billing.postCharge(folioId), data: payload }, () =>
       mock(() => {
@@ -138,13 +146,18 @@ export const billingApi = {
       }, 480),
     ),
 
-  payments: (params: { search?: string; method?: string; from?: string; to?: string; page?: number; pageSize?: number } = {}) =>
+  payments: (
+    params: { search?: string; method?: string; from?: string; to?: string; page?: number; pageSize?: number } = {},
+  ) =>
     request<Paginated<Payment>>({ method: 'GET', url: endpoints.billing.payments, params }, () =>
       mock(() => {
         const filtered = db.payments.filter((payment) => {
           if (params.method && payment.method !== params.method) return false;
           if (!inRange(payment.receivedAt.slice(0, 10), params.from, params.to)) return false;
-          return matchesSearch([payment.code, payment.guestName, payment.transactionRef, payment.receivedBy], params.search);
+          return matchesSearch(
+            [payment.code, payment.guestName, payment.transactionRef, payment.receivedBy],
+            params.search,
+          );
         });
         return paginate(sortBy(filtered, 'receivedAt', 'desc'), params.page, params.pageSize ?? 25);
       }),
@@ -155,7 +168,10 @@ export const billingApi = {
       mock(() => {
         const filtered = db.invoices.filter((invoice) => {
           if (params.status && invoice.status !== params.status) return false;
-          return matchesSearch([invoice.number, invoice.billTo.name, invoice.reservationCode, invoice.billTo.taxNumber], params.search);
+          return matchesSearch(
+            [invoice.number, invoice.billTo.name, invoice.reservationCode, invoice.billTo.taxNumber],
+            params.search,
+          );
         });
         return paginate(sortBy(filtered, 'issueDate', 'desc'), params.page, params.pageSize ?? 20);
       }),

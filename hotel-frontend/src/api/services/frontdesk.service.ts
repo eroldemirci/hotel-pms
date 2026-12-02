@@ -28,7 +28,12 @@ export const frontDeskApi = {
 
   inHouse: () =>
     request<Reservation[]>({ method: 'GET', url: endpoints.frontDesk.inHouse }, () =>
-      mock(() => sortBy(db.reservations.filter((r) => r.status === 'checked_in'), (r) => r.roomStays[0].roomNumber ?? '')),
+      mock(() =>
+        sortBy(
+          db.reservations.filter((r) => r.status === 'checked_in'),
+          (r) => r.roomStays[0].roomNumber ?? '',
+        ),
+      ),
     ),
 
   checkIn: (stayId: string, payload: { roomId: string; note?: string }) =>

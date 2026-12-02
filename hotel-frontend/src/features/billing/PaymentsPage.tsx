@@ -55,7 +55,11 @@ export default function PaymentsPage() {
         </div>
       ),
     },
-    { key: 'guest', header: t('payments.guestOrCompany'), cell: (row) => <span className="text-sm text-ink">{row.guestName}</span> },
+    {
+      key: 'guest',
+      header: t('payments.guestOrCompany'),
+      cell: (row) => <span className="text-sm text-ink">{row.guestName}</span>,
+    },
     {
       key: 'method',
       header: t('payments.method'),
@@ -65,14 +69,27 @@ export default function PaymentsPage() {
           {row.cardBrand ? (
             <p className="mt-0.5 text-[11px] text-ink-subtle">
               {row.cardBrand} ···· {row.cardLast4}
-              {row.installments && row.installments > 1 ? ` · ${t('payments.installments', { count: row.installments })}` : ''}
+              {row.installments && row.installments > 1
+                ? ` · ${t('payments.installments', { count: row.installments })}`
+                : ''}
             </p>
           ) : null}
         </div>
       ),
     },
-    { key: 'received', header: t('common:fields.date'), align: 'right', hideBelow: 'md', cell: (row) => formatDateTime(row.receivedAt) },
-    { key: 'by', header: t('payments.receivedBy'), hideBelow: 'xl', cell: (row) => <span className="text-sm text-ink-muted">{row.receivedBy}</span> },
+    {
+      key: 'received',
+      header: t('common:fields.date'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatDateTime(row.receivedAt),
+    },
+    {
+      key: 'by',
+      header: t('payments.receivedBy'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.receivedBy}</span>,
+    },
     {
       key: 'amount',
       header: t('common:fields.amount'),
@@ -119,10 +136,29 @@ export default function PaymentsPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('payments.stats.total')} value={formatMoney(summary?.total ?? 0, 'TRY', true)} tone="success" />
-        <MiniStat label={t('payments.stats.cash')} value={formatMoney(summary?.cash ?? 0, 'TRY', true)} icon={<Banknote className="size-4" />} tone="brand" />
-        <MiniStat label={t('payments.stats.card')} value={formatMoney(summary?.card ?? 0, 'TRY', true)} icon={<CreditCard className="size-4" />} tone="info" />
-        <MiniStat label={t('payments.stats.transactions')} value={summary?.count ?? 0} icon={<Landmark className="size-4" />} tone="neutral" />
+        <MiniStat
+          label={t('payments.stats.total')}
+          value={formatMoney(summary?.total ?? 0, 'TRY', true)}
+          tone="success"
+        />
+        <MiniStat
+          label={t('payments.stats.cash')}
+          value={formatMoney(summary?.cash ?? 0, 'TRY', true)}
+          icon={<Banknote className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('payments.stats.card')}
+          value={formatMoney(summary?.card ?? 0, 'TRY', true)}
+          icon={<CreditCard className="size-4" />}
+          tone="info"
+        />
+        <MiniStat
+          label={t('payments.stats.transactions')}
+          value={summary?.count ?? 0}
+          icon={<Landmark className="size-4" />}
+          tone="neutral"
+        />
       </div>
 
       <div className="mb-4">
@@ -179,10 +215,22 @@ export default function PaymentsPage() {
           </Field>
         </div>
 
-        <DataTable columns={columns} rows={data?.items ?? []} loading={isLoading} rowKey={(row) => row.id} emptyTitle={t('payments.empty')} />
+        <DataTable
+          columns={columns}
+          rows={data?.items ?? []}
+          loading={isLoading}
+          rowKey={(row) => row.id}
+          emptyTitle={t('payments.empty')}
+        />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
     </>

@@ -44,7 +44,12 @@ export default function GuestListPage() {
         </div>
       ),
     },
-    { key: 'country', header: t('columns.nationality'), hideBelow: 'md', cell: (row) => <span className="text-sm text-ink">{row.nationality}</span> },
+    {
+      key: 'country',
+      header: t('columns.nationality'),
+      hideBelow: 'md',
+      cell: (row) => <span className="text-sm text-ink">{row.nationality}</span>,
+    },
     {
       key: 'identity',
       header: t('columns.identity'),
@@ -74,8 +79,19 @@ export default function GuestListPage() {
       hideBelow: 'sm',
       cell: (row) => t('staysSummary', { stays: row.totalStays, nights: row.totalNights }),
     },
-    { key: 'spend', header: t('columns.totalSpend'), align: 'right', cell: (row) => formatMoney(row.totalSpend, 'TRY', true) },
-    { key: 'last', header: t('columns.lastStay'), align: 'right', hideBelow: 'lg', cell: (row) => formatDate(row.lastStayDate) },
+    {
+      key: 'spend',
+      header: t('columns.totalSpend'),
+      align: 'right',
+      cell: (row) => formatMoney(row.totalSpend, 'TRY', true),
+    },
+    {
+      key: 'last',
+      header: t('columns.lastStay'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatDate(row.lastStayDate),
+    },
   ];
 
   const { data: summary } = useQuery({ queryKey: ['guests', 'summary'], queryFn: summaryApi.guests });
@@ -83,16 +99,23 @@ export default function GuestListPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('list.title')}
-        description={t('list.description')}
-      />
+      <PageHeader title={t('list.title')} description={t('list.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.registered')} value={summary?.total ?? 0} icon={<Users className="size-4" />} tone="brand" />
+        <MiniStat
+          label={t('stats.registered')}
+          value={summary?.total ?? 0}
+          icon={<Users className="size-4" />}
+          tone="brand"
+        />
         <MiniStat label={t('stats.vip')} value={summary?.vip ?? 0} tone="warning" icon={<Crown className="size-4" />} />
         <MiniStat label={t('stats.marketingConsent')} value={summary?.marketingConsent ?? 0} tone="success" />
-        <MiniStat label={t('stats.blacklisted')} value={blacklisted} tone={blacklisted ? 'danger' : 'success'} icon={<ShieldBan className="size-4" />} />
+        <MiniStat
+          label={t('stats.blacklisted')}
+          value={blacklisted}
+          tone={blacklisted ? 'danger' : 'success'}
+          icon={<ShieldBan className="size-4" />}
+        />
       </div>
 
       <Card className="overflow-hidden">
@@ -130,7 +153,13 @@ export default function GuestListPage() {
         />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
     </>

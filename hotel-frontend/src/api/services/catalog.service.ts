@@ -1,6 +1,15 @@
 import type {
-  CancellationPolicy, Company, Guest, Paginated, Property, RateCalendarDay,
-  RatePlan, Reservation, Room, RoomType, Season,
+  CancellationPolicy,
+  Company,
+  Guest,
+  Paginated,
+  Property,
+  RateCalendarDay,
+  RatePlan,
+  Reservation,
+  Room,
+  RoomType,
+  Season,
 } from '@/types';
 import { matchesSearch, paginate } from '@/lib/utils';
 import { dayIso } from '../mock/context';
@@ -10,7 +19,8 @@ import { db } from '../mock/db';
 import { mock, sortBy } from './core';
 
 export const propertyApi = {
-  current: () => request<Property>({ method: 'GET', url: endpoints.property.current }, () => mock(() => db.property, 120)),
+  current: () =>
+    request<Property>({ method: 'GET', url: endpoints.property.current }, () => mock(() => db.property, 120)),
   update: (payload: Partial<Property>) =>
     request<Property>({ method: 'PATCH', url: endpoints.property.update(db.property.id), data: payload }, () =>
       mock(() => {
@@ -34,7 +44,9 @@ export const roomsApi = {
     ),
 
   detail: (id: string) =>
-    request<Room>({ method: 'GET', url: endpoints.rooms.detail(id) }, () => mock(() => db.rooms.find((r) => r.id === id)!, 160)),
+    request<Room>({ method: 'GET', url: endpoints.rooms.detail(id) }, () =>
+      mock(() => db.rooms.find((r) => r.id === id)!, 160),
+    ),
 
   update: (id: string, payload: Partial<Room>) =>
     request<Room>({ method: 'PATCH', url: endpoints.rooms.update(id), data: payload }, () =>
@@ -70,7 +82,9 @@ export const ratesApi = {
     ),
 
   policies: () =>
-    request<CancellationPolicy[]>({ method: 'GET', url: endpoints.rates.policies }, () => mock(() => db.cancellationPolicies, 140)),
+    request<CancellationPolicy[]>({ method: 'GET', url: endpoints.rates.policies }, () =>
+      mock(() => db.cancellationPolicies, 140),
+    ),
 
   seasons: () => request<Season[]>({ method: 'GET', url: endpoints.rates.seasons }, () => mock(() => db.seasons, 140)),
 
@@ -105,7 +119,8 @@ export const ratesApi = {
           if (!payload.roomTypeIds.includes(row.roomTypeId)) return;
           if (row.date < payload.from || row.date > payload.to) return;
           if (payload.price !== undefined) row.price = payload.price;
-          if (payload.adjustPercent !== undefined) row.price = Math.round((row.price * (1 + payload.adjustPercent / 100)) / 10) * 10;
+          if (payload.adjustPercent !== undefined)
+            row.price = Math.round((row.price * (1 + payload.adjustPercent / 100)) / 10) * 10;
           if (payload.minStay !== undefined) row.minStay = payload.minStay;
           if (payload.closed !== undefined) row.closed = payload.closed;
           if (payload.closedToArrival !== undefined) row.closedToArrival = payload.closedToArrival;
@@ -130,7 +145,9 @@ export const guestsApi = {
     ),
 
   detail: (id: string) =>
-    request<Guest>({ method: 'GET', url: endpoints.guests.detail(id) }, () => mock(() => db.guests.find((g) => g.id === id)!, 160)),
+    request<Guest>({ method: 'GET', url: endpoints.guests.detail(id) }, () =>
+      mock(() => db.guests.find((g) => g.id === id)!, 160),
+    ),
 
   update: (id: string, payload: Partial<Guest>) =>
     request<Guest>({ method: 'PATCH', url: endpoints.guests.update(id), data: payload }, () =>
@@ -144,7 +161,15 @@ export const guestsApi = {
 
   history: (id: string) =>
     request<Reservation[]>({ method: 'GET', url: endpoints.guests.history(id) }, () =>
-      mock(() => sortBy(db.reservations.filter((r) => r.primaryGuestId === id), 'checkIn', 'desc'), 260),
+      mock(
+        () =>
+          sortBy(
+            db.reservations.filter((r) => r.primaryGuestId === id),
+            'checkIn',
+            'desc',
+          ),
+        260,
+      ),
     ),
 
   companies: (params: { search?: string; page?: number; pageSize?: number; type?: string } = {}) =>

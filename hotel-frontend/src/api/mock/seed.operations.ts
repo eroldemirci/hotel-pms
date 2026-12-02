@@ -1,6 +1,16 @@
 import type {
-  HousekeepingTask, InventoryItem, LostAndFoundItem, MaintenanceAsset,
-  PosOrder, PosOutlet, PosProduct, PurchaseOrder, StockMovement, Supplier, Warehouse, WorkOrder,
+  HousekeepingTask,
+  InventoryItem,
+  LostAndFoundItem,
+  MaintenanceAsset,
+  PosOrder,
+  PosOutlet,
+  PosProduct,
+  PurchaseOrder,
+  StockMovement,
+  Supplier,
+  Warehouse,
+  WorkOrder,
 } from '@/types';
 import { makeId } from '@/lib/utils';
 import { INVENTORY_ITEMS, LOST_FOUND_ITEMS, POS_MENU, SUPPLIER_NAMES, WORK_ORDER_TITLES } from './pools';
@@ -29,15 +39,36 @@ export const housekeepingTasks: HousekeepingTask[] = (() => {
       const type = departing
         ? 'departure_clean'
         : occupied
-          ? rng.weighted([['stayover_clean', 78], ['turndown', 14], ['linen_change', 8]] as const)
-          : rng.weighted([['inspection', 55], ['deep_clean', 45]] as const);
+          ? rng.weighted([
+              ['stayover_clean', 78],
+              ['turndown', 14],
+              ['linen_change', 8],
+            ] as const)
+          : rng.weighted([
+              ['inspection', 55],
+              ['deep_clean', 45],
+            ] as const);
 
-      const estimated = { departure_clean: 45, stayover_clean: 25, deep_clean: 90, turndown: 12, inspection: 10, linen_change: 20 }[type];
-      const status = dayOffset < 0
-        ? 'inspected'
-        : dayOffset > 0
-          ? 'pending'
-          : rng.weighted([['done', 34], ['in_progress', 18], ['pending', 38], ['inspected', 8], ['blocked', 2]] as const);
+      const estimated = {
+        departure_clean: 45,
+        stayover_clean: 25,
+        deep_clean: 90,
+        turndown: 12,
+        inspection: 10,
+        linen_change: 20,
+      }[type];
+      const status =
+        dayOffset < 0
+          ? 'inspected'
+          : dayOffset > 0
+            ? 'pending'
+            : rng.weighted([
+                ['done', 34],
+                ['in_progress', 18],
+                ['pending', 38],
+                ['inspected', 8],
+                ['blocked', 2],
+              ] as const);
 
       const assignee = rng.bool(0.88) ? rng.pick(housekeepers) : undefined;
 
@@ -49,18 +80,33 @@ export const housekeepingTasks: HousekeepingTask[] = (() => {
         floor: room.floor,
         type,
         status,
-        priority: departing ? rng.weighted([['high', 55], ['urgent', 15], ['normal', 30]] as const) : 'normal',
+        priority: departing
+          ? rng.weighted([
+              ['high', 55],
+              ['urgent', 15],
+              ['normal', 30],
+            ] as const)
+          : 'normal',
         assignedToId: assignee?.id,
         assignedToName: assignee?.fullName,
         estimatedMinutes: estimated,
         actualMinutes: ['done', 'inspected'].includes(status) ? estimated + rng.int(-8, 22) : undefined,
         startedAt: status !== 'pending' ? at(dayOffset, rng.int(8, 15), rng.int(0, 59)) : undefined,
-        completedAt: ['done', 'inspected'].includes(status) ? at(dayOffset, rng.int(10, 17), rng.int(0, 59)) : undefined,
+        completedAt: ['done', 'inspected'].includes(status)
+          ? at(dayOffset, rng.int(10, 17), rng.int(0, 59))
+          : undefined,
         inspectedById: status === 'inspected' ? users[4].id : undefined,
         inspectionScore: status === 'inspected' ? rng.int(78, 100) : undefined,
         guestPresent: occupied && rng.bool(0.2),
         dndActive: occupied && rng.bool(0.1),
-        notes: rng.bool(0.12) ? rng.pick(['Banyo silikonu kontrol edilmeli', 'Misafir ek havlu istedi', 'Hali lekesi var', 'Minibar yenilenecek']) : undefined,
+        notes: rng.bool(0.12)
+          ? rng.pick([
+              'Banyo silikonu kontrol edilmeli',
+              'Misafir ek havlu istedi',
+              'Hali lekesi var',
+              'Minibar yenilenecek',
+            ])
+          : undefined,
         ...audit,
       });
     });
@@ -71,7 +117,12 @@ export const housekeepingTasks: HousekeepingTask[] = (() => {
 
 export const lostAndFound: LostAndFoundItem[] = Array.from({ length: 34 }, (_, index) => {
   const [description, category] = rng.pick(LOST_FOUND_ITEMS);
-  const status = rng.weighted([['stored', 52], ['claimed', 18], ['returned', 24], ['disposed', 6]] as const);
+  const status = rng.weighted([
+    ['stored', 52],
+    ['claimed', 18],
+    ['returned', 24],
+    ['disposed', 6],
+  ] as const);
   const offset = -rng.int(0, 90);
   return {
     id: makeId('lf', index + 1),
@@ -118,7 +169,10 @@ export const maintenanceAssets: MaintenanceAsset[] = [
     lastMaintenanceAt: dayIso(lastOffset),
     nextMaintenanceAt: dayIso(lastOffset + Number(interval)),
     status: rng.weighted([
-      ['operational', 76], ['needs_service', 14], ['under_repair', 8], ['retired', 2],
+      ['operational', 76],
+      ['needs_service', 14],
+      ['under_repair', 8],
+      ['retired', 2],
     ] as const),
     ...audit,
   } satisfies MaintenanceAsset;
@@ -128,11 +182,21 @@ export const workOrders: WorkOrder[] = Array.from({ length: 78 }, (_, index) => 
   const [title, category] = rng.pick(WORK_ORDER_TITLES);
   const room = rng.bool(0.72) ? rng.pick(rooms) : undefined;
   const status = rng.weighted([
-    ['open', 18], ['assigned', 14], ['in_progress', 16], ['on_hold', 6], ['resolved', 22], ['closed', 24],
+    ['open', 18],
+    ['assigned', 14],
+    ['in_progress', 16],
+    ['on_hold', 6],
+    ['resolved', 22],
+    ['closed', 24],
   ] as const);
   const reportedOffset = -rng.int(0, 45);
   const assignee = ['open'].includes(status) ? undefined : rng.pick(technicians);
-  const priority = rng.weighted([['low', 18], ['normal', 48], ['high', 24], ['critical', 10]] as const);
+  const priority = rng.weighted([
+    ['low', 18],
+    ['normal', 48],
+    ['high', 24],
+    ['critical', 10],
+  ] as const);
 
   return {
     id: makeId('wo', index + 1),
@@ -152,7 +216,9 @@ export const workOrders: WorkOrder[] = Array.from({ length: 78 }, (_, index) => 
     assignedToId: assignee?.id,
     assignedToName: assignee?.fullName,
     dueAt: at(reportedOffset + rng.int(1, 5), 18),
-    resolvedAt: ['resolved', 'closed'].includes(status) ? at(reportedOffset + rng.int(0, 4), rng.int(9, 19)) : undefined,
+    resolvedAt: ['resolved', 'closed'].includes(status)
+      ? at(reportedOffset + rng.int(0, 4), rng.int(9, 19))
+      : undefined,
     blocksRoom: priority === 'critical' && rng.bool(0.6),
     laborMinutes: ['resolved', 'closed'].includes(status) ? rng.int(15, 240) : undefined,
     partsCost: ['resolved', 'closed'].includes(status) ? money(rng.int(0, 40) * 50) : undefined,
@@ -177,10 +243,50 @@ workOrders
   });
 
 export const posOutlets: PosOutlet[] = [
-  { id: makeId('out', 1), code: 'REST', name: 'Akdeniz Restoran', type: 'restaurant', defaultTaxRate: 10, isActive: true, openTime: '07:00', closeTime: '23:00', ...audit },
-  { id: makeId('out', 2), code: 'BAR', name: 'Lobi Bar', type: 'bar', defaultTaxRate: 10, isActive: true, openTime: '10:00', closeTime: '02:00', ...audit },
-  { id: makeId('out', 3), code: 'SPA', name: 'Mavi Spa', type: 'spa', defaultTaxRate: 20, isActive: true, openTime: '09:00', closeTime: '21:00', ...audit },
-  { id: makeId('out', 4), code: 'MINI', name: 'Minibar', type: 'minibar', defaultTaxRate: 10, isActive: true, openTime: '00:00', closeTime: '23:59', ...audit },
+  {
+    id: makeId('out', 1),
+    code: 'REST',
+    name: 'Akdeniz Restoran',
+    type: 'restaurant',
+    defaultTaxRate: 10,
+    isActive: true,
+    openTime: '07:00',
+    closeTime: '23:00',
+    ...audit,
+  },
+  {
+    id: makeId('out', 2),
+    code: 'BAR',
+    name: 'Lobi Bar',
+    type: 'bar',
+    defaultTaxRate: 10,
+    isActive: true,
+    openTime: '10:00',
+    closeTime: '02:00',
+    ...audit,
+  },
+  {
+    id: makeId('out', 3),
+    code: 'SPA',
+    name: 'Mavi Spa',
+    type: 'spa',
+    defaultTaxRate: 20,
+    isActive: true,
+    openTime: '09:00',
+    closeTime: '21:00',
+    ...audit,
+  },
+  {
+    id: makeId('out', 4),
+    code: 'MINI',
+    name: 'Minibar',
+    type: 'minibar',
+    defaultTaxRate: 10,
+    isActive: true,
+    openTime: '00:00',
+    closeTime: '23:59',
+    ...audit,
+  },
 ];
 
 export const posProducts: PosProduct[] = posOutlets.flatMap((outlet) =>
@@ -224,7 +330,13 @@ export const posOrders: PosOrder[] = Array.from({ length: 140 }, (_, index) => {
   const inHouse = reservations.filter((r) => r.status === 'checked_in');
   const chargeToRoom = rng.bool(0.62) && inHouse.length > 0;
   const guest = chargeToRoom ? rng.pick(inHouse) : undefined;
-  const status = offset === 0 && rng.bool(0.25) ? 'open' : rng.weighted([['closed', 95], ['voided', 5]] as const);
+  const status =
+    offset === 0 && rng.bool(0.25)
+      ? 'open'
+      : rng.weighted([
+          ['closed', 95],
+          ['voided', 5],
+        ] as const);
 
   return {
     id: makeId('pos', index + 1),
@@ -252,9 +364,30 @@ export const posOrders: PosOrder[] = Array.from({ length: 140 }, (_, index) => {
 
 export const warehouses: Warehouse[] = [
   { id: makeId('wh', 1), code: 'ANA', name: 'Ana Depo', responsibleName: users[10].fullName, isActive: true, ...audit },
-  { id: makeId('wh', 2), code: 'MUT', name: 'Mutfak Deposu', responsibleName: 'Sef Ahmet Kaya', isActive: true, ...audit },
-  { id: makeId('wh', 3), code: 'KAT', name: 'Kat Hizmetleri Deposu', responsibleName: users[4].fullName, isActive: true, ...audit },
-  { id: makeId('wh', 4), code: 'TEK', name: 'Teknik Depo', responsibleName: users[5].fullName, isActive: true, ...audit },
+  {
+    id: makeId('wh', 2),
+    code: 'MUT',
+    name: 'Mutfak Deposu',
+    responsibleName: 'Sef Ahmet Kaya',
+    isActive: true,
+    ...audit,
+  },
+  {
+    id: makeId('wh', 3),
+    code: 'KAT',
+    name: 'Kat Hizmetleri Deposu',
+    responsibleName: users[4].fullName,
+    isActive: true,
+    ...audit,
+  },
+  {
+    id: makeId('wh', 4),
+    code: 'TEK',
+    name: 'Teknik Depo',
+    responsibleName: users[5].fullName,
+    isActive: true,
+    ...audit,
+  },
 ];
 
 export const suppliers: Supplier[] = SUPPLIER_NAMES.map(([name, category], index) => ({
@@ -275,11 +408,14 @@ export const suppliers: Supplier[] = SUPPLIER_NAMES.map(([name, category], index
 }));
 
 export const inventoryItems: InventoryItem[] = INVENTORY_ITEMS.map(([name, category, unit], index) => {
-  const warehouse = category === 'Yiyecek' || category === 'Icecek'
-    ? warehouses[1]
-    : category === 'Tekstil' || category === 'Misafir malzemesi' || category === 'Temizlik'
-      ? warehouses[2]
-      : category === 'Teknik' ? warehouses[3] : warehouses[0];
+  const warehouse =
+    category === 'Yiyecek' || category === 'Icecek'
+      ? warehouses[1]
+      : category === 'Tekstil' || category === 'Misafir malzemesi' || category === 'Temizlik'
+        ? warehouses[2]
+        : category === 'Teknik'
+          ? warehouses[3]
+          : warehouses[0];
   const minQuantity = rng.int(20, 200);
   const quantity = rng.bool(0.22) ? rng.int(0, minQuantity) : rng.int(minQuantity, minQuantity * 6);
   const cost = money(rng.float(8, 900, 2));
@@ -309,7 +445,13 @@ export const inventoryItems: InventoryItem[] = INVENTORY_ITEMS.map(([name, categ
 
 export const stockMovements: StockMovement[] = Array.from({ length: 220 }, (_, index) => {
   const item = rng.pick(inventoryItems);
-  const type = rng.weighted([['out', 52], ['in', 30], ['transfer', 8], ['waste', 6], ['count_adjustment', 4]] as const);
+  const type = rng.weighted([
+    ['out', 52],
+    ['in', 30],
+    ['transfer', 8],
+    ['waste', 6],
+    ['count_adjustment', 4],
+  ] as const);
   const quantity = rng.int(1, 60);
   return {
     id: makeId('mov', index + 1),
@@ -321,7 +463,12 @@ export const stockMovements: StockMovement[] = Array.from({ length: 220 }, (_, i
     quantity,
     unitCost: item.averageCost,
     totalCost: money(item.averageCost * quantity),
-    referenceType: type === 'in' ? 'purchase_order' : type === 'out' ? rng.pick(['department_request', 'pos_order'] as const) : 'manual',
+    referenceType:
+      type === 'in'
+        ? 'purchase_order'
+        : type === 'out'
+          ? rng.pick(['department_request', 'pos_order'] as const)
+          : 'manual',
     departmentName: rng.pick(['Kat Hizmetleri', 'Yiyecek Icecek', 'Teknik Servis', 'On Buro']),
     note: type === 'waste' ? rng.pick(['Son kullanma tarihi gecti', 'Kirilma', 'Hasarli teslimat']) : undefined,
     createdByName: rng.pick(users).fullName,
@@ -332,7 +479,11 @@ export const purchaseOrders: PurchaseOrder[] = Array.from({ length: 46 }, (_, in
   const supplier = rng.pick(suppliers);
   const lineCount = rng.int(2, 7);
   const status = rng.weighted([
-    ['draft', 10], ['sent', 22], ['partially_received', 14], ['received', 48], ['cancelled', 6],
+    ['draft', 10],
+    ['sent', 22],
+    ['partially_received', 14],
+    ['received', 48],
+    ['cancelled', 6],
   ] as const);
   const orderOffset = -rng.int(0, 70);
 

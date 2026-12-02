@@ -63,7 +63,9 @@ function TaskCard({
         <Clock className="size-3.5" />
         {formatDuration(task.estimatedMinutes)}
         {task.actualMinutes ? (
-          <span className="text-ink-subtle">· {t('actualDuration', { duration: formatDuration(task.actualMinutes) })}</span>
+          <span className="text-ink-subtle">
+            · {t('actualDuration', { duration: formatDuration(task.actualMinutes) })}
+          </span>
         ) : null}
       </div>
 
@@ -116,15 +118,22 @@ export default function HousekeepingPage() {
     queryKey: ['housekeeping', 'tasks', date, floor, search],
     queryFn: () => housekeepingApi.tasks({ date, floor: floor ? Number(floor) : undefined, search }),
   });
-  const workload = useQuery({ queryKey: ['housekeeping', 'workload', date], queryFn: () => housekeepingApi.workload(date) });
-  const lostFound = useQuery({ queryKey: ['housekeeping', 'lostfound'], queryFn: () => housekeepingApi.lostAndFound() });
+  const workload = useQuery({
+    queryKey: ['housekeeping', 'workload', date],
+    queryFn: () => housekeepingApi.workload(date),
+  });
+  const lostFound = useQuery({
+    queryKey: ['housekeeping', 'lostfound'],
+    queryFn: () => housekeepingApi.lostAndFound(),
+  });
   const employees = useQuery({
     queryKey: ['employees', 'hk'],
     queryFn: () => hrApi.employees({ pageSize: 100, status: 'active' }),
   });
 
   const statusMutation = useMutation({
-    mutationFn: ({ id, status }: { id: string; status: HousekeepingTaskStatus }) => housekeepingApi.updateStatus(id, status),
+    mutationFn: ({ id, status }: { id: string; status: HousekeepingTaskStatus }) =>
+      housekeepingApi.updateStatus(id, status),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['housekeeping'] });
       void queryClient.invalidateQueries({ queryKey: ['rooms'] });
@@ -132,7 +141,8 @@ export default function HousekeepingPage() {
   });
 
   const assignMutation = useMutation({
-    mutationFn: ({ taskIds, employeeId }: { taskIds: string[]; employeeId: string }) => housekeepingApi.assign(taskIds, employeeId),
+    mutationFn: ({ taskIds, employeeId }: { taskIds: string[]; employeeId: string }) =>
+      housekeepingApi.assign(taskIds, employeeId),
     onSuccess: () => {
       toast.success(t('taskAssigned'));
       setAssignTarget(null);
@@ -146,18 +156,39 @@ export default function HousekeepingPage() {
   const unassigned = list.filter((task) => !task.assignedToId).length;
 
   const workloadColumns: Column<HousekeeperWorkload>[] = [
-    { key: 'name', header: t('common:fields.employee'), cell: (row) => <span className="font-medium text-ink">{row.employeeName}</span> },
+    {
+      key: 'name',
+      header: t('common:fields.employee'),
+      cell: (row) => <span className="font-medium text-ink">{row.employeeName}</span>,
+    },
     { key: 'assigned', header: t('workload.assigned'), align: 'right', cell: (row) => row.assigned },
     { key: 'done', header: t('workload.completed'), align: 'right', cell: (row) => row.done },
     { key: 'pending', header: t('workload.pending'), align: 'right', cell: (row) => row.pending },
-    { key: 'estimated', header: t('workload.plannedTime'), align: 'right', hideBelow: 'md', cell: (row) => formatDuration(row.estimatedMinutes) },
-    { key: 'actual', header: t('workload.actualTime'), align: 'right', hideBelow: 'md', cell: (row) => formatDuration(row.actualMinutes) },
+    {
+      key: 'estimated',
+      header: t('workload.plannedTime'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatDuration(row.estimatedMinutes),
+    },
+    {
+      key: 'actual',
+      header: t('workload.actualTime'),
+      align: 'right',
+      hideBelow: 'md',
+      cell: (row) => formatDuration(row.actualMinutes),
+    },
     {
       key: 'efficiency',
       header: t('workload.efficiency'),
       align: 'right',
       cell: (row) => (
-        <span className={cn('font-medium', row.efficiency >= 100 ? 'text-success' : row.efficiency >= 85 ? 'text-warning' : 'text-danger')}>
+        <span
+          className={cn(
+            'font-medium',
+            row.efficiency >= 100 ? 'text-success' : row.efficiency >= 85 ? 'text-warning' : 'text-danger',
+          )}
+        >
           {row.efficiency}%
         </span>
       ),
@@ -171,16 +202,35 @@ export default function HousekeepingPage() {
   ];
 
   const lostFoundColumns: Column<LostAndFoundItem>[] = [
-    { key: 'code', header: t('lostFound.recordNo'), cell: (row) => <span className="font-medium text-ink tabular">{row.code}</span> },
+    {
+      key: 'code',
+      header: t('lostFound.recordNo'),
+      cell: (row) => <span className="font-medium text-ink tabular">{row.code}</span>,
+    },
     { key: 'desc', header: t('lostFound.item'), cell: (row) => <span className="text-ink">{row.description}</span> },
-    { key: 'category', header: t('common:fields.category'), hideBelow: 'md', cell: (row) => <Badge tone="neutral" size="sm">{row.category}</Badge> },
+    {
+      key: 'category',
+      header: t('common:fields.category'),
+      hideBelow: 'md',
+      cell: (row) => (
+        <Badge tone="neutral" size="sm">
+          {row.category}
+        </Badge>
+      ),
+    },
     {
       key: 'location',
       header: t('lostFound.foundLocation'),
       hideBelow: 'lg',
       cell: (row) => `${row.location}${row.roomNumber ? ` · ${t('common:fields.room')} ${row.roomNumber}` : ''}`,
     },
-    { key: 'found', header: t('lostFound.foundAt'), align: 'right', hideBelow: 'sm', cell: (row) => formatDateTime(row.foundAt) },
+    {
+      key: 'found',
+      header: t('lostFound.foundAt'),
+      align: 'right',
+      hideBelow: 'sm',
+      cell: (row) => formatDateTime(row.foundAt),
+    },
     { key: 'storage', header: t('lostFound.storage'), hideBelow: 'xl', cell: (row) => row.storageLocation },
     {
       key: 'status',
@@ -194,13 +244,15 @@ export default function HousekeepingPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-      />
+      <PageHeader title={t('title')} description={t('description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.todaysTasks')} value={list.length} icon={<ClipboardList className="size-4" />} tone="brand" />
+        <MiniStat
+          label={t('stats.todaysTasks')}
+          value={list.length}
+          icon={<ClipboardList className="size-4" />}
+          tone="brand"
+        />
         <MiniStat label={t('workload.completed')} value={`${done} / ${list.length}`} tone="success" />
         <MiniStat label={t('stats.unassigned')} value={unassigned} tone={unassigned ? 'warning' : 'success'} />
         <MiniStat label={t('stats.blocked')} value={blocked} tone={blocked ? 'danger' : 'success'} />
@@ -240,7 +292,11 @@ export default function HousekeepingPage() {
               />
             </Field>
             <Field label={t('common:actions.search')}>
-              <SearchInput placeholder={t('searchPlaceholder')} value={search} onChange={(event) => setSearch(event.target.value)} />
+              <SearchInput
+                placeholder={t('searchPlaceholder')}
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
             </Field>
           </Card>
 
@@ -287,7 +343,12 @@ export default function HousekeepingPage() {
       {tab === 'workload' ? (
         <Card className="overflow-hidden">
           <CardHeader title={t('workload.title')} description={t('workload.description', { date: formatDate(date) })} />
-          <DataTable columns={workloadColumns} rows={workload.data ?? []} loading={workload.isLoading} rowKey={(row) => row.employeeId} />
+          <DataTable
+            columns={workloadColumns}
+            rows={workload.data ?? []}
+            loading={workload.isLoading}
+            rowKey={(row) => row.employeeId}
+          />
         </Card>
       ) : null}
 
@@ -298,7 +359,12 @@ export default function HousekeepingPage() {
             icon={<PackageSearch className="size-4.5" />}
             description={t('lostFound.description')}
           />
-          <DataTable columns={lostFoundColumns} rows={lostFound.data ?? []} loading={lostFound.isLoading} rowKey={(row) => row.id} />
+          <DataTable
+            columns={lostFoundColumns}
+            rows={lostFound.data ?? []}
+            loading={lostFound.isLoading}
+            rowKey={(row) => row.id}
+          />
         </Card>
       ) : null}
 
@@ -307,7 +373,9 @@ export default function HousekeepingPage() {
         onClose={() => setAssignTarget(null)}
         title={t('assignEmployee')}
         description={
-          assignTarget ? `${t('common:fields.room')} ${assignTarget.roomNumber} · ${L.hkTaskType.label(assignTarget.type)}` : ''
+          assignTarget
+            ? `${t('common:fields.room')} ${assignTarget.roomNumber} · ${L.hkTaskType.label(assignTarget.type)}`
+            : ''
         }
         size="sm"
       >
@@ -318,7 +386,9 @@ export default function HousekeepingPage() {
               <button
                 key={employee.id}
                 type="button"
-                onClick={() => assignTarget && assignMutation.mutate({ taskIds: [assignTarget.id], employeeId: employee.id })}
+                onClick={() =>
+                  assignTarget && assignMutation.mutate({ taskIds: [assignTarget.id], employeeId: employee.id })
+                }
                 className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-2"
               >
                 <span>
@@ -326,7 +396,9 @@ export default function HousekeepingPage() {
                   <span className="block text-xs text-ink-subtle">{employee.positionTitle}</span>
                 </span>
                 {assignTarget?.assignedToId === employee.id ? (
-                  <Badge tone="brand" size="sm">{t('assigned')}</Badge>
+                  <Badge tone="brand" size="sm">
+                    {t('assigned')}
+                  </Badge>
                 ) : null}
               </button>
             ))}

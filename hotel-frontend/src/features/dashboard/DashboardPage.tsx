@@ -3,8 +3,18 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  AlertTriangle, ArrowRight, BedDouble, CircleAlert, Info, LogIn, LogOut,
-  Percent, Sparkles, TrendingUp, Users, Wallet,
+  AlertTriangle,
+  ArrowRight,
+  BedDouble,
+  CircleAlert,
+  Info,
+  LogIn,
+  LogOut,
+  Percent,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Wallet,
 } from 'lucide-react';
 import { dashboardApi } from '@/api/services/dashboard.service';
 import { frontDeskApi } from '@/api/services/frontdesk.service';
@@ -15,7 +25,14 @@ import { useLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import { Badge, Card, CardHeader, EmptyState, PageHeader, ProgressBar, Skeleton } from '@/components/ui/primitives';
 import { StatCard } from '@/components/common/StatCard';
-import { ChartCard, SERIES_COLORS, SharePieChart, TrendAreaChart, TrendLineChart, withColors } from '@/components/charts';
+import {
+  ChartCard,
+  SERIES_COLORS,
+  SharePieChart,
+  TrendAreaChart,
+  TrendLineChart,
+  withColors,
+} from '@/components/charts';
 
 const SEVERITY = {
   info: { icon: Info, tone: 'info' as const },
@@ -75,8 +92,22 @@ export default function DashboardPage() {
   const taskTotal = tasks.data?.length ?? 0;
 
   const panels = [
-    { key: 'arrivals', title: t('panels.todayArrivals'), icon: LogIn, data: arrivals, empty: t('panels.noArrivals'), href: '/front-desk' },
-    { key: 'departures', title: t('panels.todayDepartures'), icon: LogOut, data: departures, empty: t('panels.noDepartures'), href: '/front-desk' },
+    {
+      key: 'arrivals',
+      title: t('panels.todayArrivals'),
+      icon: LogIn,
+      data: arrivals,
+      empty: t('panels.noArrivals'),
+      href: '/front-desk',
+    },
+    {
+      key: 'departures',
+      title: t('panels.todayDepartures'),
+      icon: LogOut,
+      data: departures,
+      empty: t('panels.noDepartures'),
+      href: '/front-desk',
+    },
   ];
 
   return (
@@ -100,7 +131,9 @@ export default function DashboardPage() {
           label={t('kpi.occupancy')}
           value={today ? formatPercent(today.occupancyRate) : '-'}
           delta={find('occupancy')?.changePercent}
-          hint={today ? t('stats.occupancyHint', { sold: today.roomsSold, available: today.roomsAvailable }) : undefined}
+          hint={
+            today ? t('stats.occupancyHint', { sold: today.roomsSold, available: today.roomsAvailable }) : undefined
+          }
           icon={<Percent className="size-4" />}
           loading={kpis.isLoading}
           accent="brand"
@@ -159,7 +192,11 @@ export default function DashboardPage() {
                 <span
                   className={cn(
                     'inline-flex size-8 shrink-0 items-center justify-center rounded-lg',
-                    tone === 'danger' ? 'bg-danger-soft text-danger-ink' : tone === 'warning' ? 'bg-warning-soft text-warning-ink' : 'bg-info-soft text-info-ink',
+                    tone === 'danger'
+                      ? 'bg-danger-soft text-danger-ink'
+                      : tone === 'warning'
+                        ? 'bg-warning-soft text-warning-ink'
+                        : 'bg-info-soft text-info-ink',
                   )}
                 >
                   <Icon className="size-4" />
@@ -175,7 +212,10 @@ export default function DashboardPage() {
                   </div>
                   <p className="mt-1 text-xs text-ink-muted">{t(`alerts.${alert.code}.description`)}</p>
                   {alert.actionHref ? (
-                    <Link to={alert.actionHref} className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline">
+                    <Link
+                      to={alert.actionHref}
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+                    >
                       {t(`alerts.${alert.code}.action`)}
                       <ArrowRight className="size-3.5" />
                     </Link>
@@ -198,7 +238,12 @@ export default function DashboardPage() {
           labelFormatter={formatDayMonth}
           height={300}
         >
-          <TrendAreaChart data={series.data ?? []} series={revenueSeries} labelKey="date" labelFormatter={formatDayMonth} />
+          <TrendAreaChart
+            data={series.data ?? []}
+            series={revenueSeries}
+            labelKey="date"
+            labelFormatter={formatDayMonth}
+          />
         </ChartCard>
 
         <Card className="overflow-hidden">
@@ -212,7 +257,9 @@ export default function DashboardPage() {
               <SharePieChart
                 // Top five channels, the rest folded into "Other".
                 data={[
-                  ...(segments.data ?? []).slice(0, 5).map((item) => ({ name: L.bookingSource.label(item.key), value: item.revenue })),
+                  ...(segments.data ?? [])
+                    .slice(0, 5)
+                    .map((item) => ({ name: L.bookingSource.label(item.key), value: item.revenue })),
                   ...((segments.data ?? []).length > 5
                     ? [
                         {
@@ -259,7 +306,12 @@ export default function DashboardPage() {
           labelFormatter={formatDayMonth}
           height={240}
         >
-          <TrendLineChart data={series.data ?? []} series={rateSeries} labelKey="date" labelFormatter={formatDayMonth} />
+          <TrendLineChart
+            data={series.data ?? []}
+            series={rateSeries}
+            labelKey="date"
+            labelFormatter={formatDayMonth}
+          />
         </ChartCard>
       </div>
 
@@ -281,7 +333,10 @@ export default function DashboardPage() {
                         <span className="text-ink-muted">{L.roomStatus.label(status)}</span>
                         <span className="tabular font-medium text-ink">{count}</span>
                       </div>
-                      <ProgressBar value={(count / Math.max(1, rooms.data?.length ?? 1)) * 100} tone={L.roomStatus.tone(status)} />
+                      <ProgressBar
+                        value={(count / Math.max(1, rooms.data?.length ?? 1)) * 100}
+                        tone={L.roomStatus.tone(status)}
+                      />
                     </div>
                   ))}
           </div>
@@ -303,7 +358,12 @@ export default function DashboardPage() {
               <span className="text-3xl font-semibold text-ink tabular">{taskDone}</span>
               <span className="text-sm text-ink-muted">{t('panels.tasksCompleted', { total: taskTotal })}</span>
             </div>
-            <ProgressBar className="mt-3" value={taskTotal ? (taskDone / taskTotal) * 100 : 0} tone="success" showLabel />
+            <ProgressBar
+              className="mt-3"
+              value={taskTotal ? (taskDone / taskTotal) * 100 : 0}
+              tone="success"
+              showLabel
+            />
             <div className="mt-4 grid grid-cols-2 gap-3">
               {TASK_SUMMARY_STATUSES.map((status) => {
                 const count = (tasks.data ?? []).filter((task) => task.status === status).length;
@@ -347,11 +407,21 @@ export default function DashboardPage() {
                       <td className="px-3 py-2 text-ink">{formatDayMonth(row.date)}</td>
                       <td className="px-3 py-2 text-right tabular text-ink">{row.forecastRoomsSold}</td>
                       <td className="px-3 py-2 text-right tabular">
-                        <span className={row.forecastOccupancy >= 85 ? 'text-success' : row.forecastOccupancy < 55 ? 'text-warning' : 'text-ink'}>
+                        <span
+                          className={
+                            row.forecastOccupancy >= 85
+                              ? 'text-success'
+                              : row.forecastOccupancy < 55
+                                ? 'text-warning'
+                                : 'text-ink'
+                          }
+                        >
                           {formatPercent(row.forecastOccupancy, 0)}
                         </span>
                       </td>
-                      <td className="px-3 py-2 text-right tabular text-ink">{formatMoney(row.forecastRevenue, 'TRY', true)}</td>
+                      <td className="px-3 py-2 text-right tabular text-ink">
+                        {formatMoney(row.forecastRevenue, 'TRY', true)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -386,13 +456,18 @@ export default function DashboardPage() {
               <ul className="divide-y divide-line">
                 {(panel.data.data ?? []).slice(0, 6).map((reservation) => (
                   <li key={reservation.id}>
-                    <Link to={`/reservations/${reservation.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-surface-2">
+                    <Link
+                      to={`/reservations/${reservation.id}`}
+                      className="flex items-center gap-3 px-5 py-3 hover:bg-surface-2"
+                    >
                       <span className="inline-flex h-9 min-w-12 items-center justify-center rounded-lg bg-surface-2 px-2 text-sm font-semibold text-ink tabular">
                         {reservation.roomStays[0].roomNumber ?? '—'}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
-                          <span className="truncate text-sm font-medium text-ink">{reservation.primaryGuest.fullName}</span>
+                          <span className="truncate text-sm font-medium text-ink">
+                            {reservation.primaryGuest.fullName}
+                          </span>
                           {reservation.primaryGuest.vip ? (
                             <Badge tone="gold" size="sm">
                               VIP
@@ -400,12 +475,15 @@ export default function DashboardPage() {
                           ) : null}
                         </span>
                         <span className="block truncate text-xs text-ink-subtle">
-                          {reservation.code} · {reservation.nights} {t('common:units.night', { count: reservation.nights })} ·{' '}
-                          {reservation.adults} {t('common:units.adult', { count: reservation.adults })}
+                          {reservation.code} · {reservation.nights}{' '}
+                          {t('common:units.night', { count: reservation.nights })} · {reservation.adults}{' '}
+                          {t('common:units.adult', { count: reservation.adults })}
                         </span>
                       </span>
                       <span className="text-right">
-                        <span className="block text-sm font-medium text-ink tabular">{formatMoney(reservation.balance)}</span>
+                        <span className="block text-sm font-medium text-ink tabular">
+                          {formatMoney(reservation.balance)}
+                        </span>
                         <span className="block text-[11px] text-ink-subtle">{t('common:fields.balance')}</span>
                       </span>
                     </Link>

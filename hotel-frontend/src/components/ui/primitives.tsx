@@ -89,7 +89,15 @@ export function StatusDot({ tone = 'neutral', className }: { tone?: Tone; classN
   return <span className={cn('inline-block size-2 rounded-full', TONE_DOTS[tone], className)} />;
 }
 
-export function Avatar({ name, size = 'md', className }: { name: string; size?: 'xs' | 'sm' | 'md' | 'lg'; className?: string }) {
+export function Avatar({
+  name,
+  size = 'md',
+  className,
+}: {
+  name: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  className?: string;
+}) {
   const box = {
     xs: 'size-6 text-[10px]',
     sm: 'size-8 text-xs',
@@ -98,7 +106,12 @@ export function Avatar({ name, size = 'md', className }: { name: string; size?: 
   }[size];
   return (
     <span
-      className={cn('inline-flex items-center justify-center rounded-full font-semibold shrink-0', box, avatarTone(name), className)}
+      className={cn(
+        'inline-flex items-center justify-center rounded-full font-semibold shrink-0',
+        box,
+        avatarTone(name),
+        className,
+      )}
       title={name}
     >
       {initials(name)}
@@ -188,9 +201,20 @@ export function PageHeader({
   );
 }
 
-export function DataList({ items, columns = 2 }: { items: { label: string; value: ReactNode }[]; columns?: 1 | 2 | 3 }) {
+export function DataList({
+  items,
+  columns = 2,
+}: {
+  items: { label: string; value: ReactNode }[];
+  columns?: 1 | 2 | 3;
+}) {
   return (
-    <dl className={cn('grid gap-x-6 gap-y-4', columns === 1 ? 'grid-cols-1' : columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3')}>
+    <dl
+      className={cn(
+        'grid gap-x-6 gap-y-4',
+        columns === 1 ? 'grid-cols-1' : columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3',
+      )}
+    >
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
           <dt className="text-xs uppercase tracking-wide text-ink-subtle">{item.label}</dt>

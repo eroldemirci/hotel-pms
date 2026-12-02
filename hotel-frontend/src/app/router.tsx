@@ -68,8 +68,14 @@ export const router = createBrowserRouter([
             ],
           },
 
-          { element: <RequirePermission permission="room:view" />, children: [{ path: 'rooms', element: <RoomsPage /> }] },
-          { element: <RequirePermission permission="rate:view" />, children: [{ path: 'rates', element: <RatesPage /> }] },
+          {
+            element: <RequirePermission permission="room:view" />,
+            children: [{ path: 'rooms', element: <RoomsPage /> }],
+          },
+          {
+            element: <RequirePermission permission="rate:view" />,
+            children: [{ path: 'rates', element: <RatesPage /> }],
+          },
 
           {
             element: <RequirePermission permission="guest:view" />,
@@ -80,8 +86,14 @@ export const router = createBrowserRouter([
             ],
           },
 
-          { element: <RequirePermission permission="housekeeping:view" />, children: [{ path: 'housekeeping', element: <HousekeepingPage /> }] },
-          { element: <RequirePermission permission="maintenance:view" />, children: [{ path: 'maintenance', element: <MaintenancePage /> }] },
+          {
+            element: <RequirePermission permission="housekeeping:view" />,
+            children: [{ path: 'housekeeping', element: <HousekeepingPage /> }],
+          },
+          {
+            element: <RequirePermission permission="maintenance:view" />,
+            children: [{ path: 'maintenance', element: <MaintenancePage /> }],
+          },
           { element: <RequirePermission permission="pos:view" />, children: [{ path: 'pos', element: <PosPage /> }] },
 
           {
@@ -116,10 +128,22 @@ export const router = createBrowserRouter([
             ],
           },
 
-          { element: <RequirePermission permission="inventory:view" />, children: [{ path: 'inventory', element: <InventoryPage /> }] },
-          { element: <RequirePermission permission="channel:view" />, children: [{ path: 'channels', element: <ChannelsPage /> }] },
-          { element: <RequirePermission permission="report:view" />, children: [{ path: 'reports', element: <ReportsPage /> }] },
-          { element: <RequirePermission permission="settings:view" />, children: [{ path: 'settings', element: <SettingsPage /> }] },
+          {
+            element: <RequirePermission permission="inventory:view" />,
+            children: [{ path: 'inventory', element: <InventoryPage /> }],
+          },
+          {
+            element: <RequirePermission permission="channel:view" />,
+            children: [{ path: 'channels', element: <ChannelsPage /> }],
+          },
+          {
+            element: <RequirePermission permission="report:view" />,
+            children: [{ path: 'reports', element: <ReportsPage /> }],
+          },
+          {
+            element: <RequirePermission permission="settings:view" />,
+            children: [{ path: 'settings', element: <SettingsPage /> }],
+          },
 
           { path: '*', element: <NotFound /> },
         ],

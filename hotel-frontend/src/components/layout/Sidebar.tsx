@@ -51,7 +51,11 @@ function SectionLink({
         {!collapsed ? (
           <>
             <span className="flex-1 truncate">{label}</span>
-            {badge ? <span className="rounded-full bg-danger px-1.5 py-0.5 text-[10px] font-semibold text-white tabular">{badge}</span> : null}
+            {badge ? (
+              <span className="rounded-full bg-danger px-1.5 py-0.5 text-[10px] font-semibold text-white tabular">
+                {badge}
+              </span>
+            ) : null}
           </>
         ) : null}
       </NavLink>
@@ -60,12 +64,21 @@ function SectionLink({
 
   return (
     <div>
-      <button type="button" onClick={() => setOpen((value) => !value)} className={rowClass} title={collapsed ? label : undefined}>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        className={rowClass}
+        title={collapsed ? label : undefined}
+      >
         <Icon className="size-4.5 shrink-0" />
         {!collapsed ? (
           <>
             <span className="flex-1 truncate text-left">{label}</span>
-            {badge ? <span className="rounded-full bg-danger px-1.5 py-0.5 text-[10px] font-semibold text-white tabular">{badge}</span> : null}
+            {badge ? (
+              <span className="rounded-full bg-danger px-1.5 py-0.5 text-[10px] font-semibold text-white tabular">
+                {badge}
+              </span>
+            ) : null}
             <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
           </>
         ) : null}
@@ -82,7 +95,9 @@ function SectionLink({
               className={({ isActive: active }) =>
                 cn(
                   'flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] transition-colors',
-                  active ? 'text-white font-medium bg-white/8' : 'text-sidebar-ink hover:text-white hover:bg-sidebar-hover',
+                  active
+                    ? 'text-white font-medium bg-white/8'
+                    : 'text-sidebar-ink hover:text-white hover:bg-sidebar-hover',
                 )
               }
             >
@@ -103,7 +118,12 @@ export function Sidebar({ badges }: { badges?: NavBadges }) {
 
   const content = (
     <div className="flex h-full flex-col bg-sidebar">
-      <div className={cn('flex items-center gap-2.5 px-4 h-16 shrink-0 border-b border-white/10', sidebarCollapsed && 'justify-center px-2')}>
+      <div
+        className={cn(
+          'flex items-center gap-2.5 px-4 h-16 shrink-0 border-b border-white/10',
+          sidebarCollapsed && 'justify-center px-2',
+        )}
+      >
         <span className="inline-flex size-9 items-center justify-center rounded-lg bg-brand text-white shrink-0">
           <BrandIcon className="size-5" />
         </span>

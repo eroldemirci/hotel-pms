@@ -35,7 +35,9 @@ export default function LeavesPage() {
   const decideMutation = useMutation({
     mutationFn: () => hrApi.decideLeave(decision!.leave.id, { status: decision!.next, note }),
     onSuccess: (leave) => {
-      toast.success(t('leaves.decided', { employee: leave.employeeName, status: lower(L.requestStatus.label(leave.status)) }));
+      toast.success(
+        t('leaves.decided', { employee: leave.employeeName, status: lower(L.requestStatus.label(leave.status)) }),
+      );
       setDecision(null);
       setNote('');
       void queryClient.invalidateQueries({ queryKey: ['leaves'] });
@@ -57,7 +59,12 @@ export default function LeavesPage() {
         </div>
       ),
     },
-    { key: 'code', header: t('leaves.requestNo'), hideBelow: 'xl', cell: (row) => <span className="text-xs tabular text-ink-muted">{row.code}</span> },
+    {
+      key: 'code',
+      header: t('leaves.requestNo'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-xs tabular text-ink-muted">{row.code}</span>,
+    },
     {
       key: 'type',
       header: t('leaves.leaveType'),
@@ -81,8 +88,18 @@ export default function LeavesPage() {
         </div>
       ),
     },
-    { key: 'reason', header: t('leaves.reason'), hideBelow: 'lg', cell: (row) => <span className="text-sm text-ink-muted">{row.reason}</span> },
-    { key: 'covering', header: t('leaves.coveredBy'), hideBelow: 'xl', cell: (row) => <span className="text-sm text-ink-muted">{row.coveringEmployeeName ?? '—'}</span> },
+    {
+      key: 'reason',
+      header: t('leaves.reason'),
+      hideBelow: 'lg',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.reason}</span>,
+    },
+    {
+      key: 'covering',
+      header: t('leaves.coveredBy'),
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-sm text-ink-muted">{row.coveringEmployeeName ?? '—'}</span>,
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
@@ -99,10 +116,20 @@ export default function LeavesPage() {
       cell: (row) =>
         row.status === 'pending' ? (
           <div className="flex justify-end gap-1">
-            <Button size="xs" variant="success" icon={<Check className="size-3.5" />} onClick={() => setDecision({ leave: row, next: 'approved' })}>
+            <Button
+              size="xs"
+              variant="success"
+              icon={<Check className="size-3.5" />}
+              onClick={() => setDecision({ leave: row, next: 'approved' })}
+            >
               {t('common:actions.approve')}
             </Button>
-            <Button size="xs" variant="outline" icon={<X className="size-3.5" />} onClick={() => setDecision({ leave: row, next: 'rejected' })}>
+            <Button
+              size="xs"
+              variant="outline"
+              icon={<X className="size-3.5" />}
+              onClick={() => setDecision({ leave: row, next: 'rejected' })}
+            >
               {t('common:actions.reject')}
             </Button>
           </div>
@@ -112,16 +139,23 @@ export default function LeavesPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('leaves.title')}
-        description={t('leaves.description')}
-      />
+      <PageHeader title={t('leaves.title')} description={t('leaves.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('leaves.stats.pending')} value={pendingCount} tone={pendingCount ? 'warning' : 'success'} icon={<CalendarCheck2 className="size-4" />} />
+        <MiniStat
+          label={t('leaves.stats.pending')}
+          value={pendingCount}
+          tone={pendingCount ? 'warning' : 'success'}
+          icon={<CalendarCheck2 className="size-4" />}
+        />
         <MiniStat label={t('leaves.stats.approved')} value={summary?.approved ?? 0} tone="success" />
         <MiniStat label={t('leaves.stats.upcoming')} value={summary?.upcoming ?? 0} tone="info" />
-        <MiniStat label={t('leaves.stats.totalDays')} value={summary?.approvedDays ?? 0} tone="neutral" icon={<CalendarX2 className="size-4" />} />
+        <MiniStat
+          label={t('leaves.stats.totalDays')}
+          value={summary?.approvedDays ?? 0}
+          tone="neutral"
+          icon={<CalendarX2 className="size-4" />}
+        />
       </div>
 
       <Card className="overflow-hidden">
@@ -160,10 +194,22 @@ export default function LeavesPage() {
           </Field>
         </div>
 
-        <DataTable columns={columns} rows={data?.items ?? []} loading={isLoading} rowKey={(row) => row.id} emptyTitle={t('leaves.empty')} />
+        <DataTable
+          columns={columns}
+          rows={data?.items ?? []}
+          loading={isLoading}
+          rowKey={(row) => row.id}
+          emptyTitle={t('leaves.empty')}
+        />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
 
@@ -188,7 +234,11 @@ export default function LeavesPage() {
                 })}
               </p>
               <Field className="mt-4" label={t('leaves.decisionNote')}>
-                <Textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder={t('leaves.decisionNotePlaceholder')} />
+                <Textarea
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                  placeholder={t('leaves.decisionNotePlaceholder')}
+                />
               </Field>
             </>
           ) : null

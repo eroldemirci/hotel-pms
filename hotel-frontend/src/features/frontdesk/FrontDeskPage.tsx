@@ -29,8 +29,16 @@ function GuestCell({ reservation }: { reservation: Reservation }) {
         <Link to={`/reservations/${reservation.id}`} className="truncate font-medium text-ink hover:text-brand">
           {reservation.primaryGuest.fullName}
         </Link>
-        {reservation.primaryGuest.vip ? <Badge tone="gold" size="sm">VIP</Badge> : null}
-        {reservation.isGroup ? <Badge tone="info" size="sm">{t('group')}</Badge> : null}
+        {reservation.primaryGuest.vip ? (
+          <Badge tone="gold" size="sm">
+            VIP
+          </Badge>
+        ) : null}
+        {reservation.isGroup ? (
+          <Badge tone="info" size="sm">
+            {t('group')}
+          </Badge>
+        ) : null}
       </div>
       <p className="truncate text-xs text-ink-subtle">
         {reservation.code} · {L.bookingSource.label(reservation.source)}
@@ -39,13 +47,7 @@ function GuestCell({ reservation }: { reservation: Reservation }) {
   );
 }
 
-function CheckInModal({
-  reservation,
-  onClose,
-}: {
-  reservation: Reservation | null;
-  onClose: () => void;
-}) {
+function CheckInModal({ reservation, onClose }: { reservation: Reservation | null; onClose: () => void }) {
   const { t } = useTranslation(['frontdesk', 'common', 'reservations']);
   const L = useLabels();
   const queryClient = useQueryClient();
@@ -88,7 +90,12 @@ function CheckInModal({
           <Button variant="outline" onClick={onClose}>
             {t('common:actions.cancel')}
           </Button>
-          <Button icon={<LogIn className="size-4" />} loading={mutation.isPending} disabled={!selectedRoomId} onClick={() => mutation.mutate()}>
+          <Button
+            icon={<LogIn className="size-4" />}
+            loading={mutation.isPending}
+            disabled={!selectedRoomId}
+            onClick={() => mutation.mutate()}
+          >
             {t('checkIn.complete')}
           </Button>
         </>
@@ -110,7 +117,14 @@ function CheckInModal({
             }`,
           },
           { label: t('reservations:detail.grandTotal'), value: formatMoney(reservation.grandTotal) },
-          { label: t('common:fields.balance'), value: <span className={reservation.balance > 0 ? 'text-danger font-medium' : ''}>{formatMoney(reservation.balance)}</span> },
+          {
+            label: t('common:fields.balance'),
+            value: (
+              <span className={reservation.balance > 0 ? 'text-danger font-medium' : ''}>
+                {formatMoney(reservation.balance)}
+              </span>
+            ),
+          },
         ]}
       />
 
@@ -149,7 +163,11 @@ function CheckInModal({
       </div>
 
       <Field className="mt-4" label={t('checkIn.note')}>
-        <Textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder={t('checkIn.notePlaceholder')} />
+        <Textarea
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
+          placeholder={t('checkIn.notePlaceholder')}
+        />
       </Field>
     </Modal>
   );
@@ -196,12 +214,19 @@ function CheckOutModal({ reservation, onClose }: { reservation: Reservation | nu
     >
       <DataList
         items={[
-          { label: t('reservations:columns.stay'), value: `${formatDate(stay.checkIn)} - ${formatDate(stay.checkOut)}` },
+          {
+            label: t('reservations:columns.stay'),
+            value: `${formatDate(stay.checkIn)} - ${formatDate(stay.checkOut)}`,
+          },
           { label: t('checkOut.totalSpend'), value: formatMoney(reservation.grandTotal) },
           { label: t('reservations:detail.collected'), value: formatMoney(reservation.paidTotal) },
           {
             label: t('reservations:detail.remainingBalance'),
-            value: <span className={hasBalance ? 'font-semibold text-danger' : 'text-success'}>{formatMoney(reservation.balance)}</span>,
+            value: (
+              <span className={hasBalance ? 'font-semibold text-danger' : 'text-success'}>
+                {formatMoney(reservation.balance)}
+              </span>
+            ),
           },
         ]}
       />
@@ -211,7 +236,10 @@ function CheckOutModal({ reservation, onClose }: { reservation: Reservation | nu
         </div>
       ) : null}
       <div className="mt-4">
-        <Link to={`/billing/folios?folio=${reservation.folioId}`} className="inline-flex items-center gap-1.5 text-sm text-brand hover:underline">
+        <Link
+          to={`/billing/folios?folio=${reservation.folioId}`}
+          className="inline-flex items-center gap-1.5 text-sm text-brand hover:underline"
+        >
           <Wallet className="size-4" />
           {t('checkOut.openFolio')}
         </Link>
@@ -236,7 +264,9 @@ export default function FrontDeskPage() {
   const rows = (active.data ?? []).filter((reservation) => {
     if (!search.trim()) return true;
     const q = lower(search);
-    return lower(`${reservation.primaryGuest.fullName} ${reservation.code} ${reservation.roomStays[0].roomNumber ?? ''}`).includes(q);
+    return lower(
+      `${reservation.primaryGuest.fullName} ${reservation.code} ${reservation.roomStays[0].roomNumber ?? ''}`,
+    ).includes(q);
   });
 
   const baseColumns: Column<Reservation>[] = [
@@ -284,7 +314,9 @@ export default function FrontDeskPage() {
       align: 'right',
       hideBelow: 'sm',
       cell: (row) => (
-        <span className={row.balance > 0 ? 'font-medium text-danger' : 'text-ink-muted'}>{formatMoney(row.balance)}</span>
+        <span className={row.balance > 0 ? 'font-medium text-danger' : 'text-ink-muted'}>
+          {formatMoney(row.balance)}
+        </span>
       ),
     },
     {
@@ -317,13 +349,23 @@ export default function FrontDeskPage() {
         return row.status === 'checked_out' ? (
           <span className="text-xs text-ink-subtle">{t('reservations:detail.events.checkedOut')}</span>
         ) : (
-          <Button size="sm" variant="secondary" icon={<LogOut className="size-4" />} onClick={() => setCheckOutTarget(row)}>
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={<LogOut className="size-4" />}
+            onClick={() => setCheckOutTarget(row)}
+          >
             {t('actions.checkOut')}
           </Button>
         );
       }
       return (
-        <Button size="sm" variant="outline" icon={<ArrowLeftRight className="size-4" />} onClick={() => setCheckOutTarget(row)}>
+        <Button
+          size="sm"
+          variant="outline"
+          icon={<ArrowLeftRight className="size-4" />}
+          onClick={() => setCheckOutTarget(row)}
+        >
           {t('actions.process')}
         </Button>
       );
@@ -352,10 +394,30 @@ export default function FrontDeskPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('stats.pendingArrivals')} value={pendingArrivals} tone={pendingArrivals ? 'warning' : 'success'} icon={<LogIn className="size-4" />} />
-        <MiniStat label={t('stats.pendingDepartures')} value={pendingDepartures} tone={pendingDepartures ? 'warning' : 'success'} icon={<LogOut className="size-4" />} />
-        <MiniStat label={t('stats.unassigned')} value={unassigned} tone={unassigned ? 'danger' : 'success'} icon={<DoorOpen className="size-4" />} />
-        <MiniStat label={t('stats.withBalance')} value={withBalance} tone={withBalance ? 'warning' : 'success'} icon={<Wallet className="size-4" />} />
+        <MiniStat
+          label={t('stats.pendingArrivals')}
+          value={pendingArrivals}
+          tone={pendingArrivals ? 'warning' : 'success'}
+          icon={<LogIn className="size-4" />}
+        />
+        <MiniStat
+          label={t('stats.pendingDepartures')}
+          value={pendingDepartures}
+          tone={pendingDepartures ? 'warning' : 'success'}
+          icon={<LogOut className="size-4" />}
+        />
+        <MiniStat
+          label={t('stats.unassigned')}
+          value={unassigned}
+          tone={unassigned ? 'danger' : 'success'}
+          icon={<DoorOpen className="size-4" />}
+        />
+        <MiniStat
+          label={t('stats.withBalance')}
+          value={withBalance}
+          tone={withBalance ? 'warning' : 'success'}
+          icon={<Wallet className="size-4" />}
+        />
       </div>
 
       <Card className="overflow-hidden">

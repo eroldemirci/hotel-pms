@@ -19,15 +19,7 @@ import { Checkbox, Field, Input, Select } from '@/components/ui/form';
 
 const DAYS = 28;
 
-function BulkUpdateModal({
-  open,
-  onClose,
-  ratePlanId,
-}: {
-  open: boolean;
-  onClose: () => void;
-  ratePlanId: string;
-}) {
+function BulkUpdateModal({ open, onClose, ratePlanId }: { open: boolean; onClose: () => void; ratePlanId: string }) {
   const { t } = useTranslation(['rates', 'common']);
   const queryClient = useQueryClient();
   const { data: roomTypes } = useQuery(roomTypesQuery);
@@ -125,7 +117,11 @@ function BulkUpdateModal({
           <Input type="number" value={minStay} onChange={(event) => setMinStay(event.target.value)} />
         </Field>
         <div className="flex items-end pb-2">
-          <Checkbox label={t('bulk.closeDates')} checked={closed} onChange={(event) => setClosed(event.target.checked)} />
+          <Checkbox
+            label={t('bulk.closeDates')}
+            checked={closed}
+            onChange={(event) => setClosed(event.target.checked)}
+          />
         </div>
       </div>
     </Modal>
@@ -179,7 +175,11 @@ export default function RatesPage() {
       header: t('plans.baseDifference'),
       align: 'right',
       cell: (row) => (
-        <span className={row.adjustmentPercent < 0 ? 'text-success' : row.adjustmentPercent > 0 ? 'text-warning' : 'text-ink-muted'}>
+        <span
+          className={
+            row.adjustmentPercent < 0 ? 'text-success' : row.adjustmentPercent > 0 ? 'text-warning' : 'text-ink-muted'
+          }
+        >
           {row.adjustmentPercent > 0 ? '+' : ''}
           {row.adjustmentPercent}%
         </span>
@@ -206,19 +206,31 @@ export default function RatesPage() {
       key: 'channels',
       header: t('plans.channels'),
       hideBelow: 'xl',
-      cell: (row) => <span className="text-xs text-ink-muted">{t('plans.channelCount', { count: row.channels.length })}</span>,
+      cell: (row) => (
+        <span className="text-xs text-ink-muted">{t('plans.channelCount', { count: row.channels.length })}</span>
+      ),
     },
   ];
 
   const policyColumns: Column<CancellationPolicy>[] = [
-    { key: 'name', header: t('policies.policy'), cell: (row) => <span className="font-medium text-ink">{row.name}</span> },
-    { key: 'desc', header: t('common:fields.description'), cell: (row) => <span className="text-sm text-ink-muted">{row.description}</span> },
+    {
+      key: 'name',
+      header: t('policies.policy'),
+      cell: (row) => <span className="font-medium text-ink">{row.name}</span>,
+    },
+    {
+      key: 'desc',
+      header: t('common:fields.description'),
+      cell: (row) => <span className="text-sm text-ink-muted">{row.description}</span>,
+    },
     {
       key: 'free',
       header: t('policies.freeCancellation'),
       align: 'right',
       cell: (row) =>
-        row.freeCancellationHours ? t('policies.hoursBefore', { count: row.freeCancellationHours }) : t('common:fields.none'),
+        row.freeCancellationHours
+          ? t('policies.hoursBefore', { count: row.freeCancellationHours })
+          : t('common:fields.none'),
     },
     {
       key: 'penalty',
@@ -267,13 +279,23 @@ export default function RatesPage() {
               />
             </Field>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" icon={<ChevronLeft className="size-4" />} onClick={() => setStartOffset((v) => v - DAYS)}>
+              <Button
+                variant="outline"
+                size="sm"
+                icon={<ChevronLeft className="size-4" />}
+                onClick={() => setStartOffset((v) => v - DAYS)}
+              >
                 {t('common:actions.previous')}
               </Button>
               <Button variant="outline" size="sm" onClick={() => setStartOffset(0)}>
                 {t('reservations:tapeChart.today')}
               </Button>
-              <Button variant="outline" size="sm" iconRight={<ChevronRight className="size-4" />} onClick={() => setStartOffset((v) => v + DAYS)}>
+              <Button
+                variant="outline"
+                size="sm"
+                iconRight={<ChevronRight className="size-4" />}
+                onClick={() => setStartOffset((v) => v + DAYS)}
+              >
                 {t('common:actions.next')}
               </Button>
             </div>
@@ -332,7 +354,9 @@ export default function RatesPage() {
                               [0, 6].includes(date.getDay()) && !cell?.closed && 'bg-surface-2/50',
                             )}
                           >
-                            <div className="text-xs font-semibold tabular text-ink">{cell ? formatMoney(cell.price, 'TRY', true) : '-'}</div>
+                            <div className="text-xs font-semibold tabular text-ink">
+                              {cell ? formatMoney(cell.price, 'TRY', true) : '-'}
+                            </div>
                             <div
                               className={cn(
                                 'mt-0.5 text-[10px] tabular',
@@ -344,7 +368,9 @@ export default function RatesPage() {
                                 : `${remaining} ${t('common:units.room', { count: remaining })}`}
                             </div>
                             {cell?.minStay && cell.minStay > 1 ? (
-                              <div className="text-[9px] text-ink-subtle">{t('calendar.min', { count: cell.minStay })}</div>
+                              <div className="text-[9px] text-ink-subtle">
+                                {t('calendar.min', { count: cell.minStay })}
+                              </div>
                             ) : null}
                           </td>
                         );
@@ -372,7 +398,11 @@ export default function RatesPage() {
 
       {tab === 'plans' ? (
         <Card className="overflow-hidden">
-          <CardHeader title={t('tabs.plans')} icon={<CalendarCog className="size-4.5" />} description={t('plans.description')} />
+          <CardHeader
+            title={t('tabs.plans')}
+            icon={<CalendarCog className="size-4.5" />}
+            description={t('plans.description')}
+          />
           <DataTable columns={planColumns} rows={plans ?? []} rowKey={(row) => row.id} />
         </Card>
       ) : null}

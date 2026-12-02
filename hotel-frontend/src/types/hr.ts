@@ -109,7 +109,16 @@ export interface Attendance {
   note?: string;
 }
 
-export const LEAVE_TYPES = ['annual', 'sick', 'unpaid', 'maternity', 'paternity', 'marriage', 'bereavement', 'excuse'] as const;
+export const LEAVE_TYPES = [
+  'annual',
+  'sick',
+  'unpaid',
+  'maternity',
+  'paternity',
+  'marriage',
+  'bereavement',
+  'excuse',
+] as const;
 export type LeaveType = (typeof LEAVE_TYPES)[number];
 
 export interface LeaveRequest extends AuditFields {

@@ -1,7 +1,14 @@
 import { addDays, differenceInCalendarDays } from 'date-fns';
 import type {
-  BookingSource, CashierShift, Folio, FolioItem, Invoice, Payment,
-  Reservation, ReservationStatus, RoomStay,
+  BookingSource,
+  CashierShift,
+  Folio,
+  FolioItem,
+  Invoice,
+  Payment,
+  Reservation,
+  ReservationStatus,
+  RoomStay,
 } from '@/types';
 import { makeId } from '@/lib/utils';
 import { TODAY, at, day, dayIso, iso, money, nowIso, rng, seasonMultiplier } from './context';
@@ -14,9 +21,16 @@ const VAT_ACCOMMODATION = 10;
 const CITY_TAX_RATE = 2;
 
 const SOURCE_WEIGHTS = [
-  ['booking_com', 26], ['direct', 16], ['website', 14], ['agency', 11],
-  ['tour_operator', 9], ['expedia', 8], ['corporate', 6], ['phone', 5],
-  ['walk_in', 3], ['airbnb', 2],
+  ['booking_com', 26],
+  ['direct', 16],
+  ['website', 14],
+  ['agency', 11],
+  ['tour_operator', 9],
+  ['expedia', 8],
+  ['corporate', 6],
+  ['phone', 5],
+  ['walk_in', 3],
+  ['airbnb', 2],
 ] as const;
 
 const GROUPS = [
@@ -46,18 +60,36 @@ function nightlyPrice(basePrice: number, date: Date, adjustmentPercent: number) 
 
 function statusFor(checkInOffset: number, checkOutOffset: number): ReservationStatus {
   if (checkOutOffset < 0) {
-    return rng.weighted([['checked_out', 92], ['no_show', 5], ['cancelled', 3]] as const);
+    return rng.weighted([
+      ['checked_out', 92],
+      ['no_show', 5],
+      ['cancelled', 3],
+    ] as const);
   }
   // Leave some of today's departures still in-house so the front desk has work.
   if (checkOutOffset === 0) {
-    return rng.weighted([['checked_in', 58], ['checked_out', 42]] as const);
+    return rng.weighted([
+      ['checked_in', 58],
+      ['checked_out', 42],
+    ] as const);
   }
   if (checkInOffset === 0) {
-    return rng.weighted([['confirmed', 52], ['checked_in', 48]] as const);
+    return rng.weighted([
+      ['confirmed', 52],
+      ['checked_in', 48],
+    ] as const);
   }
   if (checkInOffset < 0) return 'checked_in';
-  if (checkInOffset === 1) return rng.weighted([['confirmed', 94], ['option', 6]] as const);
-  return rng.weighted([['confirmed', 83], ['option', 12], ['inquiry', 5]] as const);
+  if (checkInOffset === 1)
+    return rng.weighted([
+      ['confirmed', 94],
+      ['option', 6],
+    ] as const);
+  return rng.weighted([
+    ['confirmed', 83],
+    ['option', 12],
+    ['inquiry', 5],
+  ] as const);
 }
 
 const reservations: Reservation[] = [];
@@ -94,8 +126,20 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
   });
   const roomTotal = money(nightlyRates.reduce((acc, r) => acc + r.price, 0));
 
-  const adults = rng.weighted([[1, 18], [2, 58], [3, 16], [4, 8]] as const);
-  const children = adults >= 2 ? rng.weighted([[0, 72], [1, 18], [2, 10]] as const) : 0;
+  const adults = rng.weighted([
+    [1, 18],
+    [2, 58],
+    [3, 16],
+    [4, 8],
+  ] as const);
+  const children =
+    adults >= 2
+      ? rng.weighted([
+          [0, 72],
+          [1, 18],
+          [2, 10],
+        ] as const)
+      : 0;
 
   const group = rng.bool(0.06) ? rng.pick(GROUPS) : undefined;
 
@@ -121,7 +165,9 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
     primaryGuestName: guest.fullName,
     additionalGuestIds: [],
     status,
-    checkedInAt: ['checked_in', 'checked_out'].includes(status) ? at(checkInOffset, rng.int(14, 21), rng.int(0, 59)) : undefined,
+    checkedInAt: ['checked_in', 'checked_out'].includes(status)
+      ? at(checkInOffset, rng.int(14, 21), rng.int(0, 59))
+      : undefined,
     checkedOutAt: status === 'checked_out' ? at(checkOutOffset, rng.int(7, 12), rng.int(0, 59)) : undefined,
   };
 
@@ -165,9 +211,24 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
   if (detailed && postedNights > 0) {
     nightlyRates.slice(0, postedNights).forEach((rate) => {
       pushItem(rate.date, 'room', `Oda ucreti — ${roomType.name}`, 1, rate.price, VAT_ACCOMMODATION, 'room_charge');
-      pushItem(rate.date, 'city_tax', 'Konaklama vergisi', 1, money(rate.price * (CITY_TAX_RATE / 100)), 0, 'room_charge');
+      pushItem(
+        rate.date,
+        'city_tax',
+        'Konaklama vergisi',
+        1,
+        money(rate.price * (CITY_TAX_RATE / 100)),
+        0,
+        'room_charge',
+      );
     });
-    const extraCount = rng.weighted([[0, 32], [1, 26], [2, 20], [3, 12], [5, 7], [8, 3]] as const);
+    const extraCount = rng.weighted([
+      [0, 32],
+      [1, 26],
+      [2, 20],
+      [3, 12],
+      [5, 7],
+      [8, 3],
+    ] as const);
     for (let i = 0; i < extraCount; i += 1) {
       const [description, category, price, taxRate] = rng.pick(EXTRA_CHARGES);
       const nightIndex = rng.int(0, Math.max(0, postedNights - 1));
@@ -183,19 +244,33 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
     }
   } else if (postedNights > 0) {
     // Old stays get a single summary line instead of per-night charges.
-    pushItem(dayIso(checkInOffset), 'room', `Oda ucreti — ${postedNights} gece`, postedNights, nightlyRates[0].price, VAT_ACCOMMODATION, 'room_charge');
+    pushItem(
+      dayIso(checkInOffset),
+      'room',
+      `Oda ucreti — ${postedNights} gece`,
+      postedNights,
+      nightlyRates[0].price,
+      VAT_ACCOMMODATION,
+      'room_charge',
+    );
   }
 
   const chargesTotal = money(items.reduce((acc, item) => acc + item.quantity * item.unitPrice, 0));
   const taxTotal = money(items.reduce((acc, item) => acc + item.taxAmount, 0));
   const extrasTotal = money(
-    items.filter((i) => i.category !== 'room' && i.category !== 'city_tax').reduce((acc, i) => acc + i.quantity * i.unitPrice, 0),
+    items
+      .filter((i) => i.category !== 'room' && i.category !== 'city_tax')
+      .reduce((acc, i) => acc + i.quantity * i.unitPrice, 0),
   );
 
   const grossDue = money(chargesTotal + taxTotal);
   const paymentType = company
     ? 'city_ledger'
-    : rng.weighted([['pay_at_hotel', 46], ['prepaid', 34], ['deposit', 20]] as const);
+    : rng.weighted([
+        ['pay_at_hotel', 46],
+        ['prepaid', 34],
+        ['deposit', 20],
+      ] as const);
 
   let paidTotal = 0;
   if (status === 'checked_out') {
@@ -210,9 +285,14 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
 
   if (paidTotal > 0) {
     paymentCounter += 1;
-    const method = company ? 'city_ledger' : rng.weighted([
-      ['credit_card', 58], ['cash', 16], ['bank_transfer', 12], ['online', 14],
-    ] as const);
+    const method = company
+      ? 'city_ledger'
+      : rng.weighted([
+          ['credit_card', 58],
+          ['cash', 16],
+          ['bank_transfer', 12],
+          ['online', 14],
+        ] as const);
     const receivedOffset = status === 'checked_out' ? checkOutOffset : Math.min(0, checkInOffset);
     payments.push({
       id: makeId('pay', paymentCounter),
@@ -317,13 +397,23 @@ function buildStay(roomIndex: number, checkInOffset: number, nights: number) {
     guaranteeCardToken: rng.bool(0.6) ? `tok_${rng.int(100000, 999999)}` : undefined,
     cancellationPolicyId: ratePlan.cancellationPolicyId,
     cancelledAt: status === 'cancelled' ? at(checkInOffset - rng.int(1, 10), 12) : undefined,
-    cancellationReason: status === 'cancelled'
-      ? rng.pick(['Misafir talebi', 'Plan degisikligi', 'Kanal iptali', 'Odeme alinamadi'])
-      : undefined,
+    cancellationReason:
+      status === 'cancelled'
+        ? rng.pick(['Misafir talebi', 'Plan degisikligi', 'Kanal iptali', 'Odeme alinamadi'])
+        : undefined,
     specialRequests: rng.bool(0.28)
-      ? rng.pick(['Ust kat tercih edilir', 'Bal ayi suslemesi', 'Erken giris talebi', 'Bebek yatagi', 'Sessiz oda', 'Yan yana oda'])
+      ? rng.pick([
+          'Ust kat tercih edilir',
+          'Bal ayi suslemesi',
+          'Erken giris talebi',
+          'Bebek yatagi',
+          'Sessiz oda',
+          'Yan yana oda',
+        ])
       : undefined,
-    internalNotes: rng.bool(0.12) ? rng.pick(['VIP karsilama yapilacak', 'Acenta voucher bekleniyor', 'Kart provizyonu alinmali']) : undefined,
+    internalNotes: rng.bool(0.12)
+      ? rng.pick(['VIP karsilama yapilacak', 'Acenta voucher bekleniyor', 'Kart provizyonu alinmali'])
+      : undefined,
     arrivalTime: rng.bool(0.4) ? `${rng.int(13, 23)}:00` : undefined,
     folioId,
     isGroup: Boolean(group),
@@ -342,10 +432,25 @@ rooms.forEach((room, roomIndex) => {
   if (room.status === 'out_of_order') return;
   let cursor = WINDOW_START;
   while (cursor < WINDOW_END) {
-    const gap = rng.weighted([[0, 44], [1, 24], [2, 14], [3, 9], [4, 5], [7, 4]] as const);
+    const gap = rng.weighted([
+      [0, 44],
+      [1, 24],
+      [2, 14],
+      [3, 9],
+      [4, 5],
+      [7, 4],
+    ] as const);
     const start = cursor + gap;
     if (start >= WINDOW_END) break;
-    const nights = rng.weighted([[1, 14], [2, 22], [3, 21], [4, 15], [5, 11], [7, 12], [10, 5]] as const);
+    const nights = rng.weighted([
+      [1, 14],
+      [2, 22],
+      [3, 21],
+      [4, 15],
+      [5, 11],
+      [7, 12],
+      [10, 5],
+    ] as const);
     buildStay(roomIndex, start, nights);
     cursor = start + nights;
   }
@@ -358,7 +463,12 @@ for (let i = 0; i < 90; i += 1) {
   const nights = rng.int(1, 6);
   const result = buildStay(roomIndex, start, nights);
   const reservation = reservations[reservations.length - 1];
-  const overrideStatus = rng.weighted([['cancelled', 45], ['waitlist', 20], ['option', 20], ['inquiry', 15]] as const);
+  const overrideStatus = rng.weighted([
+    ['cancelled', 45],
+    ['waitlist', 20],
+    ['option', 20],
+    ['inquiry', 15],
+  ] as const);
   reservation.status = overrideStatus;
   result.stay.status = overrideStatus;
   if (overrideStatus !== 'option') {
@@ -412,7 +522,10 @@ rooms.forEach((room) => {
     room.departureDate = occupant.checkOut;
   } else {
     const state = rng.weighted([
-      ['vacant_clean', 55], ['vacant_dirty', 28], ['inspected', 14], ['out_of_service', 3],
+      ['vacant_clean', 55],
+      ['vacant_dirty', 28],
+      ['inspected', 14],
+      ['out_of_service', 3],
     ] as const);
     room.status = state;
     room.housekeepingStatus = state === 'vacant_dirty' ? 'dirty' : state === 'inspected' ? 'inspected' : 'clean';
@@ -427,11 +540,18 @@ closedFolios.slice(0, 180).forEach((folio, index) => {
   const issueOffset = -differenceInCalendarDays(TODAY, addDays(TODAY, 0)) - rng.int(1, 30);
   const subtotal = folio.chargesTotal;
   const status = rng.weighted([
-    ['paid', 62], ['issued', 14], ['partially_paid', 10], ['overdue', 10], ['draft', 4],
+    ['paid', 62],
+    ['issued', 14],
+    ['partially_paid', 10],
+    ['overdue', 10],
+    ['draft', 4],
   ] as const);
-  const paidAmount = status === 'paid' ? money(subtotal + folio.taxTotal)
-    : status === 'partially_paid' ? money((subtotal + folio.taxTotal) * rng.float(0.2, 0.75))
-      : 0;
+  const paidAmount =
+    status === 'paid'
+      ? money(subtotal + folio.taxTotal)
+      : status === 'partially_paid'
+        ? money((subtotal + folio.taxTotal) * rng.float(0.2, 0.75))
+        : 0;
 
   invoices.push({
     id: makeId('inv', index + 1),
@@ -458,14 +578,16 @@ closedFolios.slice(0, 180).forEach((folio, index) => {
         total: money(reservation.roomsTotal * 1.1),
       },
       ...(reservation.extrasTotal > 0
-        ? [{
-          description: 'Ekstra hizmetler',
-          quantity: 1,
-          unitPrice: reservation.extrasTotal,
-          taxRate: 20,
-          taxAmount: money(reservation.extrasTotal * 0.2),
-          total: money(reservation.extrasTotal * 1.2),
-        }]
+        ? [
+            {
+              description: 'Ekstra hizmetler',
+              quantity: 1,
+              unitPrice: reservation.extrasTotal,
+              taxRate: 20,
+              taxAmount: money(reservation.extrasTotal * 0.2),
+              total: money(reservation.extrasTotal * 1.2),
+            },
+          ]
         : []),
     ],
     subtotal,
@@ -475,8 +597,18 @@ closedFolios.slice(0, 180).forEach((folio, index) => {
     balance: money(subtotal + folio.taxTotal - paidAmount),
     currency: 'TRY',
     status,
-    eInvoiceUuid: status === 'draft' ? undefined : `${rng.int(10000000, 99999999)}-aaaa-bbbb-cccc-${rng.int(100000000000, 999999999999)}`,
-    eInvoiceStatus: status === 'draft' ? 'not_sent' : rng.weighted([['accepted', 88], ['sent', 9], ['rejected', 3]] as const),
+    eInvoiceUuid:
+      status === 'draft'
+        ? undefined
+        : `${rng.int(10000000, 99999999)}-aaaa-bbbb-cccc-${rng.int(100000000000, 999999999999)}`,
+    eInvoiceStatus:
+      status === 'draft'
+        ? 'not_sent'
+        : rng.weighted([
+            ['accepted', 88],
+            ['sent', 9],
+            ['rejected', 3],
+          ] as const),
     ...audit,
   });
 });

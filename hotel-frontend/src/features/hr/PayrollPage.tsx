@@ -37,9 +37,7 @@ export default function PayrollPage() {
   });
 
   if (!can('hr:payroll')) {
-    return (
-      <EmptyState title={t('payroll.forbidden')} description={t('payroll.forbiddenDescription')} />
-    );
+    return <EmptyState title={t('payroll.forbidden')} description={t('payroll.forbiddenDescription')} />;
   }
 
   const columns: Column<Payslip>[] = [
@@ -55,9 +53,26 @@ export default function PayrollPage() {
     },
     { key: 'days', header: t('payroll.days'), align: 'right', hideBelow: 'md', cell: (row) => row.workedDays },
     { key: 'gross', header: t('employees.grossSalary'), align: 'right', cell: (row) => formatMoney(row.grossSalary) },
-    { key: 'earnings', header: t('payroll.totalEarnings'), align: 'right', hideBelow: 'lg', cell: (row) => formatMoney(row.totalEarnings) },
-    { key: 'deductions', header: t('payroll.deductions'), align: 'right', hideBelow: 'xl', cell: (row) => <span className="text-danger">{formatMoney(row.totalDeductions)}</span> },
-    { key: 'net', header: t('payroll.netPay'), align: 'right', cell: (row) => <span className="font-semibold text-ink">{formatMoney(row.netPay)}</span> },
+    {
+      key: 'earnings',
+      header: t('payroll.totalEarnings'),
+      align: 'right',
+      hideBelow: 'lg',
+      cell: (row) => formatMoney(row.totalEarnings),
+    },
+    {
+      key: 'deductions',
+      header: t('payroll.deductions'),
+      align: 'right',
+      hideBelow: 'xl',
+      cell: (row) => <span className="text-danger">{formatMoney(row.totalDeductions)}</span>,
+    },
+    {
+      key: 'net',
+      header: t('payroll.netPay'),
+      align: 'right',
+      cell: (row) => <span className="font-semibold text-ink">{formatMoney(row.netPay)}</span>,
+    },
   ];
 
   const exportCsv = () => {
@@ -91,10 +106,28 @@ export default function PayrollPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('payroll.stats.employeeCount')} value={activeRun?.employeeCount ?? 0} icon={<Users className="size-4" />} tone="brand" />
-        <MiniStat label={t('payroll.stats.grossTotal')} value={formatMoney(activeRun?.grossTotal ?? 0, 'TRY', true)} tone="info" />
-        <MiniStat label={t('payroll.netPay')} value={formatMoney(activeRun?.netTotal ?? 0, 'TRY', true)} tone="success" icon={<Coins className="size-4" />} />
-        <MiniStat label={t('payroll.stats.employerCost')} value={formatMoney(activeRun?.employerCostTotal ?? 0, 'TRY', true)} tone="warning" />
+        <MiniStat
+          label={t('payroll.stats.employeeCount')}
+          value={activeRun?.employeeCount ?? 0}
+          icon={<Users className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('payroll.stats.grossTotal')}
+          value={formatMoney(activeRun?.grossTotal ?? 0, 'TRY', true)}
+          tone="info"
+        />
+        <MiniStat
+          label={t('payroll.netPay')}
+          value={formatMoney(activeRun?.netTotal ?? 0, 'TRY', true)}
+          tone="success"
+          icon={<Coins className="size-4" />}
+        />
+        <MiniStat
+          label={t('payroll.stats.employerCost')}
+          value={formatMoney(activeRun?.employerCostTotal ?? 0, 'TRY', true)}
+          tone="warning"
+        />
       </div>
 
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -129,7 +162,10 @@ export default function PayrollPage() {
 
       {activeRun ? (
         <Card className="mb-4">
-          <CardHeader title={t('payroll.periodSummary', { period: activeRun.period })} icon={<ReceiptText className="size-4.5" />} />
+          <CardHeader
+            title={t('payroll.periodSummary', { period: activeRun.period })}
+            icon={<ReceiptText className="size-4.5" />}
+          />
           <div className="grid gap-4 p-5 sm:grid-cols-3 lg:grid-cols-6">
             {[
               { label: t('employees.grossSalary'), value: activeRun.grossTotal },
@@ -141,7 +177,9 @@ export default function PayrollPage() {
             ].map((item) => (
               <div key={item.label} className="rounded-lg border border-line px-3 py-2.5">
                 <p className="text-xs text-ink-subtle">{item.label}</p>
-                <p className="mt-0.5 text-base font-semibold text-ink tabular">{formatMoney(item.value, 'TRY', true)}</p>
+                <p className="mt-0.5 text-base font-semibold text-ink tabular">
+                  {formatMoney(item.value, 'TRY', true)}
+                </p>
               </div>
             ))}
           </div>
@@ -242,9 +280,7 @@ export default function PayrollPage() {
               </div>
             </div>
 
-            <p className="text-xs text-ink-subtle">
-              {t('payroll.payslipNote', { days: selected.workedDays })}
-            </p>
+            <p className="text-xs text-ink-subtle">{t('payroll.payslipNote', { days: selected.workedDays })}</p>
           </div>
         ) : null}
       </Drawer>

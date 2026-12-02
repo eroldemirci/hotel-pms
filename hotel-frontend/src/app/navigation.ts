@@ -1,8 +1,22 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  BedDouble, Blocks, Building2, CalendarRange, ChartColumnBig, ClipboardList,
-  Coins, ConciergeBell, Contact, FileSpreadsheet, LayoutDashboard, Package,
-  Settings, Share2, Sparkles, UsersRound, Wrench,
+  BedDouble,
+  Blocks,
+  Building2,
+  CalendarRange,
+  ChartColumnBig,
+  ClipboardList,
+  Coins,
+  ConciergeBell,
+  Contact,
+  FileSpreadsheet,
+  LayoutDashboard,
+  Package,
+  Settings,
+  Share2,
+  Sparkles,
+  UsersRound,
+  Wrench,
 } from 'lucide-react';
 import type { Permission } from '@/types';
 
@@ -55,15 +69,35 @@ export const NAVIGATION: { groupKey: string; sections: NavSection[] }[] = [
         ],
       },
       { labelKey: 'sections.rooms', icon: BedDouble, to: '/rooms', match: '/rooms', permission: 'room:view' },
-      { labelKey: 'sections.housekeeping', icon: Sparkles, to: '/housekeeping', match: '/housekeeping', permission: 'housekeeping:view' },
-      { labelKey: 'sections.maintenance', icon: Wrench, to: '/maintenance', match: '/maintenance', permission: 'maintenance:view', badge: 'openWorkOrders' },
+      {
+        labelKey: 'sections.housekeeping',
+        icon: Sparkles,
+        to: '/housekeeping',
+        match: '/housekeeping',
+        permission: 'housekeeping:view',
+      },
+      {
+        labelKey: 'sections.maintenance',
+        icon: Wrench,
+        to: '/maintenance',
+        match: '/maintenance',
+        permission: 'maintenance:view',
+        badge: 'openWorkOrders',
+      },
     ],
   },
   {
     groupKey: 'groups.commercial',
     sections: [
       { labelKey: 'sections.rates', icon: Coins, to: '/rates', match: '/rates', permission: 'rate:view' },
-      { labelKey: 'sections.channels', icon: Share2, to: '/channels', match: '/channels', permission: 'channel:view', badge: 'channelErrors' },
+      {
+        labelKey: 'sections.channels',
+        icon: Share2,
+        to: '/channels',
+        match: '/channels',
+        permission: 'channel:view',
+        badge: 'channelErrors',
+      },
       {
         labelKey: 'sections.guestsAndCompanies',
         icon: Contact,
@@ -96,7 +130,14 @@ export const NAVIGATION: { groupKey: string; sections: NavSection[] }[] = [
           { labelKey: 'items.financialStatements', to: '/accounting/statements', permission: 'accounting:view' },
         ],
       },
-      { labelKey: 'sections.inventory', icon: Package, to: '/inventory', match: '/inventory', permission: 'inventory:view', badge: 'lowStock' },
+      {
+        labelKey: 'sections.inventory',
+        icon: Package,
+        to: '/inventory',
+        match: '/inventory',
+        permission: 'inventory:view',
+        badge: 'lowStock',
+      },
     ],
   },
   {
@@ -116,8 +157,20 @@ export const NAVIGATION: { groupKey: string; sections: NavSection[] }[] = [
           { labelKey: 'items.development', to: '/staff/development' },
         ],
       },
-      { labelKey: 'sections.reports', icon: ChartColumnBig, to: '/reports', match: '/reports', permission: 'report:view' },
-      { labelKey: 'sections.settings', icon: Settings, to: '/settings', match: '/settings', permission: 'settings:view' },
+      {
+        labelKey: 'sections.reports',
+        icon: ChartColumnBig,
+        to: '/reports',
+        match: '/reports',
+        permission: 'report:view',
+      },
+      {
+        labelKey: 'sections.settings',
+        icon: Settings,
+        to: '/settings',
+        match: '/settings',
+        permission: 'settings:view',
+      },
     ],
   },
 ];

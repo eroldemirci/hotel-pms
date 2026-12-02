@@ -59,7 +59,11 @@ export default function JournalPage() {
         </div>
       ),
     },
-    { key: 'description', header: t('common:fields.description'), cell: (row) => <span className="text-sm text-ink">{row.description}</span> },
+    {
+      key: 'description',
+      header: t('common:fields.description'),
+      cell: (row) => <span className="text-sm text-ink">{row.description}</span>,
+    },
     {
       key: 'source',
       header: t('journal.source'),
@@ -72,14 +76,24 @@ export default function JournalPage() {
     },
     { key: 'lines', header: t('journal.lines'), align: 'center', hideBelow: 'xl', cell: (row) => row.lines.length },
     { key: 'debit', header: t('journal.debit'), align: 'right', cell: (row) => formatMoney(row.debitTotal) },
-    { key: 'credit', header: t('journal.credit'), align: 'right', hideBelow: 'sm', cell: (row) => formatMoney(row.creditTotal) },
+    {
+      key: 'credit',
+      header: t('journal.credit'),
+      align: 'right',
+      hideBelow: 'sm',
+      cell: (row) => formatMoney(row.creditTotal),
+    },
     {
       key: 'status',
       header: t('common:fields.status'),
       cell: (row) => (
         <div className="flex flex-col items-start gap-1">
           <Badge tone={L.journalStatus.tone(row.status)}>{L.journalStatus.label(row.status)}</Badge>
-          {!row.isBalanced ? <Badge tone="danger" size="sm">{t('journal.unbalanced')}</Badge> : null}
+          {!row.isBalanced ? (
+            <Badge tone="danger" size="sm">
+              {t('journal.unbalanced')}
+            </Badge>
+          ) : null}
         </div>
       ),
     },
@@ -87,16 +101,27 @@ export default function JournalPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('journal.title')}
-        description={t('journal.description')}
-      />
+      <PageHeader title={t('journal.title')} description={t('journal.description')} />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('journal.stats.total')} value={summary?.total ?? 0} icon={<ScrollText className="size-4" />} tone="brand" />
-        <MiniStat label={t('journal.stats.posted')} value={summary?.postedCount ?? 0} icon={<CircleCheck className="size-4" />} tone="success" />
+        <MiniStat
+          label={t('journal.stats.total')}
+          value={summary?.total ?? 0}
+          icon={<ScrollText className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('journal.stats.posted')}
+          value={summary?.postedCount ?? 0}
+          icon={<CircleCheck className="size-4" />}
+          tone="success"
+        />
         <MiniStat label={t('journal.stats.drafts')} value={drafts} tone={drafts ? 'warning' : 'success'} />
-        <MiniStat label={t('journal.stats.postedAmount')} value={formatMoney(summary?.postedAmount ?? 0, 'TRY', true)} tone="info" />
+        <MiniStat
+          label={t('journal.stats.postedAmount')}
+          value={formatMoney(summary?.postedAmount ?? 0, 'TRY', true)}
+          tone="info"
+        />
       </div>
 
       {unbalanced > 0 ? (
@@ -156,7 +181,13 @@ export default function JournalPage() {
         />
 
         {data ? (
-          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} pageSize={data.pageSize} onChange={setPage} />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            total={data.total}
+            pageSize={data.pageSize}
+            onChange={setPage}
+          />
         ) : null}
       </Card>
 
@@ -182,7 +213,9 @@ export default function JournalPage() {
         {selected ? (
           <div className="space-y-5">
             <div className="flex flex-wrap gap-2">
-              <Badge tone={L.journalStatus.tone(selected.status)} dot>{L.journalStatus.label(selected.status)}</Badge>
+              <Badge tone={L.journalStatus.tone(selected.status)} dot>
+                {L.journalStatus.label(selected.status)}
+              </Badge>
               <Badge tone="neutral">{sourceLabel(selected.sourceType)}</Badge>
               <Badge tone={selected.isBalanced ? 'success' : 'danger'}>
                 {selected.isBalanced ? t('journal.balanced') : t('journal.unbalanced')}
@@ -204,9 +237,15 @@ export default function JournalPage() {
               <table className="w-full text-sm">
                 <thead className="bg-surface-2">
                   <tr>
-                    <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('account')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('journal.debit')}</th>
-                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">{t('journal.credit')}</th>
+                    <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('account')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('journal.debit')}
+                    </th>
+                    <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                      {t('journal.credit')}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -216,10 +255,16 @@ export default function JournalPage() {
                         <p className="text-ink">
                           <span className="tabular text-ink-muted">{line.accountCode}</span> {line.accountName}
                         </p>
-                        {line.costCenterName ? <p className="text-[11px] text-ink-subtle">{line.costCenterName}</p> : null}
+                        {line.costCenterName ? (
+                          <p className="text-[11px] text-ink-subtle">{line.costCenterName}</p>
+                        ) : null}
                       </td>
-                      <td className="px-3 py-2 text-right tabular text-ink">{line.debit ? formatMoney(line.debit) : '—'}</td>
-                      <td className="px-3 py-2 text-right tabular text-ink">{line.credit ? formatMoney(line.credit) : '—'}</td>
+                      <td className="px-3 py-2 text-right tabular text-ink">
+                        {line.debit ? formatMoney(line.debit) : '—'}
+                      </td>
+                      <td className="px-3 py-2 text-right tabular text-ink">
+                        {line.credit ? formatMoney(line.credit) : '—'}
+                      </td>
                     </tr>
                   ))}
                   <tr className="border-t-2 border-line bg-surface-2 font-semibold">

@@ -37,7 +37,8 @@ export default function ShiftsPage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, shiftTemplateId }: { id: string; shiftTemplateId: string }) => hrApi.updateShift(id, shiftTemplateId),
+    mutationFn: ({ id, shiftTemplateId }: { id: string; shiftTemplateId: string }) =>
+      hrApi.updateShift(id, shiftTemplateId),
     onSuccess: () => {
       toast.success(t('shifts.updated'));
       setEditing(null);
@@ -83,13 +84,23 @@ export default function ShiftsPage() {
         description={t('shifts.description')}
         actions={
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" icon={<ChevronLeft className="size-4" />} onClick={() => setWeekOffset((value) => value - 1)}>
+            <Button
+              variant="outline"
+              size="sm"
+              icon={<ChevronLeft className="size-4" />}
+              onClick={() => setWeekOffset((value) => value - 1)}
+            >
               {t('shifts.previousWeek')}
             </Button>
             <Button variant="outline" size="sm" onClick={() => setWeekOffset(0)}>
               {t('shifts.thisWeek')}
             </Button>
-            <Button variant="outline" size="sm" iconRight={<ChevronRight className="size-4" />} onClick={() => setWeekOffset((value) => value + 1)}>
+            <Button
+              variant="outline"
+              size="sm"
+              iconRight={<ChevronRight className="size-4" />}
+              onClick={() => setWeekOffset((value) => value + 1)}
+            >
               {t('shifts.nextWeek')}
             </Button>
           </div>
@@ -97,8 +108,18 @@ export default function ShiftsPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('shifts.stats.planned')} value={shifts.data?.length ?? 0} icon={<CalendarRange className="size-4" />} tone="brand" />
-        <MiniStat label={t('shifts.stats.workingThisWeek')} value={byEmployee.length} icon={<Users className="size-4" />} tone="info" />
+        <MiniStat
+          label={t('shifts.stats.planned')}
+          value={shifts.data?.length ?? 0}
+          icon={<CalendarRange className="size-4" />}
+          tone="brand"
+        />
+        <MiniStat
+          label={t('shifts.stats.workingThisWeek')}
+          value={byEmployee.length}
+          icon={<Users className="size-4" />}
+          tone="info"
+        />
         <MiniStat
           label={t('shifts.stats.dailyAverage')}
           value={Math.round(coverage.reduce((acc, day) => acc + day.working, 0) / 7)}
@@ -143,7 +164,10 @@ export default function ShiftsPage() {
                     {t('common:fields.employee')}
                   </th>
                   {days.map((date) => (
-                    <th key={date.toISOString()} className="min-w-24 border-b border-r border-line px-2 py-2 text-center">
+                    <th
+                      key={date.toISOString()}
+                      className="min-w-24 border-b border-r border-line px-2 py-2 text-center"
+                    >
                       <div className="text-xs text-ink-subtle">{formatDate(date, 'EEEE')}</div>
                       <div className="text-sm font-semibold text-ink tabular">{formatDayMonth(date)}</div>
                     </th>
@@ -153,7 +177,9 @@ export default function ShiftsPage() {
               <tbody>
                 {byEmployee.map(([employeeId, entry]) => (
                   <tr key={employeeId}>
-                    <td className="sticky left-0 z-10 border-b border-r border-line bg-surface px-3 py-2 text-ink">{entry.name}</td>
+                    <td className="sticky left-0 z-10 border-b border-r border-line bg-surface px-3 py-2 text-ink">
+                      {entry.name}
+                    </td>
                     {days.map((date) => {
                       const iso = format(date, 'yyyy-MM-dd');
                       const cell = entry.cells[iso];
@@ -183,7 +209,10 @@ export default function ShiftsPage() {
                     {t('shifts.dailyStaffing')}
                   </td>
                   {coverage.map((day) => (
-                    <td key={day.iso} className="border-t-2 border-r border-line px-2 py-2 text-center tabular text-ink">
+                    <td
+                      key={day.iso}
+                      className="border-t-2 border-r border-line px-2 py-2 text-center tabular text-ink"
+                    >
                       {day.working}
                     </td>
                   ))}

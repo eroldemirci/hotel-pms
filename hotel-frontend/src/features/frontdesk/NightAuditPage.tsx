@@ -71,9 +71,18 @@ export default function NightAuditPage() {
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MiniStat label={t('common:topbar.businessDate')} value={formatDate(property?.businessDate)} icon={<MoonStar className="size-4" />} tone="brand" />
+        <MiniStat
+          label={t('common:topbar.businessDate')}
+          value={formatDate(property?.businessDate)}
+          icon={<MoonStar className="size-4" />}
+          tone="brand"
+        />
         <MiniStat label={t('nightAudit.chargesToPost')} value={current?.postedRoomCharges ?? '-'} tone="info" />
-        <MiniStat label={t('nightAudit.estimatedAmount')} value={current ? formatMoney(current.postedAmount, 'TRY', true) : '-'} tone="success" />
+        <MiniStat
+          label={t('nightAudit.estimatedAmount')}
+          value={current ? formatMoney(current.postedAmount, 'TRY', true) : '-'}
+          tone="success"
+        />
         <MiniStat
           label={t('nightAudit.warnings')}
           value={warnings.length}

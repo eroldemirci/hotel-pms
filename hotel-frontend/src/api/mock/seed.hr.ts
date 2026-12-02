@@ -1,5 +1,11 @@
 import type {
-  Attendance, LeaveRequest, PayrollRun, Payslip, PerformanceReview, ShiftAssignment, TrainingRecord,
+  Attendance,
+  LeaveRequest,
+  PayrollRun,
+  Payslip,
+  PerformanceReview,
+  ShiftAssignment,
+  TrainingRecord,
 } from '@/types';
 import { makeId } from '@/lib/utils';
 import { TODAY, at, dayIso, money, nowIso, rng } from './context';
@@ -17,8 +23,11 @@ export const shiftAssignments: ShiftAssignment[] = (() => {
     activeEmployees.forEach((employee) => {
       counter += 1;
       const template = rng.weighted([
-        [shiftTemplates[0], 34], [shiftTemplates[1], 26], [shiftTemplates[2], 12],
-        [shiftTemplates[3], 10], [shiftTemplates[4], 18],
+        [shiftTemplates[0], 34],
+        [shiftTemplates[1], 26],
+        [shiftTemplates[2], 12],
+        [shiftTemplates[3], 10],
+        [shiftTemplates[4], 18],
       ] as const);
       list.push({
         id: makeId('shf', counter),
@@ -31,7 +40,14 @@ export const shiftAssignments: ShiftAssignment[] = (() => {
         shiftType: template.type,
         startTime: template.startTime,
         endTime: template.endTime,
-        status: offset < 0 ? 'confirmed' : rng.weighted([['planned', 72], ['confirmed', 26], ['swapped', 2]] as const),
+        status:
+          offset < 0
+            ? 'confirmed'
+            : rng.weighted([
+                ['planned', 72],
+                ['confirmed', 26],
+                ['swapped', 2],
+              ] as const),
       });
     });
   }
@@ -45,7 +61,12 @@ export const attendance: Attendance[] = (() => {
     activeEmployees.forEach((employee) => {
       counter += 1;
       const status = rng.weighted([
-        ['present', 74], ['off', 12], ['late', 5], ['leave', 6], ['absent', 2], ['holiday', 1],
+        ['present', 74],
+        ['off', 12],
+        ['late', 5],
+        ['leave', 6],
+        ['absent', 2],
+        ['holiday', 1],
       ] as const);
       const worked = status === 'present' || status === 'late' ? rng.int(450, 560) : 0;
       const late = status === 'late' ? rng.int(6, 55) : 0;
@@ -70,14 +91,29 @@ export const attendance: Attendance[] = (() => {
 export const leaveRequests: LeaveRequest[] = Array.from({ length: 74 }, (_, index) => {
   const employee = rng.pick(activeEmployees);
   const type = rng.weighted([
-    ['annual', 52], ['sick', 18], ['excuse', 12], ['unpaid', 7],
-    ['maternity', 4], ['paternity', 3], ['marriage', 2], ['bereavement', 2],
+    ['annual', 52],
+    ['sick', 18],
+    ['excuse', 12],
+    ['unpaid', 7],
+    ['maternity', 4],
+    ['paternity', 3],
+    ['marriage', 2],
+    ['bereavement', 2],
   ] as const);
   const startOffset = rng.int(-45, 40);
   const days = type === 'maternity' ? rng.int(60, 112) : type === 'annual' ? rng.int(3, 14) : rng.int(1, 5);
-  const status = startOffset < 0
-    ? rng.weighted([['approved', 84], ['rejected', 10], ['cancelled', 6]] as const)
-    : rng.weighted([['pending', 44], ['approved', 48], ['rejected', 8]] as const);
+  const status =
+    startOffset < 0
+      ? rng.weighted([
+          ['approved', 84],
+          ['rejected', 10],
+          ['cancelled', 6],
+        ] as const)
+      : rng.weighted([
+          ['pending', 44],
+          ['approved', 48],
+          ['rejected', 8],
+        ] as const);
 
   return {
     id: makeId('lv', index + 1),
@@ -93,13 +129,29 @@ export const leaveRequests: LeaveRequest[] = Array.from({ length: 74 }, (_, inde
     status,
     approverName: status === 'pending' ? undefined : (employee.managerName ?? users[7].fullName),
     decidedAt: status === 'pending' ? undefined : at(startOffset - rng.int(1, 10), 15),
-    decisionNote: status === 'rejected' ? rng.pick(['Yogun sezon, tarih degistirilmeli', 'Yerine bakacak personel yok']) : undefined,
+    decisionNote:
+      status === 'rejected'
+        ? rng.pick(['Yogun sezon, tarih degistirilmeli', 'Yerine bakacak personel yok'])
+        : undefined,
     coveringEmployeeName: status === 'approved' ? rng.pick(activeEmployees).fullName : undefined,
     ...audit,
   } satisfies LeaveRequest;
 });
 
-const MONTH_NAMES = ['Ocak', 'Subat', 'Mart', 'Nisan', 'Mayis', 'Haziran', 'Temmuz', 'Agustos', 'Eylul', 'Ekim', 'Kasim', 'Aralik'];
+const MONTH_NAMES = [
+  'Ocak',
+  'Subat',
+  'Mart',
+  'Nisan',
+  'Mayis',
+  'Haziran',
+  'Temmuz',
+  'Agustos',
+  'Eylul',
+  'Ekim',
+  'Kasim',
+  'Aralik',
+];
 
 export const payrollRuns: PayrollRun[] = Array.from({ length: 8 }, (_, index) => {
   const date = new Date(TODAY.getFullYear(), TODAY.getMonth() - (7 - index), 1);
@@ -182,9 +234,7 @@ export const performanceReviews: PerformanceReview[] = activeEmployees.slice(0, 
     score: rng.int(2, 5),
     weight,
   }));
-  const overall = Number(
-    (scores.reduce((acc, s) => acc + s.score * s.weight, 0) / 100).toFixed(2),
-  );
+  const overall = Number((scores.reduce((acc, s) => acc + s.score * s.weight, 0) / 100).toFixed(2));
   return {
     id: makeId('rev', index + 1),
     employeeId: employee.id,
@@ -193,10 +243,28 @@ export const performanceReviews: PerformanceReview[] = activeEmployees.slice(0, 
     reviewerName: employee.managerName ?? users[7].fullName,
     scores,
     overallScore: overall,
-    strengths: rng.pick(['Misafir iletisimi cok guclu', 'Ekip icinde yonlendirici', 'Detaylara dikkat ediyor', 'Kriz anlarinda sakin']),
-    improvements: rng.pick(['Raporlama duzeni gelistirilmeli', 'Zaman yonetimi', 'Yabanci dil pratigi', 'Sistem kullanimi egitimi']),
-    goals: rng.pick(['Ceyrek sonunda capraz egitim tamamlanacak', 'Misafir memnuniyet puani 9 uzerine cikarilacak', 'Ekip ici mentorluk ustlenilecek']),
-    status: rng.weighted([['acknowledged', 58], ['submitted', 30], ['draft', 12]] as const),
+    strengths: rng.pick([
+      'Misafir iletisimi cok guclu',
+      'Ekip icinde yonlendirici',
+      'Detaylara dikkat ediyor',
+      'Kriz anlarinda sakin',
+    ]),
+    improvements: rng.pick([
+      'Raporlama duzeni gelistirilmeli',
+      'Zaman yonetimi',
+      'Yabanci dil pratigi',
+      'Sistem kullanimi egitimi',
+    ]),
+    goals: rng.pick([
+      'Ceyrek sonunda capraz egitim tamamlanacak',
+      'Misafir memnuniyet puani 9 uzerine cikarilacak',
+      'Ekip ici mentorluk ustlenilecek',
+    ]),
+    status: rng.weighted([
+      ['acknowledged', 58],
+      ['submitted', 30],
+      ['draft', 12],
+    ] as const),
     ...audit,
   } satisfies PerformanceReview;
 });
@@ -217,7 +285,10 @@ export const trainings: TrainingRecord[] = Array.from({ length: 180 }, (_, index
   const employee = rng.pick(activeEmployees);
   const [title, category] = rng.pick(TRAINING_TITLES);
   const status = rng.weighted([
-    ['completed', 58], ['planned', 20], ['in_progress', 14], ['expired', 8],
+    ['completed', 58],
+    ['planned', 20],
+    ['in_progress', 14],
+    ['expired', 8],
   ] as const);
   const completedOffset = -rng.int(10, 500);
   return {
